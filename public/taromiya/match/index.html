@@ -83,8 +83,8 @@ box-shadow:0 1px 0 var(--line),0 14px 30px -18px rgba(60,30,20,.35);transform:ro
 @media(max-width:820px){.main{grid-template-columns:minmax(0,1fr)}.board{transform:none}}
 @media(prefers-reduced-motion:reduce){.inner{transition:none}.card.miss .inner{animation:none}}
 .front{padding:0!important;overflow:hidden;display:block!important}
-.front img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.front b{position:absolute;left:0;right:0;bottom:0;padding:14px 4px 6px;background:linear-gradient(transparent,rgba(26,26,26,.78));color:#fff;text-align:center;font-size:clamp(13px,2.2vw,17px)!important}
+.front svg.art{position:absolute;inset:0;width:100%!important;height:100%!important}
+.front b{position:absolute;left:14%;right:14%;bottom:3%;padding:1px 2px;font-size:clamp(12px,2vw,15px)!important;background:#fff;border:2px solid #1A1A1A;border-radius:999px;color:#1A1A1A;text-align:center;font-size:clamp(13px,2.2vw,17px)!important}
 .credit{font-size:12px;color:var(--soft,#6b6b6b);text-align:center;margin-top:14px}
 </style>
 </head>
@@ -145,19 +145,39 @@ box-shadow:0 1px 0 var(--line),0 14px 30px -18px rgba(60,30,20,.35);transform:ro
   </div>
 </div>
 
-<p class="credit">카드 그림: 송나라 등 중국 옛 그림 · 퍼블릭 도메인 (Wikimedia Commons)</p>
 <script>
 {
 const CARDS=[
- {id:'sun',img:'img/1.jpg',name:'비파와 산새',msg:'오늘은 그냥 너답게 웃으면 다 풀려, 미미야!'},
- {id:'moon',img:'img/2.jpg',name:'납매와 새',msg:'마음이 좀 흔들려도 괜찮아. 밤엔 원래 그래.'},
- {id:'star',img:'img/3.jpg',name:'꽃바구니',msg:'작게 빌었던 소원, 생각보다 가까이 와 있어.'},
- {id:'lovers',img:'img/4.jpg',name:'사계절 꽃',msg:'누가 너한테 먼저 연락할지도? 폰 자주 봐!'},
- {id:'cup',img:'img/5.jpg',name:'겨울 참새',msg:'오늘은 좋아하는 사람이랑 맛있는 거 먹는 날.'},
- {id:'sword',img:'img/6.jpg',name:'꽃가지의 새',msg:'할 말은 오늘 하는 게 좋아. 짧고 분명하게!'},
- {id:'wheel',img:'img/7.jpg',name:'대나무와 새',msg:'흐름이 바뀌는 중이야. 기다리던 일이 움직여.'},
- {id:'magic',img:'img/8.jpg',name:'문인의 연회',msg:'필요한 건 이미 다 갖고 있어. 시작만 하면 돼.'}
+ {id:'sun',name:'태양',msg:'오늘은 그냥 너답게 웃으면 다 풀려, 미미야!'},
+ {id:'moon',name:'달',msg:'마음이 좀 흔들려도 괜찮아. 밤엔 원래 그래.'},
+ {id:'star',name:'별',msg:'작게 빌었던 소원, 생각보다 가까이 와 있어.'},
+ {id:'lovers',name:'연인',msg:'누가 너한테 먼저 연락할지도? 폰 자주 봐!'},
+ {id:'cup',name:'컵',msg:'오늘은 좋아하는 사람이랑 맛있는 거 먹는 날.'},
+ {id:'sword',name:'검',msg:'할 말은 오늘 하는 게 좋아. 짧고 분명하게!'},
+ {id:'wheel',name:'수레바퀴',msg:'흐름이 바뀌는 중이야. 기다리던 일이 움직여.'},
+ {id:'magic',name:'마법사',msg:'필요한 건 이미 다 갖고 있어. 시작만 하면 돼.'}
 ];
+
+const ART=(()=>{
+const g=(id,a,b)=>`<defs><linearGradient id="g-${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="150" height="220" fill="url(#g-${id})"/>`;
+const sp=(x,y,r,c)=>`<path d="M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}Z" fill="${c}"/>`;
+const sps=(c,pts)=>pts.map(([x,y,r])=>sp(x,y,r,c)).join('');
+const miya=(x,y,w,h='s-miya')=>`<use href="#${h}" x="${x}" y="${y}" width="${w}" height="${w*150/140}"/>`;
+const hill=(c,y)=>`<path d="M-5 220V${y}Q40 ${y-22} 80 ${y-6}T155 ${y-10}V220Z" fill="${c}"/>`;
+const heart=(x,y,s,c)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 6C-8-4-18 4-10 12L0 21 10 12C18 4 8-4 0 6Z" fill="${c}"/>`;
+const petal=(x,y,a,c)=>`<ellipse cx="${x}" cy="${y}" rx="5" ry="2.6" fill="${c}" transform="rotate(${a} ${x} ${y})"/>`;
+const S={
+sun:()=>g('sun','#FFE07A','#FFB38A')+`<g stroke="#FF8A3D" stroke-width="4" stroke-linecap="round">${[...Array(12)].map((_,i)=>{const a=i*Math.PI/6;return `<line x1="${75+Math.cos(a)*36}" y1="${70+Math.sin(a)*36}" x2="${75+Math.cos(a)*50}" y2="${70+Math.sin(a)*50}"/>`}).join('')}</g><circle cx="75" cy="70" r="28" fill="#FFF6C9" stroke="#FF8A3D" stroke-width="4"/><path d="M64 70q4 5 8 0M78 70q4 5 8 0" stroke="#1A1A1A" stroke-width="3" fill="none" stroke-linecap="round"/>`+hill('#9BD67A',168)+hill('#6FBF5E',188)+miya(42,104,62,'s-miya-happy'),
+moon:()=>g('moon','#2B2160','#5B3F9E')+sps('#FFF3B0',[[24,30,5],[120,24,4],[132,80,3],[18,96,3],[100,110,4]])+`<path d="M98 34a34 34 0 1 0 22 58A28 28 0 0 1 98 34z" fill="#FFE9A8"/><circle cx="72" cy="58" r="2.5" fill="#d9b85c"/><circle cx="80" cy="80" r="3.5" fill="#d9b85c"/>`+`<ellipse cx="75" cy="186" rx="64" ry="20" fill="#fff" opacity=".92"/><circle cx="40" cy="178" r="18" fill="#fff" opacity=".92"/><circle cx="108" cy="176" r="20" fill="#fff" opacity=".92"/>`+miya(44,98,58),
+star:()=>g('star','#D9CCFF','#FFC6DA')+`<path d="M75 30l11 27 29 3-22 19 7 29-25-16-25 16 7-29-22-19 29-3z" fill="#FFF6C9" stroke="#FF4D6D" stroke-width="4" stroke-linejoin="round"/>`+sps('#fff',[[26,40,6],[124,46,5],[30,110,4],[122,118,6],[60,128,3]])+hill('#fff',196).replace('fill="#fff"','fill="#fff" opacity=".7"')+miya(44,104,58,'s-miya-happy'),
+lovers:()=>g('lov','#FFD6E0','#FF9EB5')+heart(60,44,2.2,'#FF4D6D')+heart(98,70,1.4,'#fff')+[[20,30,30],[130,40,-20],[24,120,60],[128,128,10],[40,80,-40],[116,100,40]].map(([x,y,a])=>petal(x,y,a,'#fff')).join('')+hill('#fff4f6',196)+miya(16,102,60)+miya(78,104,48,'s-miya-happy'),
+cup:()=>g('cup','#CDF2E4','#FFF1D9')+`<path d="M58 66q-6-10 0-18M75 62q-6-10 0-18M92 66q-6-10 0-18" stroke="#FF8FAB" stroke-width="3" fill="none" stroke-linecap="round"/>`+heart(75,36,.8,'#FF4D6D')+`<path d="M38 74h74q0 44-37 44T38 74z" fill="#fff" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round"/><path d="M112 84q16 0 14 14t-18 10" fill="none" stroke="#1A1A1A" stroke-width="4"/><path d="M46 84h58" stroke="#FF4D6D" stroke-width="4"/><ellipse cx="75" cy="124" rx="48" ry="8" fill="#9ED9C3"/>`+miya(44,104,58,'s-miya-happy'),
+sword:()=>g('sw','#BFE3FF','#E9F6FF')+`<g transform="rotate(-8 75 120)"><path d="M70 26l5-10 5 10v86h-10z" fill="#fff" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round"/><rect x="54" y="110" width="42" height="8" rx="4" fill="#FF4D6D" stroke="#1A1A1A" stroke-width="3"/><rect x="71" y="118" width="8" height="22" fill="#6b4a3a"/></g><path d="M82 120q22 6 30-6q-6 18-24 14" fill="#FF9EB5"/>`+sps('#fff',[[26,44,5],[124,60,4]])+hill('#A8D88F',178)+miya(34,104,54),
+wheel:()=>g('wh','#FFC79A','#FF9EB5')+`<g transform="translate(75 82)"><circle r="44" fill="#FFF6C9" stroke="#1A1A1A" stroke-width="4"/><circle r="34" fill="none" stroke="#FF4D6D" stroke-width="3" stroke-dasharray="6 6"/>${[...Array(8)].map((_,i)=>`<line x2="${Math.cos(i*Math.PI/4)*44}" y2="${Math.sin(i*Math.PI/4)*44}" stroke="#1A1A1A" stroke-width="3"/>`).join('')}<circle r="9" fill="#FF4D6D" stroke="#1A1A1A" stroke-width="3"/></g>`+sps('#fff',[[20,30,5],[130,36,6],[22,150,4]])+hill('#FFE3EC',190)+miya(48,104,54,'s-miya-happy'),
+magic:()=>g('mg','#7B5CC9','#D9CCFF')+`<path d="M98 40l26 64" stroke="#1A1A1A" stroke-width="6" stroke-linecap="round"/><path d="M98 40l26 64" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`+sp(96,36,14,'#FFE07A')+sps('#FFF3B0',[[70,30,6],[118,62,5],[64,70,4],[30,40,5],[132,24,3]])+`<path d="M100 150l20-54 22 50z" fill="#3B2A7A" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round"/><ellipse cx="120" cy="150" rx="26" ry="7" fill="#3B2A7A" stroke="#1A1A1A" stroke-width="4"/>`+sp(122,120,5,'#FFE07A')+miya(20,104,60)
+};
+return id=>`<svg class="art" viewBox="0 0 150 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${S[id]()}</svg>`;
+})();
 const $=id=>document.getElementById(id);
 const grid=$('grid');
 let deck=[],open=[],lock=false,moves=0,done=new Set(),t0=0,timer=null,last=null;
@@ -172,7 +192,7 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random
 function render(){
   grid.innerHTML=deck.map((c,i)=>`<button class="card" type="button" data-i="${i}" aria-label="뒤집힌 카드 ${i+1}">
     <span class="inner"><span class="face back"><svg viewBox="0 0 140 150" aria-hidden="true"><use href="#s-miya" width="140" height="150"/></svg></span>
-    <span class="face front"><img src="${c.img}" alt="" loading="lazy"><b>${c.name}</b></span></span></button>`).join('');
+    <span class="face front">${ART(c.id)}<b>${c.name}</b></span></span></button>`).join('');
   $('found').innerHTML=CARDS.map(c=>`<li data-id="${c.id}">${c.name}</li>`).join('');
 }
 
