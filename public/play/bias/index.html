@@ -31,6 +31,7 @@ h1{font:900 clamp(30px,8.5vw,40px)/1.15 "Gothic A1";margin:22px 0 8px;letter-spa
 .row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
 .tiny{font-size:12px;color:var(--soft);margin-top:18px;line-height:1.5}
 [hidden]{display:none!important}
+.luck{margin:0 0 14px;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,rgba(255,95,162,.22),rgba(155,123,255,.22));border:1.5px solid rgba(255,95,162,.6)}.luck b{display:block;font-size:13px;color:#ffb3d4;margin-bottom:4px;letter-spacing:.04em}.luck span{display:block;font:800 19px/1.45 "Gothic A1",sans-serif;color:#fff}
 </style></head><body><div class="w">
 <div class="lang" id="langs" role="group" aria-label="Language"></div>
 <section id="intro"><h1 id="h"></h1><p class="sub" id="s"></p><div class="strip" id="strip" aria-hidden="true"></div><button class="btn" id="go" type="button"></button></section>
@@ -40,10 +41,10 @@ h1{font:900 clamp(30px,8.5vw,40px)/1.15 "Gothic A1";margin:22px 0 8px;letter-spa
 </div>
 <script>
 const UI={
-ko:{h:'내 <span>최애 캐릭터</span>는?',s:'질문 5개에 답하면 나와 꼭 맞는 무대 위 최애 캐릭터가 나와요.',go:'테스트 시작',qn:(i,n)=>`질문 ${i}/${n}`,me:'나의 최애 캐릭터',copy:'결과 복사하기',copied:'복사했어요!',again:'다시 하기',tiny:'재미로 하는 테스트예요 · fan art'},
-en:{h:'Who is my <span>bias character</span>?',s:'Answer 5 questions to meet the on-stage character made for you.',go:'Start',qn:(i,n)=>`Question ${i}/${n}`,me:'My bias character',copy:'Copy result',copied:'Copied!',again:'Try again',tiny:'Just for fun · fan art'},
-zh:{h:'我的<span>本命角色</span>是？',s:'回答5个问题，找到和你最合拍的舞台角色。',go:'开始测试',qn:(i,n)=>`第${i}/${n}题`,me:'我的本命角色',copy:'复制结果',copied:'已复制！',again:'再测一次',tiny:'仅供娱乐 · fan art'},
-es:{h:'¿Cuál es mi <span>personaje favorito</span>?',s:'Responde 5 preguntas y conoce al personaje del escenario hecho para ti.',go:'Empezar',qn:(i,n)=>`Pregunta ${i}/${n}`,me:'Mi personaje favorito',copy:'Copiar resultado',copied:'¡Copiado!',again:'Repetir',tiny:'Solo por diversión · fan art'}};
+ko:{luck:'오늘의 운세',h:'내 <span>최애 캐릭터</span>는?',s:'질문 5개에 답하면 나와 꼭 맞는 무대 위 최애 캐릭터가 나와요.',go:'테스트 시작',qn:(i,n)=>`질문 ${i}/${n}`,me:'나의 최애 캐릭터',copy:'결과 복사하기',copied:'복사했어요!',again:'다시 하기',tiny:'재미로 하는 테스트예요 · fan art'},
+en:{luck:'Today\'s fortune',h:'Who is my <span>bias character</span>?',s:'Answer 5 questions to meet the on-stage character made for you.',go:'Start',qn:(i,n)=>`Question ${i}/${n}`,me:'My bias character',copy:'Copy result',copied:'Copied!',again:'Try again',tiny:'Just for fun · fan art'},
+zh:{luck:'今日运势',h:'我的<span>本命角色</span>是？',s:'回答5个问题，找到和你最合拍的舞台角色。',go:'开始测试',qn:(i,n)=>`第${i}/${n}题`,me:'我的本命角色',copy:'复制结果',copied:'已复制！',again:'再测一次',tiny:'仅供娱乐 · fan art'},
+es:{luck:'Tu suerte de hoy',h:'¿Cuál es mi <span>personaje favorito</span>?',s:'Responde 5 preguntas y conoce al personaje del escenario hecho para ti.',go:'Empezar',qn:(i,n)=>`Pregunta ${i}/${n}`,me:'Mi personaje favorito',copy:'Copiar resultado',copied:'¡Copiado!',again:'Repetir',tiny:'Solo por diversión · fan art'}};
 const C=[
 {tag:'LEADER',ko:['무대 위 리더','앞에 서면 다 같이 힘이 나는 사람. 응원하는 마음이 무대를 끌고 가요.',['리더십','에너지','책임감']],en:['The Stage Leader','When she stands up front, everyone gets stronger. Her energy pulls the whole stage.',['Leader','Energy','Reliable']],zh:['舞台队长','她站在前面，大家都更有力量。她的能量带动整个舞台。',['领导力','能量','可靠']],es:['La líder del escenario','Cuando ella va al frente, todos se animan. Su energía mueve el escenario.',['Líder','Energía','Confiable']]},
 {tag:'VOCAL',ko:['반짝이는 메인 보컬','목소리 하나로 마음을 움직이는 사람. 노래방 가면 꼭 듀엣하고 싶은 타입.',['감성','노래','따뜻함']],en:['The Sparkling Main Vocal','Moves hearts with just her voice. The one you want for a karaoke duet.',['Emotional','Singing','Warm']],zh:['闪亮主唱','一开口就能打动人心。去KTV一定想和她合唱。',['感性','唱歌','温暖']],es:['La vocalista brillante','Conmueve con solo su voz. Con ella quieres un dueto en el karaoke.',['Emotiva','Canto','Cálida']]},
@@ -60,6 +61,12 @@ const Q=[
 {ko:'쉬는 날 나는?',en:'On a day off, I…',zh:'休息日的我？',es:'En mi día libre…',o:[[{ko:'친구들 모아 놀러 가요',en:'Gather friends and go out',zh:'约朋友出去玩',es:'Salgo con amigos'},[0,5]],[{ko:'노래방이나 플레이리스트 정리',en:'Karaoke or playlists',zh:'KTV或整理歌单',es:'Karaoke o playlists'},[1,4]],[{ko:'춤 영상 따라 하기',en:'Learn a dance cover',zh:'跟跳舞蹈视频',es:'Aprendo un baile'},[6,3]],[{ko:'셀카 찍고 SNS 하기',en:'Selfies and social media',zh:'自拍刷社交网络',es:'Selfies y redes'},[2,7]]]},
 {ko:'친구들이 말하는 나는?',en:'My friends say I am…',zh:'朋友眼中的我？',es:'Mis amigos dicen que soy…',o:[[{ko:'믿음직한 사람',en:'Reliable',zh:'靠谱',es:'Confiable'},[0,1]],[{ko:'웃음 버튼',en:'Their laugh button',zh:'开心果',es:'Su botón de risa'},[5,2]],[{ko:'쿨한데 장난꾸러기',en:'Cool but a prankster',zh:'酷但很皮',es:'Cool pero traviesa'},[3,6]],[{ko:'다정하고 섬세해',en:'Sweet and thoughtful',zh:'温柔细心',es:'Dulce y atenta'},[7,4]]]},
 {ko:'응원봉을 든 순간, 하고 싶은 말은?',en:'Holding a lightstick, I want to say…',zh:'举起应援棒的瞬间，想说？',es:'Con el lightstick en la mano, quiero decir…',o:[[{ko:'"같이 가자!"',en:'"Let\'s go together!"',zh:'"一起走吧！"',es:'"¡Vamos juntos!"'},[0,6]],[{ko:'"오늘 목소리 최고야"',en:'"Your voice is the best today"',zh:'"今天声音最棒"',es:'"Hoy tu voz es la mejor"'},[1,5]],[{ko:'"사랑해!"',en:'"Love you!"',zh:'"爱你！"',es:'"¡Te quiero!"'},[7,2]],[{ko:'"계속 빛나 줘"',en:'"Keep shining"',zh:'"继续闪耀吧"',es:'"Sigue brillando"'},[4,3]]]}];
+const LUCK={
+ko:['오늘은 먼저 연락하면 좋은 소식이 와요 💌','작은 선물 같은 하루, 기대해도 좋아요 🎁','노래 한 곡이 기분을 확 바꿔 줄 거예요 🎧','미뤄 둔 일을 시작하기 딱 좋은 날이에요 ✨','오늘의 행운 색은 보라색 💜','칭찬을 하나 들으면 하루 종일 반짝여요 🌟','뜻밖의 사람이 나를 응원하고 있어요 📣','오늘은 나를 위해 달달한 걸 하나 사 주세요 🍰'],
+en:['Reach out first today and good news will follow 💌','A day like a little gift is coming 🎁','One song will totally lift your mood 🎧','A perfect day to start what you put off ✨','Lucky color today: purple 💜','One compliment will make you shine all day 🌟','Someone unexpected is cheering for you 📣','Treat yourself to something sweet today 🍰'],
+zh:['今天主动联系，会有好消息 💌','像小礼物一样的一天，值得期待 🎁','一首歌会让你心情大好 🎧','今天最适合开始拖延的事 ✨','今日幸运色：紫色 💜','一句夸奖会让你闪耀一整天 🌟','有意想不到的人在为你加油 📣','今天给自己买点甜的吧 🍰'],
+es:['Escribe tú primero hoy y llegarán buenas noticias 💌','Hoy será como un pequeño regalo 🎁','Una canción cambiará tu ánimo 🎧','Día perfecto para empezar lo pendiente ✨','Color de la suerte hoy: morado 💜','Un cumplido te hará brillar todo el día 🌟','Alguien inesperado te está animando 📣','Date un capricho dulce hoy 🍰']};
+let luckI=0;
 const LANGS=[['ko','한국어'],['en','EN'],['zh','中文'],['es','ES']];
 const $=id=>document.getElementById(id);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let lang='ko';try{const s=localStorage.getItem('cdt-lang');if(UI[s])lang=s}catch(e){}
@@ -72,10 +79,10 @@ function start(){qi=0;score=Array(8).fill(0);result=null;$('intro').hidden=true;
 function showQ(){const q=Q[qi];$('pg').style.width=(qi/Q.length*100)+'%';$('qn').textContent=UI[lang].qn(qi+1,Q.length);$('q').textContent=q[lang];
  $('opts').innerHTML=q.o.map((o,i)=>`<button class="opt" type="button" data-i="${i}">${esc(o[0][lang])}</button>`).join('')}
 $('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;Q[qi].o[+b.dataset.i][1].forEach((c,k)=>score[c]+=k?1:2);qi++;
- if(qi<Q.length){showQ();$('q').focus()}else{const m=Math.max(...score);const top=score.map((s,i)=>s===m?i:-1).filter(i=>i>=0);result=top[Math.floor(Math.random()*top.length)];$('quiz').hidden=true;$('result').hidden=false;showR();$('res').focus()}});
-function showR(){const c=C[result],d=c[lang];$('res').innerHTML=`<div class="ph"><img src="img/${result+1}.jpg" alt="${esc(d[0])}"><span class="tag">${c.tag}</span><span class="fan">fan art</span></div><div class="rb"><small>${esc(UI[lang].me)}</small><h2>${esc(d[0])}</h2><p>${esc(d[1])}</p><div class="kw">${d[2].map(k=>`<i>#${esc(k)}</i>`).join('')}</div></div>`;$('res').setAttribute('tabindex','-1')}
+ if(qi<Q.length){showQ();$('q').focus()}else{const m=Math.max(...score);const top=score.map((s,i)=>s===m?i:-1).filter(i=>i>=0);result=top[Math.floor(Math.random()*top.length)];luckI=Math.floor(Math.random()*8);$('quiz').hidden=true;$('result').hidden=false;showR();$('res').focus()}});
+function showR(){const c=C[result],d=c[lang];$('res').innerHTML=`<div class="ph"><img src="img/${result+1}.jpg" alt="${esc(d[0])}"><span class="tag">${c.tag}</span><span class="fan">fan art</span></div><div class="rb"><small>${esc(UI[lang].me)}</small><h2>${esc(d[0])}</h2><p>${esc(d[1])}</p><div class="luck"><b>${esc(UI[lang].luck)}</b><span>${esc(LUCK[lang][luckI])}</span></div><div class="kw">${d[2].map(k=>`<i>#${esc(k)}</i>`).join('')}</div></div>`;$('res').setAttribute('tabindex','-1')}
 $('go').onclick=start;$('again').onclick=start;
-$('copy').onclick=async()=>{const d=C[result][lang];try{await navigator.clipboard.writeText(`${UI[lang].me}: ${d[0]}\n${d[1]}\n${d[2].map(k=>'#'+k).join(' ')}`);$('msg').textContent=UI[lang].copied}catch(e){$('msg').textContent=''}};
+$('copy').onclick=async()=>{const d=C[result][lang];try{await navigator.clipboard.writeText(`${UI[lang].me}: ${d[0]}\n${d[1]}\n${UI[lang].luck}: ${LUCK[lang][luckI]}\n${d[2].map(k=>'#'+k).join(' ')}`);$('msg').textContent=UI[lang].copied}catch(e){$('msg').textContent=''}};
 stat();
 </script><a class="mi3back" href="/play/">← MI3 PLAY</a><style>.mi3back{position:fixed;left:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:999;background:#f6f0ff;color:#120d1f;font:800 14px "Gothic A1",system-ui,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}</style>
 </body></html>
