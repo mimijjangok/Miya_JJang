@@ -1,7 +1,7 @@
 // Cloudflare Pages Functions: /api/order
 // 포트폴리오 목록 순서 저장. Cloudflare 설정에 KV 바인딩 ORDER_KV 와 환경 변수 ADMIN_PASSWORD 가 있어야 저장됩니다.
-// GET  /api/order?cat=<분류>  → { order: [slug, ...] }
-// POST /api/order  { cat, order, password } → 비밀번호가 맞으면 저장
+// GET  /api/order?cat=<분류>  → { order: [slug, ...], hidden: [slug, ...] }
+// POST /api/order  { cat, order, hidden, password } → 비밀번호가 맞으면 저장 (hidden = 목록에서 숨길 작업)
 
 const SLUG = /^[a-z0-9-]{1,80}$/;
 const json = (data, status = 200) =>
@@ -19,11 +19,13 @@ function same(a, b) {
 
 export async function onRequestGet({ request, env }) {
   const cat = new URL(request.url).searchParams.get('cat') || '';
-  if (!SLUG.test(cat) || !env.ORDER_KV) return json({ order: [] });
-  const raw = await env.ORDER_KV.get('order:' + cat);
-  let order = [];
-  try { order = JSON.parse(raw || '[]'); } catch { order = []; }
-  return json({ order: Array.isArray(order) ? order.filter((s) => SLUG.test(s)) : [] });
+  if (!SLUG.test(cat) || !env.ORDER_KV) return json({ order: [], hidden: [] });
+  const read = async (k) => {
+    let v = [];
+    try { v = JSON.parse((await env.ORDER_KV.get(k + cat)) || '[]'); } catch { v = []; }
+    return Array.isArray(v) ? v.filter((s) => SLUG.test(s)) : [];
+  };
+  return json({ order: await read('order:'), hidden: await read('hidden:') });
 }
 
 export async function onRequestPost({ request, env }) {
@@ -34,6 +36,8 @@ export async function onRequestPost({ request, env }) {
   const cat = String(b.cat || '');
   const order = Array.isArray(b.order) ? b.order.map(String).filter((s) => SLUG.test(s)).slice(0, 300) : null;
   if (!SLUG.test(cat) || !order) return json({ error: 'bad_request' }, 400);
+  const hidden = Array.isArray(b.hidden) ? b.hidden.map(String).filter((s) => SLUG.test(s)).slice(0, 300) : null;
   await env.ORDER_KV.put('order:' + cat, JSON.stringify(order));
-  return json({ ok: true, order });
+  if (hidden) await env.ORDER_KV.put('hidden:' + cat, JSON.stringify(hidden));
+  return json({ ok: true, order, hidden: hidden || [] });
 }
