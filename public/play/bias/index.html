@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>내 최애 캐릭터는?</title>
+<meta property="og:title" content="내 최애 캐릭터는? · Who is my bias character?">
+<meta property="og:url" content="https://mi3lee.pages.dev/play/bias/">
+<meta property="og:image" content="https://mi3lee.pages.dev/play/bias/img/3.jpg">
+<link rel="icon" href="/play/bias/img/3.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120d1f;--card:#1d1630;--ink:#f6f0ff;--soft:#b9add6;--pink:#ff5fa2;--violet:#9b7bff;--line:rgba(246,240,255,.18)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 20% 0%,#3b1f5e 0,transparent 45%),radial-gradient(circle at 100% 30%,#5e1f48 0,transparent 40%),var(--bg);color:var(--ink);font-family:"Gothic A1",sans-serif;word-break:keep-all}
+.w{max-width:460px;margin:0 auto;padding:16px 16px 40px}
+.lang{display:flex;gap:4px;justify-content:flex-end}.lang button{border:1.5px solid var(--line);background:none;color:var(--ink);border-radius:999px;padding:6px 10px;font:700 12px "Gothic A1";cursor:pointer;min-height:34px}.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+h1{font:900 clamp(30px,8.5vw,40px)/1.15 "Gothic A1";margin:22px 0 8px;letter-spacing:-.02em}h1 span{background:linear-gradient(90deg,var(--pink),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--soft);margin:0 0 18px;line-height:1.55}
+.strip{display:flex;gap:6px;overflow:hidden;margin:0 0 20px}.strip img{width:23%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;flex:none}
+.btn{appearance:none;border:0;background:linear-gradient(90deg,var(--pink),var(--violet));color:#fff;font:800 17px "Gothic A1";padding:15px 22px;border-radius:999px;cursor:pointer;width:100%;min-height:52px}
+.btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.bar{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin:18px 0 14px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--violet));transition:width .3s}
+.qn{color:var(--soft);font-size:13px;font-weight:800}
+.q{font:800 22px/1.35 "Gothic A1";margin:6px 0 16px}
+.opts{display:grid;gap:10px}.opt{text-align:left;background:var(--card);border:1.5px solid var(--line);color:var(--ink);border-radius:16px;padding:15px 16px;font:700 16px/1.4 "Gothic A1";cursor:pointer;min-height:56px}.opt:hover{border-color:var(--pink)}
+.res{background:var(--card);border-radius:22px;overflow:hidden;border:1.5px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.ph{position:relative}.ph img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.fan{position:absolute;right:8px;bottom:6px;font-size:9px;color:#fff;opacity:.45}
+.tag{position:absolute;left:12px;top:12px;background:rgba(18,13,31,.7);border-radius:999px;padding:6px 11px;font:800 12px "Gothic A1"}
+.rb{padding:18px 18px 20px}.rb small{color:var(--pink);font-weight:800}.rb h2{font:900 26px/1.25 "Gothic A1";margin:4px 0 8px}.rb p{margin:0 0 12px;line-height:1.6;color:#e7defa}
+.kw{display:flex;flex-wrap:wrap;gap:6px}.kw i{font-style:normal;font-size:13px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.tiny{font-size:12px;color:var(--soft);margin-top:18px;line-height:1.5}
+[hidden]{display:none!important}
+</style></head><body><div class="w">
+<div class="lang" id="langs" role="group" aria-label="Language"></div>
+<section id="intro"><h1 id="h"></h1><p class="sub" id="s"></p><div class="strip" id="strip" aria-hidden="true"></div><button class="btn" id="go" type="button"></button></section>
+<section id="quiz" hidden><div class="bar"><i id="pg"></i></div><div class="qn" id="qn"></div><h2 class="q" id="q" tabindex="-1"></h2><div class="opts" id="opts"></div></section>
+<section id="result" hidden aria-live="polite"><div class="res" id="res"></div><div class="row"><button class="btn" id="copy" type="button"></button><button class="btn ghost" id="again" type="button"></button></div><p class="tiny" id="msg" role="status"></p></section>
+<p class="tiny" id="tiny"></p>
+</div>
+<script>
+const UI={
+ko:{h:'내 <span>최애 캐릭터</span>는?',s:'질문 5개에 답하면 나와 꼭 맞는 무대 위 최애 캐릭터가 나와요.',go:'테스트 시작',qn:(i,n)=>`질문 ${i}/${n}`,me:'나의 최애 캐릭터',copy:'결과 복사하기',copied:'복사했어요!',again:'다시 하기',tiny:'재미로 하는 테스트예요 · fan art'},
+en:{h:'Who is my <span>bias character</span>?',s:'Answer 5 questions to meet the on-stage character made for you.',go:'Start',qn:(i,n)=>`Question ${i}/${n}`,me:'My bias character',copy:'Copy result',copied:'Copied!',again:'Try again',tiny:'Just for fun · fan art'},
+zh:{h:'我的<span>本命角色</span>是？',s:'回答5个问题，找到和你最合拍的舞台角色。',go:'开始测试',qn:(i,n)=>`第${i}/${n}题`,me:'我的本命角色',copy:'复制结果',copied:'已复制！',again:'再测一次',tiny:'仅供娱乐 · fan art'},
+es:{h:'¿Cuál es mi <span>personaje favorito</span>?',s:'Responde 5 preguntas y conoce al personaje del escenario hecho para ti.',go:'Empezar',qn:(i,n)=>`Pregunta ${i}/${n}`,me:'Mi personaje favorito',copy:'Copiar resultado',copied:'¡Copiado!',again:'Repetir',tiny:'Solo por diversión · fan art'}};
+const C=[
+{tag:'LEADER',ko:['무대 위 리더','앞에 서면 다 같이 힘이 나는 사람. 응원하는 마음이 무대를 끌고 가요.',['리더십','에너지','책임감']],en:['The Stage Leader','When she stands up front, everyone gets stronger. Her energy pulls the whole stage.',['Leader','Energy','Reliable']],zh:['舞台队长','她站在前面，大家都更有力量。她的能量带动整个舞台。',['领导力','能量','可靠']],es:['La líder del escenario','Cuando ella va al frente, todos se animan. Su energía mueve el escenario.',['Líder','Energía','Confiable']]},
+{tag:'VOCAL',ko:['반짝이는 메인 보컬','목소리 하나로 마음을 움직이는 사람. 노래방 가면 꼭 듀엣하고 싶은 타입.',['감성','노래','따뜻함']],en:['The Sparkling Main Vocal','Moves hearts with just her voice. The one you want for a karaoke duet.',['Emotional','Singing','Warm']],zh:['闪亮主唱','一开口就能打动人心。去KTV一定想和她合唱。',['感性','唱歌','温暖']],es:['La vocalista brillante','Conmueve con solo su voz. Con ella quieres un dueto en el karaoke.',['Emotiva','Canto','Cálida']]},
+{tag:'HEART',ko:['손하트 윙크 요정','애교와 센스가 넘쳐요. 하트 하나로 오늘 하루를 살려 주는 사람.',['애교','센스','팬서비스']],en:['The Wink & Heart Fairy','Full of charm and wit. One finger heart saves your whole day.',['Charming','Witty','Fan service']],zh:['比心眨眼精灵','可爱又有梗，一个比心就能拯救你的一天。',['撒娇','机灵','宠粉']],es:['El hada del guiño','Llena de encanto. Un corazón suyo te salva el día.',['Encanto','Ingenio','Fan service']]},
+{tag:'PEACE',ko:['보랏빛 걸크러시','쿨하지만 장난기 가득. 무대에선 카리스마, 무대 밖에선 개구쟁이.',['카리스마','장난기','쿨함']],en:['The Purple Girl Crush','Cool but playful. Charisma on stage, a prankster off stage.',['Charisma','Playful','Cool']],zh:['紫色女帅','酷中带皮，台上有气场，台下是捣蛋鬼。',['气场','调皮','酷']],es:['La chica genial morada','Genial pero juguetona. Carisma en el escenario, traviesa fuera.',['Carisma','Juguetona','Cool']]},
+{tag:'DREAMY',ko:['라벤더 꿈결 소녀','조용히 빛나는 분위기 담당. 뒤돌아보는 순간 다들 반해요.',['분위기','신비','우아함']],en:['The Lavender Dreamer','Quietly glowing, in charge of the mood. Everyone falls when she looks back.',['Mood','Mystery','Grace']],zh:['薰衣草梦幻少女','安静发光的氛围担当，一回眸大家都心动。',['氛围','神秘','优雅']],es:['La soñadora lavanda','Brilla en silencio. Todos se enamoran cuando mira atrás.',['Ambiente','Misterio','Gracia']]},
+{tag:'SUNNY',ko:['핑크빛 햇살 보컬','웃음소리가 노래처럼 들리는 사람. 같이 있으면 기분이 밝아져요.',['밝음','웃음','긍정']],en:['The Pink Sunshine Vocal','Her laugh sounds like a song. Being near her lifts your mood.',['Bright','Laughter','Positive']],zh:['粉色阳光主唱','笑声像歌一样，和她在一起心情就变好。',['开朗','笑容','正能量']],es:['La vocalista rosa','Su risa suena a canción. A su lado te alegras.',['Alegre','Risas','Positiva']]},
+{tag:'DANCE',ko:['블루 댄스 에이스','음악만 나오면 몸이 먼저 반응해요. 무대를 찢는 퍼포먼스 담당.',['댄스','열정','자신감']],en:['The Blue Dance Ace','Her body moves before the beat drops. Born to own the stage.',['Dance','Passion','Confident']],zh:['蓝色舞担王牌','音乐一响身体先动，炸场表演担当。',['舞蹈','热情','自信']],es:['La as del baile azul','Se mueve antes del ritmo. Nació para dominar el escenario.',['Baile','Pasión','Segura']]},
+{tag:'LOVE',ko:['하트 뿜뿜 에너지','팬들을 진심으로 아끼는 사람. 두 팔 하트로 마음을 다 보여줘요.',['진심','다정','팬사랑']],en:['The Big-Heart Energy','Truly cherishes her fans and shows it all with an arm heart.',['Sincere','Sweet','Fan love']],zh:['爱心满满能量','真心珍惜粉丝，用双手比心表达一切。',['真心','温柔','宠粉']],es:['Energía de corazón','Quiere de verdad a sus fans y lo muestra con un gran corazón.',['Sincera','Dulce','Amor por fans']]}];
+// questions: each option gives points to characters
+const Q=[
+{ko:'무대에 서면 나는?',en:'On stage, I am…',zh:'站上舞台的我？',es:'En el escenario, yo…',o:[[{ko:'맨 앞에서 분위기를 끌어요',en:'Up front, leading the vibe',zh:'站最前面带气氛',es:'Al frente, guiando'},[0,6]],[{ko:'노래로 마음을 전해요',en:'Speak through my voice',zh:'用歌声传达心意',es:'Hablo con mi voz'},[1,5]],[{ko:'팬들과 눈 맞추며 하트!',en:'Eye contact and hearts!',zh:'和粉丝对视比心！',es:'¡Miradas y corazones!'},[2,7]],[{ko:'조용히 분위기를 만들어요',en:'Quietly set the mood',zh:'安静地营造氛围',es:'Creo ambiente en silencio'},[4,3]]]},
+{ko:'좋아하는 색은?',en:'Favorite color?',zh:'喜欢的颜色？',es:'¿Color favorito?',o:[[{ko:'반짝이는 실버',en:'Shiny silver',zh:'闪亮银色',es:'Plata brillante'},[0,7]],[{ko:'블루 & 보라',en:'Blue & purple',zh:'蓝色和紫色',es:'Azul y morado'},[3,6]],[{ko:'러블리 핑크',en:'Lovely pink',zh:'可爱粉色',es:'Rosa'},[2,5]],[{ko:'라벤더 & 화이트',en:'Lavender & white',zh:'薰衣草和白色',es:'Lavanda y blanco'},[4,1]]]},
+{ko:'쉬는 날 나는?',en:'On a day off, I…',zh:'休息日的我？',es:'En mi día libre…',o:[[{ko:'친구들 모아 놀러 가요',en:'Gather friends and go out',zh:'约朋友出去玩',es:'Salgo con amigos'},[0,5]],[{ko:'노래방이나 플레이리스트 정리',en:'Karaoke or playlists',zh:'KTV或整理歌单',es:'Karaoke o playlists'},[1,4]],[{ko:'춤 영상 따라 하기',en:'Learn a dance cover',zh:'跟跳舞蹈视频',es:'Aprendo un baile'},[6,3]],[{ko:'셀카 찍고 SNS 하기',en:'Selfies and social media',zh:'自拍刷社交网络',es:'Selfies y redes'},[2,7]]]},
+{ko:'친구들이 말하는 나는?',en:'My friends say I am…',zh:'朋友眼中的我？',es:'Mis amigos dicen que soy…',o:[[{ko:'믿음직한 사람',en:'Reliable',zh:'靠谱',es:'Confiable'},[0,1]],[{ko:'웃음 버튼',en:'Their laugh button',zh:'开心果',es:'Su botón de risa'},[5,2]],[{ko:'쿨한데 장난꾸러기',en:'Cool but a prankster',zh:'酷但很皮',es:'Cool pero traviesa'},[3,6]],[{ko:'다정하고 섬세해',en:'Sweet and thoughtful',zh:'温柔细心',es:'Dulce y atenta'},[7,4]]]},
+{ko:'응원봉을 든 순간, 하고 싶은 말은?',en:'Holding a lightstick, I want to say…',zh:'举起应援棒的瞬间，想说？',es:'Con el lightstick en la mano, quiero decir…',o:[[{ko:'"같이 가자!"',en:'"Let\'s go together!"',zh:'"一起走吧！"',es:'"¡Vamos juntos!"'},[0,6]],[{ko:'"오늘 목소리 최고야"',en:'"Your voice is the best today"',zh:'"今天声音最棒"',es:'"Hoy tu voz es la mejor"'},[1,5]],[{ko:'"사랑해!"',en:'"Love you!"',zh:'"爱你！"',es:'"¡Te quiero!"'},[7,2]],[{ko:'"계속 빛나 줘"',en:'"Keep shining"',zh:'"继续闪耀吧"',es:'"Sigue brillando"'},[4,3]]]}];
+const LANGS=[['ko','한국어'],['en','EN'],['zh','中文'],['es','ES']];
+const $=id=>document.getElementById(id);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let lang='ko';try{const s=localStorage.getItem('cdt-lang');if(UI[s])lang=s}catch(e){}
+let qi=0,score=[],result=null;
+$('strip').innerHTML=[1,2,3,4].map(i=>`<img src="img/${i}.jpg" alt="">`).join('');
+function stat(){const u=UI[lang];document.documentElement.lang=lang;$('h').innerHTML=u.h;$('s').textContent=u.s;$('go').textContent=u.go;$('copy').textContent=u.copy;$('again').textContent=u.again;$('tiny').textContent=u.tiny;document.title=$('h').textContent;
+ $('langs').innerHTML=LANGS.map(([k,n])=>`<button type="button" data-l="${k}" aria-pressed="${k===lang}">${n}</button>`).join('');if(!$('quiz').hidden)showQ();if(result!=null)showR()}
+$('langs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.l;try{localStorage.setItem('cdt-lang',lang)}catch(x){}stat()});
+function start(){qi=0;score=Array(8).fill(0);result=null;$('intro').hidden=true;$('result').hidden=true;$('quiz').hidden=false;showQ();$('q').focus()}
+function showQ(){const q=Q[qi];$('pg').style.width=(qi/Q.length*100)+'%';$('qn').textContent=UI[lang].qn(qi+1,Q.length);$('q').textContent=q[lang];
+ $('opts').innerHTML=q.o.map((o,i)=>`<button class="opt" type="button" data-i="${i}">${esc(o[0][lang])}</button>`).join('')}
+$('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;Q[qi].o[+b.dataset.i][1].forEach((c,k)=>score[c]+=k?1:2);qi++;
+ if(qi<Q.length){showQ();$('q').focus()}else{const m=Math.max(...score);const top=score.map((s,i)=>s===m?i:-1).filter(i=>i>=0);result=top[Math.floor(Math.random()*top.length)];$('quiz').hidden=true;$('result').hidden=false;showR();$('res').focus()}});
+function showR(){const c=C[result],d=c[lang];$('res').innerHTML=`<div class="ph"><img src="img/${result+1}.jpg" alt="${esc(d[0])}"><span class="tag">${c.tag}</span><span class="fan">fan art</span></div><div class="rb"><small>${esc(UI[lang].me)}</small><h2>${esc(d[0])}</h2><p>${esc(d[1])}</p><div class="kw">${d[2].map(k=>`<i>#${esc(k)}</i>`).join('')}</div></div>`;$('res').setAttribute('tabindex','-1')}
+$('go').onclick=start;$('again').onclick=start;
+$('copy').onclick=async()=>{const d=C[result][lang];try{await navigator.clipboard.writeText(`${UI[lang].me}: ${d[0]}\n${d[1]}\n${d[2].map(k=>'#'+k).join(' ')}`);$('msg').textContent=UI[lang].copied}catch(e){$('msg').textContent=''}};
+stat();
+</script><a class="mi3back" href="/play/">← MI3 PLAY</a><style>.mi3back{position:fixed;left:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:999;background:#f6f0ff;color:#120d1f;font:800 14px "Gothic A1",system-ui,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}</style>
+</body></html>
