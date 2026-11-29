@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import { Link, Navigate, useParams } from "react-router";
-import { ArrowLeft, ArrowRight, Download, GripVertical } from "lucide-react";
+import { ArrowLeft, ArrowRight, Download, Eye, EyeOff, GripVertical } from "lucide-react";
 import { WorkThumb } from "../components/WorkThumb";
 import { CopyrightNotice } from "../components/CopyrightNotice";
 import { categories, freeTemplates, getCategory, getWorksByCategory } from "../data/projects";
@@ -13,8 +13,10 @@ const MIN_SLOTS = 8;
 export const WorkList = () => {
   const { cat } = useParams();
   const category = getCategory(cat);
-  // 저장된 순서 (모든 방문자 공통) + 주인 전용 순서 편집
+  // 저장된 순서·숨김 (모든 방문자 공통) + 주인 전용 편집
   const [savedOrder, setSavedOrder] = useState<string[] | null>(null);
+  const [hidden, setHidden] = useState<string[]>([]);
+  const [editHidden, setEditHidden] = useState<string[]>([]);
   const [editing, setEditing] = useState(false);
   const [editList, setEditList] = useState<string[]>([]);
   const [drag, setDrag] = useState<number | null>(null);
@@ -31,12 +33,16 @@ export const WorkList = () => {
   });
 
   useEffect(() => {
-    setSavedOrder(null); setEditing(false); setMsg("");
+    setSavedOrder(null); setHidden([]); setEditing(false); setMsg("");
     if (!cat) return;
     let alive = true;
     fetch(`/api/order?cat=${encodeURIComponent(cat)}`)
       .then((r) => (r.ok ? r.json() : { order: [] }))
-      .then((d) => { if (alive && Array.isArray(d.order) && d.order.length) setSavedOrder(d.order.map(String)); })
+      .then((d) => {
+        if (!alive) return;
+        if (Array.isArray(d.order) && d.order.length) setSavedOrder(d.order.map(String));
+        if (Array.isArray(d.hidden)) setHidden(d.hidden.map(String));
+      })
       .catch(() => {});
     return () => { alive = false; };
   }, [cat]);
@@ -49,14 +55,16 @@ export const WorkList = () => {
   if (!category) return <Navigate to="/works" replace />;
 
   const baseList = getWorksByCategory(category.slug);
-  const list = savedOrder
+  const ordered = savedOrder
     ? [
         ...savedOrder.map((s) => baseList.find((w) => w.slug === s)).filter((w): w is (typeof baseList)[number] => !!w),
         ...baseList.filter((w) => !savedOrder.includes(w.slug)),
       ]
     : baseList;
-  const shown = editing ? editList.map((s) => list.find((w) => w.slug === s)!).filter(Boolean) : list;
-  const startEdit = () => { setEditList(list.map((w) => w.slug)); setMsg(""); setEditing(true); };
+  const list = ordered.filter((w) => !hidden.includes(w.slug));
+  const shown = editing ? editList.map((s) => ordered.find((w) => w.slug === s)!).filter(Boolean) : list;
+  const startEdit = () => { setEditList(ordered.map((w) => w.slug)); setEditHidden(hidden); setMsg(""); setEditing(true); };
+  const toggleHide = (slug: string) => setEditHidden((h) => (h.includes(slug) ? h.filter((x) => x !== slug) : [...h, slug]));
   const move = (from: number, to: number) => {
     if (to < 0 || to >= editList.length || from === to) return;
     const next = [...editList];
@@ -71,10 +79,10 @@ export const WorkList = () => {
       const r = await fetch("/api/order", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ cat: category.slug, order: editList, password: pw }),
+        body: JSON.stringify({ cat: category.slug, order: editList, hidden: editHidden, password: pw }),
       });
       const d = await r.json().catch(() => ({}));
-      if (r.ok) { setSavedOrder(editList); setEditing(false); setMsg("저장했어요. 모든 방문자에게 이 순서로 보여요."); }
+      if (r.ok) { setSavedOrder(editList); setHidden(editHidden); setEditing(false); setMsg("저장했어요. 모든 방문자에게 이 순서로 보이고, 숨긴 작업은 안 보여요."); }
       else if (d.error === "wrong_password") setMsg("비밀번호가 맞지 않아요.");
       else if (d.error === "not_configured") setMsg("저장 공간이 아직 연결되지 않았어요. (클라우드플레어 설정 필요)");
       else setMsg("저장하지 못했어요. 다시 시도해 주세요.");
@@ -204,7 +212,7 @@ export const WorkList = () => {
         <span>Total {String(list.length).padStart(2, "0")}</span>
         {isOwner && !editing && (
           <button type="button" onClick={startEdit} className="border border-black px-3 py-2 text-[11px] font-bold tracking-widest text-black hover:bg-black hover:text-white transition-colors">
-            순서 편집
+            순서 편집 · 숨기기
           </button>
         )}
       </div>
@@ -212,7 +220,7 @@ export const WorkList = () => {
         <div className="mb-6 border border-black p-4 flex flex-wrap items-center gap-3 normal-case">
           {editing && (
             <>
-              <span className="text-sm font-bold">카드를 끌어서 놓거나 ← → 버튼으로 순서를 바꾸세요.</span>
+              <span className="text-sm font-bold">카드를 끌어서 놓거나 ← → 버튼으로 순서를 바꾸고, 눈 버튼으로 숨기거나 다시 보이게 하세요.</span>
               <input
                 type="password"
                 value={pw}
@@ -243,7 +251,7 @@ export const WorkList = () => {
             onDragOver={(e) => e.preventDefault()}
             onDrop={(e) => { e.preventDefault(); if (drag !== null) move(drag, i); setDrag(null); }}
             onDragEnd={() => setDrag(null)}
-            className={`block cursor-grab active:cursor-grabbing outline outline-2 outline-offset-4 ${drag === i ? "outline-[#05D920] opacity-50" : "outline-dashed outline-zinc-300"}`}
+            className={`block cursor-grab active:cursor-grabbing outline outline-2 outline-offset-4 ${drag === i ? "outline-[#05D920] opacity-50" : editHidden.includes(w.slug) ? "outline-dashed outline-red-400 opacity-40" : "outline-dashed outline-zinc-300"}`}
           >
             <div className="aspect-[4/3] bg-zinc-100 overflow-hidden mb-3 pointer-events-none">
               <WorkThumb work={w} />
@@ -253,9 +261,11 @@ export const WorkList = () => {
               <span className="flex gap-1">
                 <button type="button" aria-label="앞으로" onClick={() => move(i, i - 1)} className="w-9 h-9 border border-zinc-300 text-sm hover:bg-black hover:text-white">←</button>
                 <button type="button" aria-label="뒤로" onClick={() => move(i, i + 1)} className="w-9 h-9 border border-zinc-300 text-sm hover:bg-black hover:text-white">→</button>
+                <button type="button" aria-label={editHidden.includes(w.slug) ? "다시 보이기" : "숨기기"} aria-pressed={editHidden.includes(w.slug)} onClick={() => toggleHide(w.slug)} className={`w-9 h-9 border text-sm flex items-center justify-center ${editHidden.includes(w.slug) ? "border-red-400 text-red-500" : "border-zinc-300"} hover:bg-black hover:text-white`}>{editHidden.includes(w.slug) ? <EyeOff size={14} /> : <Eye size={14} />}</button>
               </span>
             </div>
             <h3 className="text-sm md:text-base font-bold leading-snug">{w.name}</h3>
+            {editHidden.includes(w.slug) && <p className="text-xs text-red-500 mt-1">숨김 — 방문자에게 안 보여요</p>}
           </div>
         ))}
         {!editing && list.map((w, i) => (
