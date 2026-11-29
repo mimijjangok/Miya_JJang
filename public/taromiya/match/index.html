@@ -82,6 +82,10 @@ box-shadow:0 1px 0 var(--line),0 14px 30px -18px rgba(60,30,20,.35);transform:ro
 .tiny{font-size:13px;color:var(--soft);margin-top:24px}
 @media(max-width:820px){.main{grid-template-columns:minmax(0,1fr)}.board{transform:none}}
 @media(prefers-reduced-motion:reduce){.inner{transition:none}.card.miss .inner{animation:none}}
+.front{padding:0!important;overflow:hidden;display:block!important}
+.front img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.front b{position:absolute;left:0;right:0;bottom:0;padding:14px 4px 6px;background:linear-gradient(transparent,rgba(26,26,26,.78));color:#fff;text-align:center;font-size:clamp(13px,2.2vw,17px)!important}
+.credit{font-size:12px;color:var(--soft,#6b6b6b);text-align:center;margin-top:14px}
 </style>
 </head>
 <body>
@@ -141,17 +145,18 @@ box-shadow:0 1px 0 var(--line),0 14px 30px -18px rgba(60,30,20,.35);transform:ro
   </div>
 </div>
 
+<p class="credit">카드 그림: 송나라 등 중국 옛 그림 · 퍼블릭 도메인 (Wikimedia Commons)</p>
 <script>
 {
 const CARDS=[
- {id:'sun',name:'태양',msg:'오늘은 그냥 너답게 웃으면 다 풀려, 미미야!'},
- {id:'moon',name:'달',msg:'마음이 좀 흔들려도 괜찮아. 밤엔 원래 그래.'},
- {id:'star',name:'별',msg:'작게 빌었던 소원, 생각보다 가까이 와 있어.'},
- {id:'lovers',name:'연인',msg:'누가 너한테 먼저 연락할지도? 폰 자주 봐!'},
- {id:'cup',name:'컵',msg:'오늘은 좋아하는 사람이랑 맛있는 거 먹는 날.'},
- {id:'sword',name:'검',msg:'할 말은 오늘 하는 게 좋아. 짧고 분명하게!'},
- {id:'wheel',name:'수레바퀴',msg:'흐름이 바뀌는 중이야. 기다리던 일이 움직여.'},
- {id:'magic',name:'마법사',msg:'필요한 건 이미 다 갖고 있어. 시작만 하면 돼.'}
+ {id:'sun',img:'img/1.jpg',name:'비파와 산새',msg:'오늘은 그냥 너답게 웃으면 다 풀려, 미미야!'},
+ {id:'moon',img:'img/2.jpg',name:'납매와 새',msg:'마음이 좀 흔들려도 괜찮아. 밤엔 원래 그래.'},
+ {id:'star',img:'img/3.jpg',name:'꽃바구니',msg:'작게 빌었던 소원, 생각보다 가까이 와 있어.'},
+ {id:'lovers',img:'img/4.jpg',name:'사계절 꽃',msg:'누가 너한테 먼저 연락할지도? 폰 자주 봐!'},
+ {id:'cup',img:'img/5.jpg',name:'겨울 참새',msg:'오늘은 좋아하는 사람이랑 맛있는 거 먹는 날.'},
+ {id:'sword',img:'img/6.jpg',name:'꽃가지의 새',msg:'할 말은 오늘 하는 게 좋아. 짧고 분명하게!'},
+ {id:'wheel',img:'img/7.jpg',name:'대나무와 새',msg:'흐름이 바뀌는 중이야. 기다리던 일이 움직여.'},
+ {id:'magic',img:'img/8.jpg',name:'문인의 연회',msg:'필요한 건 이미 다 갖고 있어. 시작만 하면 돼.'}
 ];
 const $=id=>document.getElementById(id);
 const grid=$('grid');
@@ -167,7 +172,7 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random
 function render(){
   grid.innerHTML=deck.map((c,i)=>`<button class="card" type="button" data-i="${i}" aria-label="뒤집힌 카드 ${i+1}">
     <span class="inner"><span class="face back"><svg viewBox="0 0 140 150" aria-hidden="true"><use href="#s-miya" width="140" height="150"/></svg></span>
-    <span class="face front"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#s-${c.id}"/></svg><b>${c.name}</b></span></span></button>`).join('');
+    <span class="face front"><img src="${c.img}" alt="" loading="lazy"><b>${c.name}</b></span></span></button>`).join('');
   $('found').innerHTML=CARDS.map(c=>`<li data-id="${c.id}">${c.name}</li>`).join('');
 }
 
