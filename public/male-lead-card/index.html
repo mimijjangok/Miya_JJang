@@ -82,6 +82,11 @@ transition:transform .55s cubic-bezier(.3,.7,.3,1.15),translate .2s;box-shadow:0
 .line{margin-top:14px;padding:14px 16px;border-radius:14px;background:#161212;color:#fff;display:grid;gap:10px}
 .line .q{font:700 18px/1.5 "Noto Serif KR","Noto Serif SC",serif}.line .q::before{content:"“"}.line .q::after{content:"”"}
 .btn.voice{background:var(--red,#D7263D);border-color:var(--red,#D7263D);color:#fff;justify-self:start}
+.vbtn{white-space:nowrap;position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;background:rgba(215,38,61,.95);color:#fff;border:2px solid #fff;border-radius:999px;padding:10px 18px;font:800 16px "Gothic A1",sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35);min-height:48px;z-index:2;animation:vb 1.6s ease-in-out infinite}
+.vbtn span{font-size:20px}.vbtn:focus-visible{outline:3px solid #161212;outline-offset:2px}
+.vbtn.on{animation:none;background:#161212}
+@keyframes vb{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.06)}}
+@media(prefers-reduced-motion:reduce){.vbtn{animation:none}}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.fc,.big .in{transition:none}}
 </style>
@@ -97,7 +102,7 @@ transition:transform .55s cubic-bezier(.3,.7,.3,1.15),translate .2s;box-shadow:0
   </section>
   <section id="res" class="res" hidden>
     <div class="big" id="big"><span class="in"><span class="face bk"><span>緣</span></span><span class="face fr"><span class="art" id="art"></span><span class="tag"><b id="cname"></b><i id="cch"></i></span></span></span></div>
-    <div class="say" id="say" hidden><small id="slab"></small><h2 id="stitle"></h2><p id="smsg"></p><div class="line" id="lbox" hidden><span class="q" id="lline"></span><button class="btn sm voice" id="voice" type="button"></button></div></div>
+    <div class="say" id="say" hidden><small id="slab"></small><h2 id="stitle"></h2><p id="smsg"></p><div class="line" id="lbox" hidden><span class="q" id="lline"></span></div></div>
     <div class="mine" id="mine" hidden><label class="btn up" for="ph" id="upl"></label><input type="file" id="ph" accept="image/*" class="sr"><button class="btn ghost sm" id="rm" type="button" hidden></button><p id="phn"></p></div>
     <div class="row" id="btns" hidden><button class="btn" id="copy" type="button"></button><button class="btn ghost" id="again" type="button"></button></div>
   </section>
@@ -177,19 +182,20 @@ function texts(){
   ptexts();if(chosen)fill();
 }
 
-const VT={ko:'🔊 남주 목소리로 듣기',en:'🔊 Hear him say it',zh:'🔊 听他说',es:'🔊 Escúchalo'};
+const VT={ko:'목소리 듣기',en:'Hear his voice',zh:'听他说',es:'Escuchar su voz'};
 const VL={ko:'ko-KR',en:'en-US',zh:'zh-CN',es:'es-ES'};
 function speak(){if(!chosen||!chosen.line||!('speechSynthesis' in window))return;const sy=window.speechSynthesis;sy.cancel();
   const u=new SpeechSynthesisUtterance(chosen.line[lang]);u.lang=VL[lang];
   const vs=sy.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().startsWith(VL[lang].slice(0,2)));
-  const male=vs.find(v=>/male|man|minsu|injoon|hyunsu|yunjhe|kangkang|yunxi|yunyang|guy|davis|daniel|alex|fred|jorge|diego|pablo|thomas|aaron|reed|rocko/i.test(v.name)&&!/female/i.test(v.name));
+  const male=vs.find(v=>/(^|[^e])male|injoon|hyunsu|minsu|bongjin|gookmin|kob-|kod-|yunxi|yunjian|yunyang|yunjhe|kangkang|liang|li-mu|guy|davis|daniel|alex|fred|aaron|reed|rocko|grandpa|eddy|jorge|diego|pablo|alvaro|thomas/i.test(v.name)&&!/female|yuna|sora|xiaoxiao|tingting|samantha|karen|monica|paulina/i.test(v.name));
   if(male)u.voice=male;else if(vs[0])u.voice=vs[0];
-  u.pitch=male?0.95:0.6;u.rate=0.92;sy.speak(u)}
+  u.pitch=male?0.9:0.1;u.rate=0.9;const vb=document.getElementById('voice');if(vb)vb.classList.add('on');u.onend=u.onerror=()=>{const b=document.getElementById('voice');if(b)b.classList.remove('on')};sy.speak(u)}
 function fill(){
   const u=U(),c=chosen;
-  $('art').innerHTML=art(c);$('cname').textContent=c.name[lang];$('cch').textContent=c.ch;
+  $('art').innerHTML=art(c)+(c.line&&('speechSynthesis' in window)?`<button class="vbtn" id="voice" type="button"><span aria-hidden="true">🔊</span><b></b></button>`:'');$('cname').textContent=c.name[lang];$('cch').textContent=c.ch;
   $('slab').textContent=u.today;$('stitle').textContent=c.type[lang];$('smsg').textContent=c.msg[lang];
-  $('lbox').hidden=!c.line;if(c.line){$('lline').textContent=c.line[lang];$('voice').textContent=VT[lang]||VT.en;$('voice').hidden=!('speechSynthesis' in window)}
+  $('lbox').hidden=!c.line;if(c.line){$('lline').textContent=c.line[lang]}
+  const vb=document.getElementById('voice');if(vb){vb.querySelector('b').textContent=VT[lang]||VT.en}
 }
 function deal(){
   deck=shuffle([...D.cards]);chosen=null;
@@ -217,7 +223,7 @@ $('ph').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;con
   im.onload=()=>{const k=Math.min(1,700/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
   myPhoto=c.toDataURL('image/jpeg',.85);URL.revokeObjectURL(url);try{localStorage.setItem(D.key+'-photo',myPhoto)}catch(e){}ptexts();if(chosen)fill()};im.src=url;e.target.value=''});
 $('rm').addEventListener('click',()=>{myPhoto=null;try{localStorage.removeItem(D.key+'-photo')}catch(e){}ptexts();if(chosen)fill();$('upl').focus()});
-$('voice').addEventListener('click',speak);
+$('art').addEventListener('click',e=>{if(e.target.closest('#voice'))speak()});
 texts();deal();
 }
 </script>
