@@ -32,7 +32,7 @@ label.btn:focus-within{outline:3px solid var(--ivory);outline-offset:2px}
 </style></head><body>
 <canvas id="c" aria-label="3D"></canvas>
 <div class="top"><div class="ttl" data-t="title"></div><div class="lang" id="langs" role="group" aria-label="Language"></div></div>
-<a class="mi3back" href="/play/">← MI3 PLAY</a>
+<a class="mi3back" href="/play/">← 게임 목록</a>
 <div class="ov" id="intro"><div class="panel"><h1 data-t="title"></h1><p data-t="sub"></p><ol class="steps" id="steps"></ol><button class="btn" id="go" type="button" data-t="start"></button></div></div>
 <div class="hud" style="display:flex;gap:6px;padding:4px;top:calc(max(10px,env(safe-area-inset-top)) + 96px)"><button class="btn ghost" style="min-height:36px;padding:6px 12px;font-size:13px" id="undo" type="button" data-t="undo"></button><button class="btn ghost" style="min-height:36px;padding:6px 12px;font-size:13px" id="clear" type="button" data-t="clear"></button><button class="btn" style="min-height:36px;padding:6px 12px;font-size:13px" id="save" type="button" data-t="save"></button></div>
 <p class="tiny" id="msg" role="status" style="position:fixed;top:190px;width:100%;text-align:center;z-index:5"></p>
@@ -4273,4 +4273,5 @@ three/build/three.module.js:
    *)
 */
 </script>
+<style id="mi3back-top">body .mi3back{top:calc(max(10px,env(safe-area-inset-top)) + 46px)!important}.mi3back{position:fixed!important;top:max(10px,env(safe-area-inset-top))!important;bottom:auto!important;left:10px!important;z-index:9999!important;background:#FF4D6D!important;color:#fff!important;border:2px solid #fff!important;font:800 15px "Gothic A1",system-ui,sans-serif!important;padding:9px 16px!important;border-radius:999px!important;box-shadow:0 4px 14px rgba(0,0,0,.35)!important;min-height:44px!important;display:inline-flex!important;align-items:center!important;text-decoration:none!important}.mi3back:active{transform:scale(.96)}</style>
 </body></html>

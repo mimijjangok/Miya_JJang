@@ -32,7 +32,7 @@ label.btn:focus-within{outline:3px solid var(--ivory);outline-offset:2px}
 </style></head><body>
 <canvas id="c" aria-label="3D"></canvas>
 <div class="top"><div class="ttl" data-t="title"></div><div class="lang" id="langs" role="group" aria-label="Language"></div></div>
-<a class="mi3back" href="/play/">← MI3 PLAY</a>
+<a class="mi3back" href="/play/">← 게임 목록</a>
 <div class="hud"><span data-t="count"></span> <b id="n">0</b></div>
 <div class="ov" id="intro"><div class="panel"><h1 data-t="title"></h1><p data-t="sub"></p><ol class="steps" id="steps"></ol><button class="btn" id="go" type="button" data-t="start"></button></div></div>
 <div class="dock"><input id="wish" maxlength="18" data-ph="ph" aria-label="wish" style="flex:1 1 100%;min-width:0;max-width:520px;background:rgba(239,230,218,.1);border:1.5px solid rgba(239,230,218,.4);color:#EFE6DA;border-radius:999px;padding:12px 16px;font:16px Gothic A1,sans-serif"><button class="btn" id="fly" type="button" data-t="fly"></button><label class="btn ghost" for="ph" data-t="photo" style="display:inline-flex;align-items:center;cursor:pointer"></label><input type="file" id="ph" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0"><button class="btn ghost" id="save" type="button" data-t="save"></button></div>
@@ -4272,4 +4272,5 @@ three/build/three.module.js:
    *)
 */
 </script>
+<style id="mi3back-top">body .mi3back{top:calc(max(10px,env(safe-area-inset-top)) + 46px)!important}.mi3back{position:fixed!important;top:max(10px,env(safe-area-inset-top))!important;bottom:auto!important;left:10px!important;z-index:9999!important;background:#FF4D6D!important;color:#fff!important;border:2px solid #fff!important;font:800 15px "Gothic A1",system-ui,sans-serif!important;padding:9px 16px!important;border-radius:999px!important;box-shadow:0 4px 14px rgba(0,0,0,.35)!important;min-height:44px!important;display:inline-flex!important;align-items:center!important;text-decoration:none!important}.mi3back:active{transform:scale(.96)}</style>
 </body></html>
