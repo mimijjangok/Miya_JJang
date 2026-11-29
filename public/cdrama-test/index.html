@@ -81,6 +81,20 @@ body{margin:0;word-break:keep-all;background:var(--bg);color:var(--ink);font:16p
 .tiny{font-size:13px;color:var(--soft);margin-top:20px}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.prog i{transition:none}}
+
+.picks li{flex-direction:row!important;gap:12px;padding:12px!important;align-items:flex-start}
+.picks li::before{left:6px!important;top:6px!important;z-index:2}
+.picks .mp{flex:none;width:64px;height:96px;border-radius:8px;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.35);font:700 15px/1.05 "Noto Serif SC",serif;letter-spacing:.06em;padding:6px 0;overflow:hidden;box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
+.g-x{background:linear-gradient(160deg,#f3a6b6,#b9375a)}.g-p{background:linear-gradient(160deg,#c43a3a,#4a0f16)}.g-r{background:linear-gradient(160deg,#ffb3c1,#ff6f91)}.g-w{background:linear-gradient(160deg,#5c5458,#161212)}
+.pi{min-width:0;display:flex;flex-direction:column;gap:3px}
+.pi b{font:700 17px/1.3 "Noto Serif SC","Noto Serif KR",serif}
+.picks .pi .en{font-size:13px;color:var(--soft)}
+.pi p{margin:2px 0 0;font-size:14px;line-height:1.5}
+.wh{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:4px}
+.wl{font-size:12px;color:var(--soft);width:100%}
+.wh i{font-style:normal;font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--paper);border:1.5px solid var(--line)}
+.fw{font-size:13px;font-weight:700;color:var(--red);margin-top:4px;text-decoration:none}
+.fw:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -119,16 +133,16 @@ body{margin:0;word-break:keep-all;background:var(--bg);color:var(--ink);font:16p
   </section>
 
   <p class="tiny" id="t-note"></p>
-  <p class="tiny"><a href="https://mi3lee.pages.dev/" style="color:inherit">made by MI3___LEE</a></p>
+  <p class="tiny"><a href="/male-lead-card/" style="color:inherit">Today's Male Lead Card →</a> · <a href="https://mi3lee.pages.dev/" style="color:inherit">made by MI3___LEE</a></p>
 </div>
 
 <script>
 {
 const UI={
- en:{title:'Which C-drama heroine are you?',sub:'6 questions. Find your genre, your story and your perfect male lead.',start:'Start the test',q:'Question',of:'of',genre:'Your drama',tropes:'Your story would have',match:'Your male lead',copy:'Copy my result',copied:'Copied!',fail:'Copy did not work',retry:'Try again',shot:'Tip: screenshot this poster and share it to your story.',note:'Just for fun. Characters are original drawings; no actors\' photos are used.',picks:'Dramas to watch next',me:'My C-drama heroine type'},
- zh:{title:'你是哪种中剧女主？',sub:'6道题，找到你的剧种、你的故事和你的命定男主。',start:'开始测试',genre:'你的剧',tropes:'你的剧情一定会有',match:'你的男主',copy:'复制我的结果',copied:'已复制！',fail:'复制失败',retry:'再测一次',shot:'小贴士：截图这张海报，分享到你的快拍吧。',note:'仅供娱乐。角色为原创插画，未使用任何演员照片。',picks:'推荐给你的剧',me:'我的中剧女主类型'},
- es:{title:'¿Qué protagonista de C-drama eres?',sub:'6 preguntas. Descubre tu género, tu historia y tu protagonista ideal.',start:'Empezar el test',genre:'Tu drama',tropes:'Tu historia tendría',match:'Tu protagonista',copy:'Copiar mi resultado',copied:'¡Copiado!',fail:'No se pudo copiar',retry:'Repetir',shot:'Consejo: haz captura de este póster y compártelo en tu historia.',note:'Solo por diversión. Los personajes son dibujos originales; no se usan fotos de actores.',picks:'Dramas para ver después',me:'Mi tipo de protagonista de C-drama'},
- ko:{title:'나는 어떤 중드 여주일까?',sub:'질문 6개로 알아보는 나의 장르, 나의 이야기, 나의 남주.',start:'테스트 시작',q:'질문',of:'/',genre:'나의 드라마',tropes:'내 드라마에 꼭 나오는 전개',match:'나의 남주',copy:'결과 복사하기',copied:'복사했어요!',fail:'복사가 안 돼요',retry:'다시 하기',shot:'이 포스터를 캡처해서 스토리에 올려보세요.',note:'재미로 하는 테스트예요. 캐릭터는 직접 그린 오리지널이고, 배우 사진은 쓰지 않았어요.',picks:'이 유형에게 추천하는 중드',me:'나의 중드 여주 유형'}
+ en:{title:'Which C-drama heroine are you?',sub:'6 questions. Find your genre, your story and your perfect male lead.',start:'Start the test',q:'Question',of:'of',genre:'Your drama',tropes:'Your story would have',match:'Your male lead',copy:'Copy my result',copied:'Copied!',fail:'Copy did not work',retry:'Try again',shot:'Tip: screenshot this poster and share it to your story.',note:'Just for fun. Characters are original drawings; no actors\' photos are used.',where:'Where to watch (varies by country)',find:'Find it in my country',picks:'Dramas to watch next',me:'My C-drama heroine type'},
+ zh:{title:'你是哪种中剧女主？',sub:'6道题，找到你的剧种、你的故事和你的命定男主。',start:'开始测试',genre:'你的剧',tropes:'你的剧情一定会有',match:'你的男主',copy:'复制我的结果',copied:'已复制！',fail:'复制失败',retry:'再测一次',shot:'小贴士：截图这张海报，分享到你的快拍吧。',note:'仅供娱乐。角色为原创插画，未使用任何演员照片。',where:'观看平台（因地区而异）',find:'查找我所在地区',picks:'推荐给你的剧',me:'我的中剧女主类型'},
+ es:{title:'¿Qué protagonista de C-drama eres?',sub:'6 preguntas. Descubre tu género, tu historia y tu protagonista ideal.',start:'Empezar el test',genre:'Tu drama',tropes:'Tu historia tendría',match:'Tu protagonista',copy:'Copiar mi resultado',copied:'¡Copiado!',fail:'No se pudo copiar',retry:'Repetir',shot:'Consejo: haz captura de este póster y compártelo en tu historia.',note:'Solo por diversión. Los personajes son dibujos originales; no se usan fotos de actores.',where:'Dónde verlo (varía según el país)',find:'Buscar en mi país',picks:'Dramas para ver después',me:'Mi tipo de protagonista de C-drama'},
+ ko:{title:'나는 어떤 중드 여주일까?',sub:'질문 6개로 알아보는 나의 장르, 나의 이야기, 나의 남주.',start:'테스트 시작',q:'질문',of:'/',genre:'나의 드라마',tropes:'내 드라마에 꼭 나오는 전개',match:'나의 남주',copy:'결과 복사하기',copied:'복사했어요!',fail:'복사가 안 돼요',retry:'다시 하기',shot:'이 포스터를 캡처해서 스토리에 올려보세요.',note:'재미로 하는 테스트예요. 캐릭터는 직접 그린 오리지널이고, 배우 사진은 쓰지 않았어요.',where:'볼 수 있는 곳 (나라마다 달라요)',find:'내 나라에서 찾기',picks:'이 유형에게 추천하는 중드',me:'나의 중드 여주 유형'}
 };
 const QF={en:(n,t)=>`Question ${n} of ${t}`,ko:(n,t)=>`질문 ${n} / ${t}`,zh:(n,t)=>`第 ${n} 题 / 共 ${t} 题`,es:(n,t)=>`Pregunta ${n} de ${t}`};
 const TYPES={
@@ -229,12 +243,7 @@ ${face()}${bangs}
 <path d="M86 52Q98 54 104 46M86 52Q96 62 106 60" fill="none" stroke="${RED}" stroke-width="3" stroke-linecap="round"/>`
 };
 
-const PICKS={
- x:[['三生三世十里桃花','Eternal Love',2017],['苍兰诀','Love Between Fairy and Devil',2022],['香蜜沉沉烬如霜','Ashes of Love',2018]],
- p:[['延禧攻略','Story of Yanxi Palace',2018],['甄嬛传','Empresses in the Palace',2011],['如懿传','Ruyi\'s Royal Love in the Palace',2018]],
- r:[['亲爱的，热爱的','Go Go Squid!',2019],['偷偷藏不住','Hidden Love',2023],['微微一笑很倾城','Love O2O',2016]],
- w:[['山河令','Word of Honor',2021],['一念关山','A Journey to Love',2023],['雪中悍刀行','Sword Snow Stride',2021]]
-};
+const PICKS={"x": [{"zh": "三生三世十里桃花", "en": "Eternal Love", "y": 2017, "w": ["Netflix"], "s": {"ko": "상고의 여신 백천과 천족 태자 야화, 세 번의 생에 걸친 사랑.", "en": "A goddess and a heavenly prince find each other across three lifetimes.", "zh": "青丘女帝白浅与天族太子夜华，三生三世的爱恋。", "es": "Una diosa y un príncipe celestial se reencuentran a lo largo de tres vidas."}}, {"zh": "苍兰诀", "en": "Love Between Fairy and Devil", "y": 2022, "w": ["iQIYI", "Netflix"], "s": {"ko": "하급 선녀가 실수로 마족의 왕을 깨우면서 둘의 운명이 묶여 버린다.", "en": "A low-ranked fairy accidentally revives a demon lord, and their fates get tied together.", "zh": "小仙女意外复活了魔尊，两人的命运从此纠缠在一起。", "es": "Una hada de bajo rango revive por error a un señor demonio y sus destinos quedan unidos."}}, {"zh": "香蜜沉沉烬如霜", "en": "Ashes of Love", "y": 2018, "w": ["Netflix", "iQIYI", "Viki"], "s": {"ko": "사랑을 느끼지 못하게 키워진 꽃의 정령이 천계의 두 왕자 사이에 서게 된다.", "en": "A flower spirit raised never to feel love is caught between two heavenly princes.", "zh": "从小不懂情爱的花精，卷入两位天界皇子之间。", "es": "Un espíritu de flor criado para no sentir amor queda entre dos príncipes celestiales."}}], "p": [{"zh": "延禧攻略", "en": "Story of Yanxi Palace", "y": 2018, "w": ["iQIYI", "Viki"], "s": {"ko": "언니의 죽음을 파헤치려 궁녀가 된 위영락의 통쾌한 궁중 생존기.", "en": "A sharp palace maid enters the Forbidden City to uncover the truth about her sister's death.", "zh": "魏璎珞为查姐姐死因入宫，步步为营的逆袭之路。", "es": "Una doncella astuta entra en la Ciudad Prohibida para descubrir la verdad sobre la muerte de su hermana."}}, {"zh": "甄嬛传", "en": "Empresses in the Palace", "y": 2011, "w": ["Netflix", "Prime Video"], "s": {"ko": "순진한 소녀 견환이 황궁의 암투 속에서 살아남아 정상에 오르기까지.", "en": "An innocent young consort learns to survive, and rise, amid ruthless harem intrigue.", "zh": "甄嬛从天真少女到在后宫斗争中步步登顶。", "es": "Una joven consorte ingenua aprende a sobrevivir y ascender entre intrigas del harén."}}, {"zh": "如懿传", "en": "Ruyi's Royal Love in the Palace", "y": 2018, "w": ["Tencent Video · WeTV", "Viki"], "s": {"ko": "황제의 첫사랑 여의가 황후가 되기까지, 그리고 그 사랑이 변해 가는 이야기.", "en": "The emperor's childhood sweetheart becomes empress as their love slowly changes.", "zh": "如懿与乾隆从青梅竹马到帝后，爱情在深宫中渐渐褪色。", "es": "El amor de infancia del emperador llega a emperatriz mientras su amor cambia poco a poco."}}], "r": [{"zh": "亲爱的，热爱的", "en": "Go Go Squid!", "y": 2019, "w": ["Viki", "Viu"], "s": {"ko": "천재 컴공 여대생이 무뚝뚝한 e스포츠 팀 대표에게 첫눈에 반한다.", "en": "A genius coder falls at first sight for a stern e-sports team boss.", "zh": "天才少女童念对电竞战队队长韩商言一见钟情。", "es": "Una genio de la informática se enamora a primera vista del serio jefe de un equipo de e-sports."}}, {"zh": "偷偷藏不住", "en": "Hidden Love", "y": 2023, "w": ["Youku", "Netflix"], "s": {"ko": "오빠 친구를 몰래 좋아하던 소녀가 자라 다시 그를 만난다.", "en": "A girl's secret crush on her brother's friend grows into love years later.", "zh": "桑稚暗恋哥哥的好友段嘉许，多年后重逢。", "es": "El amor secreto de una chica por el amigo de su hermano florece años después."}}, {"zh": "微微一笑很倾城", "en": "Love O2O", "y": 2016, "w": ["Netflix", "Viki"], "s": {"ko": "게임 속 커플이 현실 캠퍼스에서 만나는 달달한 로맨스.", "en": "An online-game couple meets in real life on campus.", "zh": "游戏里的侠侣，在现实校园里相遇。", "es": "Una pareja de un juego en línea se conoce en la vida real en el campus."}}], "w": [{"zh": "山河令", "en": "Word of Honor", "y": 2021, "w": ["Youku", "Netflix", "Viki"], "s": {"ko": "남은 3년을 떠돌며 살기로 한 전직 암살단 수장이 수수께끼의 남자를 만난다.", "en": "A former assassin leader with three years to live meets a mysterious wanderer.", "zh": "只剩三年寿命的前天窗首领，遇见神秘的温客行。", "es": "Un exlíder de asesinos con tres años de vida conoce a un misterioso viajero."}}, {"zh": "一念关山", "en": "A Journey to Love", "y": 2023, "w": ["iQIYI", "Viu"], "s": {"ko": "적국의 두 최고 암살자가 한 팀이 되어 떠나는 여정.", "en": "Two top assassins from rival sides join one team on a perilous journey.", "zh": "敌对的两大顶级刺客组队，踏上关山之行。", "es": "Dos asesinos de élite de bandos rivales se unen en un viaje peligroso."}}, {"zh": "雪中悍刀行", "en": "Sword Snow Stride", "y": 2021, "w": ["Tencent Video · WeTV", "Netflix", "Viki"], "s": {"ko": "3년간 강호를 떠돌던 북량의 세자가 돌아와 자신의 운명과 마주한다.", "en": "After three years roaming as a swordsman, a prince returns home to face his destiny.", "zh": "游历三年的北凉世子徐凤年归来，直面自己的命运。", "es": "Tras tres años como espadachín errante, un príncipe vuelve a casa para enfrentar su destino."}}]};
 const $=id=>document.getElementById(id);
 let lang='en',qi=0,score={},last=null,result=null;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -275,7 +284,7 @@ function showResult(){
   <div class="pbody"><p>${esc(d.desc)}</p>
   <div><div class="lab">${esc(u.tropes)}</div><div class="tags">${d.tropes.map(t=>`<span>${esc(t)}</span>`).join('')}</div></div>
   <div class="match"><span class="seal" aria-hidden="true">${T.ch}</span><div><div class="lab">${esc(u.match)}</div><strong>${esc(d.match)}</strong></div></div>
-  <div><div class="lab">${esc(u.picks)}</div><ol class="picks">${PICKS[result].map(p=>`<li><b>${esc(p[0])}</b><span>${esc(p[1])} · ${p[2]}</span></li>`).join('')}</ol></div>
+  <div><div class="lab">${esc(u.picks)}</div><ol class="picks">${PICKS[result].map(p=>`<li><span class="mp g-${result}" style="font-size:${p.zh.length>6?11:p.zh.length>4?13:15}px" aria-hidden="true">${esc(p.zh)}</span><div class="pi"><b>${esc(p.zh)}</b><span class="en">${esc(p.en)} · ${p.y}</span><p>${esc(p.s[lang])}</p><div class="wh"><span class="wl">${esc(u.where)}</span>${p.w.map(x=>`<i>${esc(x)}</i>`).join('')}</div><a class="fw" href="https://www.google.com/search?q=${encodeURIComponent(p.en+' '+p.zh+' where to watch')}" target="_blank" rel="noopener">${esc(u.find)} ↗</a></div></li>`).join('')}</ol></div>
   <div class="pfoot"><span>${esc(u.me)}</span><span>C-drama Heroine Test</span></div></div>`;
   $('poster').setAttribute('tabindex','-1');
 }
@@ -289,7 +298,7 @@ $('retry').addEventListener('click',start);
 $('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)answer(b.dataset.t)});
 $('copy').addEventListener('click',async()=>{
   const d=TYPES[result][lang],u=UI[lang];
-  const txt=`${u.me}: ${d.name} ${TYPES[result].ch}\n${d.genre} · ${d.tropes.join(', ')}\n${u.match}: ${d.match}\n${u.picks}: ${PICKS[result].map(p=>p[1]).join(' / ')}\n#cdrama #cdramatest`;
+  const txt=`${u.me}: ${d.name} ${TYPES[result].ch}\n${d.genre} · ${d.tropes.join(', ')}\n${u.match}: ${d.match}\n${u.picks}: ${PICKS[result].map(p=>p.en+' ('+p.w.join(', ')+')').join(' / ')}\n#cdrama #cdramatest`;
   try{await navigator.clipboard.writeText(txt);$('copy').textContent=u.copied}catch(e){$('copy').textContent=u.fail}
   setTimeout(()=>{$('copy').textContent=UI[lang].copy},1800);
 });
