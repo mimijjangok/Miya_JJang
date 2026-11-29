@@ -86,6 +86,14 @@ box-shadow:0 1px 0 var(--line),0 14px 30px -18px rgba(60,30,20,.35);transform:ro
 .front svg.art{position:absolute;inset:0;width:100%!important;height:100%!important}
 .front b{position:absolute;left:14%;right:14%;bottom:3%;padding:1px 2px;font-size:clamp(12px,2vw,15px)!important;background:#fff;border:2px solid #1A1A1A;border-radius:999px;color:#1A1A1A;text-align:center;font-size:clamp(13px,2.2vw,17px)!important}
 .credit{font-size:12px;color:var(--soft,#6b6b6b);text-align:center;margin-top:14px}
+.mine{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:14px 0 4px}
+.mine p{flex-basis:100%;margin:0;font-size:13px;color:var(--soft)}
+.mine .btn{width:auto;margin:0;padding:10px 16px;font-size:16px}
+.btn.up{background:var(--pink);border-color:var(--pink);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.mine label:focus-within{outline:3px solid var(--ink);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.front img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 </style>
 </head>
 <body>
@@ -108,6 +116,12 @@ box-shadow:0 1px 0 var(--line),0 14px 30px -18px rgba(60,30,20,.35);transform:ro
   <div class="hd"><svg viewBox="0 0 140 150" role="img" aria-label="타로미야 고양이 미야"><use href="#s-miya" width="140" height="150"/></svg><h1>미미야, <span>카드 짝</span> 맞춰볼래?</h1></div>
   <p class="sub">카드를 두 장씩 뒤집어서 같은 그림을 찾아요. 짝을 찾을 때마다 오늘의 한 줄이 열려요.</p>
 
+  <div class="mine">
+    <label class="btn up" for="myph">📷 내 폰 사진으로 카드 설정하기</label>
+    <input type="file" id="myph" accept="image/*" multiple class="sr">
+    <button class="btn ghost" id="myreset" type="button" hidden>원래 카드로</button>
+    <p id="mynote">사진을 최대 8장 고르면 카드 앞면이 내 사진으로 바뀌어요. 사진은 이 폰에만 저장되고 어디에도 올라가지 않아요.</p>
+  </div>
   <div class="main">
     <section>
       <div class="board"><div class="grid" id="grid" aria-label="타로 카드 16장"></div></div>
@@ -192,12 +206,21 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random
 function render(){
   grid.innerHTML=deck.map((c,i)=>`<button class="card" type="button" data-i="${i}" aria-label="뒤집힌 카드 ${i+1}">
     <span class="inner"><span class="face back"><svg viewBox="0 0 140 150" aria-hidden="true"><use href="#s-miya" width="140" height="150"/></svg></span>
-    <span class="face front">${ART(c.id)}<b>${c.name}</b></span></span></button>`).join('');
+    <span class="face front">${c.photo?`<img class="ph" src="${c.photo}" alt="">`:ART(c.id)}<b>${c.name}</b></span></span></button>`).join('');
   $('found').innerHTML=CARDS.map(c=>`<li data-id="${c.id}">${c.name}</li>`).join('');
 }
 
+
+let MY=[];try{MY=JSON.parse(localStorage.getItem('taromiya-my')||'[]')}catch(e){MY=[]}
+const deckCards=()=>CARDS.map((c,i)=>MY[i]?{...c,photo:MY[i]}:c);
+function myUI(){$('myreset').hidden=!MY.length;$('mynote').textContent=MY.length?`내 사진 ${MY.length}장으로 카드를 만들었어요. 나머지는 기본 카드예요. 사진은 이 폰에만 저장돼요.`:'사진을 최대 8장 고르면 카드 앞면이 내 사진으로 바뀌어요. 사진은 이 폰에만 저장되고 어디에도 올라가지 않아요.'}
+function shrink(f){return new Promise(res=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const W=300,H=440,c=document.createElement('canvas');c.width=W;c.height=H;const r=Math.max(W/im.width,H/im.height),w=im.width*r,h=im.height*r;c.getContext('2d').drawImage(im,(W-w)/2,(H-h)/2,w,h);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.8))};im.onerror=()=>{URL.revokeObjectURL(u);res(null)};im.src=u})}
+$('myph').addEventListener('change',async e=>{const fs=[...e.target.files].slice(0,8);e.target.value='';if(!fs.length)return;$('mynote').textContent='사진을 카드로 만드는 중…';
+  MY=(await Promise.all(fs.map(shrink))).filter(Boolean);try{localStorage.setItem('taromiya-my',JSON.stringify(MY))}catch(err){}myUI();start()});
+$('myreset').addEventListener('click',()=>{MY=[];try{localStorage.removeItem('taromiya-my')}catch(e){}myUI();start()});
+
 function start(){
-  deck=shuffle([...CARDS,...CARDS].map(c=>({...c})));
+  deck=shuffle([...deckCards(),...deckCards()].map(c=>({...c})));
   open=[];lock=false;moves=0;done=new Set();last=null;
   clearInterval(timer);timer=null;t0=0;
   $('moves').textContent=0;$('time').textContent='0:00';$('pairs').textContent='0/8';
@@ -248,6 +271,7 @@ grid.addEventListener('click',e=>{const btn=e.target.closest('.card');if(btn)fli
 $('restart').addEventListener('click',start);
 $('again').addEventListener('click',start);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('win').classList.contains('show'))start()});
+
 start();
 }
 </script>
