@@ -72,6 +72,12 @@ transition:transform .55s cubic-bezier(.3,.7,.3,1.15),translate .2s;box-shadow:0
 .btn:focus-visible,.lang button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .tiny{font-size:13px;color:var(--soft);margin-top:22px}
 .tiny a{color:inherit}
+.mine{display:grid;justify-items:center;gap:8px;width:100%}.mine p{margin:0;font-size:13px;color:var(--soft);text-align:center}
+.btn.up{background:var(--red);border-color:var(--red);color:#fff;display:inline-flex;align-items:center}
+.btn.sm{padding:8px 14px;min-height:40px;font-size:14px}
+.sr{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+#ph:focus-visible+*,.mine label:focus-within{outline:3px solid var(--ink);outline-offset:2px}
+.art img.me{object-fit:cover}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.fc,.big .in{transition:none}}
 </style>
@@ -88,6 +94,7 @@ transition:transform .55s cubic-bezier(.3,.7,.3,1.15),translate .2s;box-shadow:0
   <section id="res" class="res" hidden>
     <div class="big" id="big"><span class="in"><span class="face bk"><span>緣</span></span><span class="face fr"><span class="art" id="art"></span><span class="tag"><b id="cname"></b><i id="cch"></i></span></span></span></div>
     <div class="say" id="say" hidden><small id="slab"></small><h2 id="stitle"></h2><p id="smsg"></p></div>
+    <div class="mine" id="mine" hidden><label class="btn up" for="ph" id="upl"></label><input type="file" id="ph" accept="image/*" class="sr"><button class="btn ghost sm" id="rm" type="button" hidden></button><p id="phn"></p></div>
     <div class="row" id="btns" hidden><button class="btn" id="copy" type="button"></button><button class="btn ghost" id="again" type="button"></button></div>
   </section>
   <p class="tiny" id="tiny"></p>
@@ -151,15 +158,19 @@ let lang=D.langs[0],deck=[],chosen=null;
 try{const s=localStorage.getItem(D.key+'-lang');if(D.langs.includes(s))lang=s}catch(e){}
 const U=()=>D.ui[lang];
 
+
+const PT={ko:{up:'📷 내 최애 사진 넣기',rm:'사진 지우기',n:'사진은 이 폰 화면에서만 보이고 어디에도 올라가지 않아요.'},en:{up:'📷 Add my bias photo',rm:'Remove photo',n:'Your photo stays on this device only. Nothing is uploaded.'},zh:{up:'📷 放入我的本命照片',rm:'删除照片',n:'照片只显示在这台设备上，不会上传。'},es:{up:'📷 Poner foto de mi favorito',rm:'Quitar foto',n:'Tu foto se queda solo en este dispositivo. No se sube nada.'}};
+let myPhoto=null;try{myPhoto=localStorage.getItem(D.key+'-photo')}catch(e){}
+function ptexts(){const p=PT[lang]||PT.en;$('upl').textContent=p.up;$('rm').textContent=p.rm;$('phn').textContent=p.n;$('rm').hidden=!myPhoto}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function art(c){return c.img?`<img src="${esc(c.img)}" alt="${esc(c.name[lang])}">`:`<svg viewBox="10 0 100 150" role="img" aria-label="${esc(c.name[lang])}">${MALE[c.art]}</svg>`}
+function art(c){if(myPhoto)return `<img class="me" src="${myPhoto}" alt="">`;return c.img?`<img src="${esc(c.img)}" alt="${esc(c.name[lang])}">`:`<svg viewBox="10 0 100 150" role="img" aria-label="${esc(c.name[lang])}">${MALE[c.art]}</svg>`}
 function texts(){
   const u=U();document.documentElement.lang=lang==='zh'?'zh-Hans':lang;
   $('langs').innerHTML=LANGS.length>1?LANGS.map(([k,n])=>`<button type="button" data-l="${k}" aria-pressed="${k===lang}">${n}</button>`).join(''):'';
   $('title').innerHTML=u.title;$('sub').textContent=u.sub;$('hint').textContent=u.hint;$('tiny').textContent=u.tiny;
   $('copy').textContent=u.copy;$('again').textContent=u.again;
   [...$('fan').children].forEach((b,i)=>b.setAttribute('aria-label',`${u.card} ${i+1}`));
-  if(chosen)fill();
+  ptexts();if(chosen)fill();
 }
 function fill(){
   const u=U(),c=chosen;
@@ -168,7 +179,7 @@ function fill(){
 }
 function deal(){
   deck=shuffle([...D.cards]);chosen=null;
-  $('pick').hidden=false;$('res').hidden=true;$('big').classList.remove('open');$('say').hidden=true;$('btns').hidden=true;
+  $('pick').hidden=false;$('res').hidden=true;$('big').classList.remove('open');$('say').hidden=true;$('btns').hidden=true;$('mine').hidden=true;
   const n=deck.length;
   $('fan').innerHTML=deck.map((c,i)=>`<button class="fc" type="button" data-i="${i}" aria-label="${U().card} ${i+1}" style="transform:rotate(0deg)"><span aria-hidden="true">緣</span></button>`).join('');
   requestAnimationFrame(()=>requestAnimationFrame(()=>[...$('fan').children].forEach((el,i)=>{el.style.transform=`translateX(calc(${i-(n-1)/2} * min(56px,14vw))) rotate(${-14+28*i/(n-1)}deg)`})));
@@ -176,7 +187,7 @@ function deal(){
 function choose(i){
   chosen=deck[i];fill();
   $('pick').hidden=true;$('res').hidden=false;
-  setTimeout(()=>{$('big').classList.add('open');setTimeout(()=>{$('say').hidden=false;$('btns').hidden=false;$('copy').focus()},650)},120);
+  setTimeout(()=>{$('big').classList.add('open');setTimeout(()=>{$('say').hidden=false;$('btns').hidden=false;$('mine').hidden=false;$('copy').focus()},650)},120);
 }
 $('langs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.l;try{localStorage.setItem(D.key+'-lang',lang)}catch(e){}texts()});
 $('fan').addEventListener('click',e=>{const b=e.target.closest('.fc');if(b)choose(+b.dataset.i)});
@@ -187,6 +198,11 @@ $('copy').addEventListener('click',async()=>{
   catch(e){$('copy').textContent=u.fail}
   setTimeout(()=>{$('copy').textContent=U().copy},1800);
 });
+
+$('ph').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const im=new Image();const url=URL.createObjectURL(f);
+  im.onload=()=>{const k=Math.min(1,700/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+  myPhoto=c.toDataURL('image/jpeg',.85);URL.revokeObjectURL(url);try{localStorage.setItem(D.key+'-photo',myPhoto)}catch(e){}ptexts();if(chosen)fill()};im.src=url;e.target.value=''});
+$('rm').addEventListener('click',()=>{myPhoto=null;try{localStorage.removeItem(D.key+'-photo')}catch(e){}ptexts();if(chosen)fill();$('upl').focus()});
 texts();deal();
 }
 </script>
