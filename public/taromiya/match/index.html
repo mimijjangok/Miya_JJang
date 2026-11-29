@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="미야와 함께 타로 카드 짝을 맞추고 오늘의 한 줄을 받아보세요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MI3___LEE">
+<meta property="og:title" content="타로미야 카드 짝 맞추기">
+<meta property="og:description" content="미야와 함께 타로 카드 짝을 맞추고 오늘의 한 줄을 받아보세요.">
+<meta property="og:url" content="https://mi3lee.pages.dev/taromiya/match/">
+<meta property="og:image" content="https://mi3lee.pages.dev/taromiya/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/taromiya/icon.png">
+
+<title>타로미야 카드 뒤집기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gothic+A1:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 다정한 친구가 다이어리에 써준 쪽지, 가볍고 손맛 있게
+   IDEA: 10대 다이어리 한 페이지 — 마스킹테이프로 붙인 타로 카드 16장
+   PICTURE: 4x4 카드판 자체가 그림. 뒷면은 체리핑크 손그림 별, 앞면은 선으로 그린 상징
+   COLOUR and TYPE: 크림 #FFF8EE, 잉크 #1A1A1A, 포인트 체리핑크 #FF4D6D 하나, 라벤더는 작은 스티커만 / Gaegu 손글씨 + Gothic A1
+   LAYOUT: 손글씨 제목 → 카드판(테이프) → 기록 줄 → 오늘의 한 줄 쪽지. 넓으면 쪽지가 오른쪽 */
+:root{color-scheme:light dark;
+--bg:light-dark(#FFF8EE,#1B1715);--paper:light-dark(#FFFDF8,#26201D);--ink:light-dark(#1A1A1A,#F6EEE3);
+--soft:light-dark(#6b625a,#bcae9f);--line:light-dark(#f0e3d1,#3a302b);--pink:#FF4D6D;--pinkd:#e23a5a;--lav:light-dark(#d9ccff,#6f60a8);
+--tape:light-dark(rgba(255,77,109,.22),rgba(255,77,109,.3))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;word-break:keep-all;background:var(--bg);color:var(--ink);font:16px/1.55 "Gothic A1",system-ui,sans-serif;overflow-x:clip;
+background-image:repeating-linear-gradient(to bottom,transparent 0 31px,var(--line) 31px 32px)}
+.wrap{max-width:1100px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,14px) 48px}
+h1{font:700 clamp(34px,6vw,50px)/1.05 Gaegu,cursive;margin:0;text-wrap:balance}
+h1 span{color:var(--pink)}
+.hd{display:flex;align-items:center;gap:14px}.hd svg{width:clamp(56px,9vw,84px);flex:none;transform:rotate(-6deg)}
+.sub{margin:6px 0 0;color:var(--soft);font-size:15px}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(20px,3vw,40px);margin-top:22px;align-items:start}
+.board{position:relative;background:var(--paper);border-radius:6px;padding:clamp(14px,2.4vw,26px);
+box-shadow:0 1px 0 var(--line),0 14px 30px -18px rgba(60,30,20,.35);transform:rotate(-.4deg)}
+.board::before,.board::after{content:"";position:absolute;width:96px;height:26px;background:var(--tape);top:-12px}
+.board::before{left:18px;transform:rotate(-6deg)}.board::after{right:22px;transform:rotate(5deg)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.6vw,14px)}
+.card{display:block;width:100%;appearance:none;border:0;padding:0;background:none;cursor:pointer;aspect-ratio:3/4.4;perspective:800px;border-radius:12px;font:inherit;color:inherit}
+.card:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.inner{display:block;position:relative;width:100%;height:100%;transition:transform .45s cubic-bezier(.3,.7,.3,1.2);transform-style:preserve-3d}
+.card.up .inner,.card.done .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;display:grid;place-items:center}
+.back{background:var(--pink);border:2px solid var(--pinkd)}
+.back::before{content:"";position:absolute;inset:6px;border:2px dashed rgba(255,255,255,.7);border-radius:8px}
+.back svg{width:62%;position:relative}
+.front{transform:rotateY(180deg);background:var(--paper);border:2px solid var(--ink);grid-template-rows:1fr auto;padding:10% 6% 8%}
+.front svg{width:62%;height:100%;color:var(--ink)}
+.front b{font:700 clamp(15px,2.4vw,20px)/1 Gaegu,cursive}
+.card.done .front{border-color:var(--pink)}
+.card.done .front::after{content:"✓";position:absolute;top:-8px;right:-8px;width:26px;height:26px;border-radius:50%;background:var(--lav);color:#2b2040;font:700 15px/26px Gaegu,cursive;text-align:center;transform:rotate(12deg)}
+.card.miss .inner{animation:shake .35s}
+@keyframes shake{25%{translate:-4px 0}75%{translate:4px 0}}
+.stats{display:flex;flex-wrap:wrap;gap:8px 22px;margin:16px 4px 0;font-size:15px;color:var(--soft)}
+.stats strong{color:var(--ink);font:700 22px/1 Gaegu,cursive;margin-left:4px}
+.side{display:grid;gap:18px}
+.note{position:relative;background:var(--paper);padding:22px 20px 20px;border-radius:4px;box-shadow:0 10px 24px -16px rgba(60,30,20,.4);transform:rotate(.8deg)}
+.note::before{content:"";position:absolute;top:-10px;left:50%;width:70px;height:22px;margin-left:-35px;background:var(--lav);opacity:.75;transform:rotate(-3deg)}
+.note h2{font:700 24px/1.1 Gaegu,cursive;margin:0 0 8px}
+.note p{margin:0;font:400 21px/1.35 Gaegu,cursive}
+.note .who{display:block;margin-top:8px;font:13px/1.4 "Gothic A1",sans-serif;color:var(--soft)}
+.found{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.found li{font:700 17px/1 Gaegu,cursive;padding:6px 10px;border-radius:999px;border:1.5px solid var(--ink)}
+.found li.on{background:var(--pink);border-color:var(--pink);color:#fff}
+.btn{appearance:none;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font:700 20px/1 Gaegu,cursive;padding:12px 18px;border-radius:999px;cursor:pointer;min-height:44px}
+.btn:hover{background:var(--pink);border-color:var(--pink);color:#fff}
+.btn:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.win{position:fixed;inset:0;display:none;place-items:center;background:rgba(26,26,26,.45);padding:20px;z-index:5}
+.win.show{display:grid}
+.win .note{max-width:380px;width:100%;transform:rotate(-1deg);text-align:center;padding:30px 24px 24px}
+.win svg{width:110px}
+.win h2{font-size:32px}
+.win .btn{margin-top:16px}
+.tiny{font-size:13px;color:var(--soft);margin-top:24px}
+@media(max-width:820px){.main{grid-template-columns:minmax(0,1fr)}.board{transform:none}}
+@media(prefers-reduced-motion:reduce){.inner{transition:none}.card.miss .inner{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="s-star" viewBox="0 0 48 48"><path d="M24 5l5.5 12.5L43 19l-10 9 3 14-12-7-12 7 3-14-10-9 13.5-1.5z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></symbol>
+<symbol id="s-sun" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="24" cy="24" r="9"/><path d="M24 4v6M24 38v6M4 24h6M38 24h6M10 10l4 4M34 34l4 4M10 38l4-4M34 14l4-4"/></g></symbol>
+<symbol id="s-moon" viewBox="0 0 48 48"><path d="M30 6a18 18 0 1 0 12 30A15 15 0 0 1 30 6z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="14" cy="14" r="1.8" fill="currentColor"/></symbol>
+<symbol id="s-lovers" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M17 36S5 28 5 19a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 9-12 17-12 17z"/><path d="M31 40s-8-5-8-11a4.5 4.5 0 0 1 8-2 4.5 4.5 0 0 1 8 2c0 6-8 11-8 11z"/></g></symbol>
+<symbol id="s-cup" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8h24c0 12-5 18-12 18S12 20 12 8z"/><path d="M24 26v10M15 42h18M18 36h12"/><path d="M17 13h14"/></g></symbol>
+<symbol id="s-sword" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4l4 6v20h-8V10z"/><path d="M14 30h20M24 30v8"/><circle cx="24" cy="41" r="3"/></g></symbol>
+<symbol id="s-wheel" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="5"/><path d="M24 7v12M24 29v12M7 24h12M29 24h12M12 12l8.5 8.5M27.5 27.5L36 36M12 36l8.5-8.5M27.5 20.5L36 12"/></g></symbol>
+<symbol id="s-magic" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 40l20-20"/><path d="M30 20l4-4"/><path d="M36 6v6M33 9h6M40 18v4M38 20h4M22 8v4M20 10h4"/><path d="M8 18c4 0 6-3 8-6 2 3 4 6 8 6-4 0-6 3-8 6-2-3-4-6-8-6z"/></g></symbol>
+<symbol id="s-miya" viewBox="30 4 140 150"><g fill="none" stroke="#1A1A1A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 84L44 40 84 62Z" fill="#fff"/><path d="M150 84L156 40 116 62Z" fill="#fff"/><ellipse cx="100" cy="104" rx="62" ry="50" fill="#fff"/><path d="M74 60C86 8 112-6 134 6c-14 6-18 24-10 52Z" fill="#FFF8EE"/><ellipse cx="100" cy="60" rx="44" ry="9" fill="#FFF8EE"/><path d="M88 122q6 7 12 0q6 7 12 0" stroke-width="4"/></g><ellipse cx="78" cy="104" rx="7" ry="9" fill="#1A1A1A"/><ellipse cx="122" cy="104" rx="7" ry="9" fill="#1A1A1A"/><path d="M96 114h8l-4 5z" fill="#FF4D6D"/><path d="M108 28l2.5 5 5.5.8-4 3.8 1 5.4-5-2.6-5 2.6 1-5.4-4-3.8 5.5-.8z" fill="#FF4D6D"/></symbol>
+<symbol id="s-miya-happy" viewBox="30 4 140 150"><g fill="none" stroke="#1A1A1A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 84L44 40 84 62Z" fill="#fff"/><path d="M150 84L156 40 116 62Z" fill="#fff"/><ellipse cx="100" cy="104" rx="62" ry="50" fill="#fff"/><path d="M74 60C86 8 112-6 134 6c-14 6-18 24-10 52Z" fill="#FF4D6D"/><ellipse cx="100" cy="60" rx="44" ry="9" fill="#FF4D6D"/><path d="M70 106q8-10 16 0M114 106q8-10 16 0"/><path d="M90 120q10 12 20 0" fill="#FF4D6D" stroke-width="4"/></g><ellipse cx="64" cy="118" rx="10" ry="6" fill="#FF4D6D" opacity=".35"/><ellipse cx="136" cy="118" rx="10" ry="6" fill="#FF4D6D" opacity=".35"/><path d="M108 28l2.5 5 5.5.8-4 3.8 1 5.4-5-2.6-5 2.6 1-5.4-4-3.8 5.5-.8z" fill="#fff"/></symbol>
+</defs>
+</svg>
+
+<div class="wrap">
+  <div class="hd"><svg viewBox="0 0 140 150" role="img" aria-label="타로미야 고양이 미야"><use href="#s-miya" width="140" height="150"/></svg><h1>미미야, <span>카드 짝</span> 맞춰볼래?</h1></div>
+  <p class="sub">카드를 두 장씩 뒤집어서 같은 그림을 찾아요. 짝을 찾을 때마다 오늘의 한 줄이 열려요.</p>
+
+  <div class="main">
+    <section>
+      <div class="board"><div class="grid" id="grid" aria-label="타로 카드 16장"></div></div>
+      <div class="stats" aria-live="polite">
+        <span>뒤집은 횟수<strong id="moves">0</strong></span>
+        <span>시간<strong id="time">0:00</strong></span>
+        <span>찾은 짝<strong id="pairs">0/8</strong></span>
+        <span>최고 기록<strong id="best">-</strong></span>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="note" aria-live="polite">
+        <h2>오늘의 한 줄</h2>
+        <p id="msg">첫 카드를 뒤집어 봐. 오늘 너한테 할 말이 숨어 있어!</p>
+        <span class="who" id="who">미야가</span>
+      </div>
+      <div class="note" style="transform:rotate(-.6deg)">
+        <h2>찾은 카드</h2>
+        <ul class="found" id="found"></ul>
+      </div>
+      <button class="btn" id="restart" type="button">카드 다시 섞기</button>
+    </aside>
+  </div>
+  <p class="tiny">타로미야 미니게임 시안 · 카드 해석 문구는 재미로 쓴 예시예요. · <a href="/taromiya/" style="color:inherit">미야의 타로방 →</a></p>
+</div>
+
+<div class="win" id="win" role="dialog" aria-modal="true" aria-labelledby="winTitle">
+  <div class="note">
+    <svg viewBox="0 0 140 150" role="img" aria-label="신난 미야"><use href="#s-miya-happy" width="140" height="150"/></svg>
+    <h2 id="winTitle">다 찾았다!</h2>
+    <p id="winMsg"></p>
+    <span class="who" id="winStat"></span>
+    <button class="btn" id="again" type="button">한 판 더</button>
+  </div>
+</div>
+
+<script>
+{
+const CARDS=[
+ {id:'sun',name:'태양',msg:'오늘은 그냥 너답게 웃으면 다 풀려, 미미야!'},
+ {id:'moon',name:'달',msg:'마음이 좀 흔들려도 괜찮아. 밤엔 원래 그래.'},
+ {id:'star',name:'별',msg:'작게 빌었던 소원, 생각보다 가까이 와 있어.'},
+ {id:'lovers',name:'연인',msg:'누가 너한테 먼저 연락할지도? 폰 자주 봐!'},
+ {id:'cup',name:'컵',msg:'오늘은 좋아하는 사람이랑 맛있는 거 먹는 날.'},
+ {id:'sword',name:'검',msg:'할 말은 오늘 하는 게 좋아. 짧고 분명하게!'},
+ {id:'wheel',name:'수레바퀴',msg:'흐름이 바뀌는 중이야. 기다리던 일이 움직여.'},
+ {id:'magic',name:'마법사',msg:'필요한 건 이미 다 갖고 있어. 시작만 하면 돼.'}
+];
+const $=id=>document.getElementById(id);
+const grid=$('grid');
+let deck=[],open=[],lock=false,moves=0,done=new Set(),t0=0,timer=null,last=null;
+
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const getBest=()=>{try{return JSON.parse(localStorage.getItem('taromiya-best'))}catch(e){return null}};
+const setBest=v=>{try{localStorage.setItem('taromiya-best',JSON.stringify(v))}catch(e){}};
+const showBest=()=>{const b=getBest();$('best').textContent=b?b.moves+'번':'-'};
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function render(){
+  grid.innerHTML=deck.map((c,i)=>`<button class="card" type="button" data-i="${i}" aria-label="뒤집힌 카드 ${i+1}">
+    <span class="inner"><span class="face back"><svg viewBox="0 0 140 150" aria-hidden="true"><use href="#s-miya" width="140" height="150"/></svg></span>
+    <span class="face front"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#s-${c.id}"/></svg><b>${c.name}</b></span></span></button>`).join('');
+  $('found').innerHTML=CARDS.map(c=>`<li data-id="${c.id}">${c.name}</li>`).join('');
+}
+
+function start(){
+  deck=shuffle([...CARDS,...CARDS].map(c=>({...c})));
+  open=[];lock=false;moves=0;done=new Set();last=null;
+  clearInterval(timer);timer=null;t0=0;
+  $('moves').textContent=0;$('time').textContent='0:00';$('pairs').textContent='0/8';
+  $('msg').textContent='첫 카드를 뒤집어 봐. 오늘 너한테 할 말이 숨어 있어!';
+  $('who').textContent='미야가';
+  $('win').classList.remove('show');
+  render();showBest();
+}
+
+function tick(){$('time').textContent=fmt(Math.floor((Date.now()-t0)/1000))}
+
+function flip(btn){
+  const i=+btn.dataset.i,c=deck[i];
+  if(lock||btn.classList.contains('up')||btn.classList.contains('done'))return;
+  if(!timer){t0=Date.now();timer=setInterval(tick,500)}
+  btn.classList.add('up');btn.setAttribute('aria-label',c.name+' 카드');
+  open.push(btn);
+  if(open.length<2)return;
+  moves++;$('moves').textContent=moves;
+  const [a,b]=open;
+  if(deck[+a.dataset.i].id===deck[+b.dataset.i].id){
+    a.classList.add('done');b.classList.add('done');open=[];
+    done.add(c.id);last=c;
+    $('pairs').textContent=done.size+'/8';
+    $('msg').textContent=c.msg;$('who').textContent=c.name+' 카드가 한 말';
+    document.querySelector(`.found li[data-id="${c.id}"]`).classList.add('on');
+    if(done.size===8)finish();
+  }else{
+    lock=true;
+    setTimeout(()=>{for(const x of [a,b]){x.classList.remove('up');x.classList.add('miss');x.setAttribute('aria-label','뒤집힌 카드')}
+      setTimeout(()=>{a.classList.remove('miss');b.classList.remove('miss')},360);
+      open=[];lock=false},750);
+  }
+}
+
+function finish(){
+  clearInterval(timer);timer=null;tick();
+  const secs=Math.floor((Date.now()-t0)/1000);
+  const b=getBest();let rec='';
+  if(!b||moves<b.moves){setBest({moves,secs});rec=' · 최고 기록 갱신!'}
+  showBest();
+  $('winMsg').textContent=`오늘 미미야의 카드는 '${last.name}'. ${last.msg}`;
+  $('winStat').textContent=`${moves}번 뒤집어서 ${fmt(secs)} 만에 찾았어${rec}`;
+  setTimeout(()=>{$('win').classList.add('show');$('again').focus()},500);
+}
+
+grid.addEventListener('click',e=>{const btn=e.target.closest('.card');if(btn)flip(btn)});
+$('restart').addEventListener('click',start);
+$('again').addEventListener('click',start);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('win').classList.contains('show'))start()});
+start();
+}
+</script>
+</body>
+</html>
