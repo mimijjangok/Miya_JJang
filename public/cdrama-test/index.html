@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C-drama Heroine Test</title>
 <meta name="description" content="6 questions to find your C-drama genre, story and male lead. English · 한국어 · 中文 · Español">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MI3___LEE">
@@ -39,7 +40,7 @@ body{margin:0;word-break:keep-all;background:var(--bg);color:var(--ink);font:16p
 .lang button:focus-visible,.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .seal{display:inline-grid;place-items:center;background:var(--red);color:#fff;font:700 26px/1 "Noto Serif SC",serif;width:46px;height:46px;border-radius:6px;transform:rotate(-4deg);box-shadow:inset 0 0 0 3px rgba(255,255,255,.35)}
 .hero{margin-top:22px;background:var(--red);color:#fff;border-radius:20px;padding:clamp(24px,6vw,40px) clamp(20px,5vw,32px);position:relative;overflow:hidden}
-.hero::after{content:"緣";position:absolute;right:-10px;bottom:-40px;font:700 200px/1 "Noto Serif SC",serif;color:rgba(255,255,255,.12)}
+.hero::after{content:"緣";z-index:0;position:absolute;right:-10px;bottom:-40px;font:700 200px/1 "Noto Serif SC",serif;color:rgba(255,255,255,.12)}
 .hero h1{font:800 clamp(30px,7.4vw,42px)/1.12 "Noto Serif KR","Noto Serif SC",serif;margin:0 0 10px;text-wrap:balance;position:relative}
 .hero p{margin:0 0 22px;font-size:16px;opacity:.95;position:relative}
 .btn{appearance:none;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font:800 17px "Gothic A1",sans-serif;padding:14px 22px;border-radius:999px;cursor:pointer;min-height:50px}
@@ -56,8 +57,17 @@ body{margin:0;word-break:keep-all;background:var(--bg);color:var(--ink);font:16p
 .opt:hover{border-color:var(--red)}
 .opt:hover b{background:var(--red);border-color:var(--red);color:#fff}
 .poster{margin-top:22px;background:var(--paper);border-radius:20px;overflow:hidden;box-shadow:0 18px 40px -24px rgba(80,10,20,.5)}
-.ptop{background:var(--red);color:#fff;padding:26px 22px 22px;position:relative;min-height:220px;display:flex;flex-direction:column;justify-content:flex-end}
-.big{position:absolute;right:16px;top:8px;font:700 150px/1 "Noto Serif SC",serif;color:rgba(255,255,255,.2)}
+.ptop{background:var(--red);color:#fff;padding:26px 22px 22px;position:relative;min-height:230px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.big{position:absolute;left:14px;top:6px;font:700 120px/1 "Noto Serif SC",serif;color:rgba(255,255,255,.16)}
+.char{position:absolute;right:6px;bottom:0;height:clamp(150px,40vw,200px);width:auto}
+.ptop h2,.ptop small{max-width:58%}
+.picks{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:8px;counter-reset:p}
+.picks li{display:flex;flex-direction:column;padding:10px 12px 10px 42px;border-radius:12px;background:var(--bg);position:relative;counter-increment:p}
+.picks li::before{content:counter(p);position:absolute;left:12px;top:11px;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;font:800 12px/22px "Gothic A1",sans-serif;text-align:center}
+.picks b{font:700 17px/1.3 "Noto Serif SC","Noto Serif KR",serif}
+.picks span{font-size:13px;color:var(--soft)}
+.cast{display:flex;justify-content:flex-end;gap:2px;margin:-6px -8px -40px 0;position:relative}
+.cast svg{height:96px;width:auto}
 .ptop small{font-size:13px;opacity:.9;letter-spacing:.02em}
 .ptop h2{font:800 clamp(28px,7vw,38px)/1.15 "Noto Serif KR","Noto Serif SC",serif;margin:6px 0 0;text-wrap:balance;position:relative}
 .pbody{padding:20px 22px 22px;display:grid;gap:16px}
@@ -89,6 +99,7 @@ body{margin:0;word-break:keep-all;background:var(--bg);color:var(--ink);font:16p
     <h1 id="t-title"></h1>
     <p id="t-sub"></p>
     <button class="btn" id="start" type="button"></button>
+    <div class="cast" id="cast" aria-hidden="true"></div>
   </section>
 
   <section id="quiz" hidden>
@@ -114,10 +125,10 @@ body{margin:0;word-break:keep-all;background:var(--bg);color:var(--ink);font:16p
 <script>
 {
 const UI={
- en:{title:'Which C-drama heroine are you?',sub:'6 questions. Find your genre, your story and your perfect male lead.',start:'Start the test',q:'Question',of:'of',genre:'Your drama',tropes:'Your story would have',match:'Your male lead',copy:'Copy my result',copied:'Copied!',fail:'Copy did not work',retry:'Try again',shot:'Tip: screenshot this poster and share it to your story.',note:'Just for fun. No real actors or dramas are named.',me:'My C-drama heroine type'},
- zh:{title:'你是哪种中剧女主？',sub:'6道题，找到你的剧种、你的故事和你的命定男主。',start:'开始测试',genre:'你的剧',tropes:'你的剧情一定会有',match:'你的男主',copy:'复制我的结果',copied:'已复制！',fail:'复制失败',retry:'再测一次',shot:'小贴士：截图这张海报，分享到你的快拍吧。',note:'仅供娱乐，未涉及任何真实演员或作品。',me:'我的中剧女主类型'},
- es:{title:'¿Qué protagonista de C-drama eres?',sub:'6 preguntas. Descubre tu género, tu historia y tu protagonista ideal.',start:'Empezar el test',genre:'Tu drama',tropes:'Tu historia tendría',match:'Tu protagonista',copy:'Copiar mi resultado',copied:'¡Copiado!',fail:'No se pudo copiar',retry:'Repetir',shot:'Consejo: haz captura de este póster y compártelo en tu historia.',note:'Solo por diversión. No se menciona a actores ni dramas reales.',me:'Mi tipo de protagonista de C-drama'},
- ko:{title:'나는 어떤 중드 여주일까?',sub:'질문 6개로 알아보는 나의 장르, 나의 이야기, 나의 남주.',start:'테스트 시작',q:'질문',of:'/',genre:'나의 드라마',tropes:'내 드라마에 꼭 나오는 전개',match:'나의 남주',copy:'결과 복사하기',copied:'복사했어요!',fail:'복사가 안 돼요',retry:'다시 하기',shot:'이 포스터를 캡처해서 스토리에 올려보세요.',note:'재미로 하는 테스트예요. 실제 배우나 작품과는 관련 없어요.',me:'나의 중드 여주 유형'}
+ en:{title:'Which C-drama heroine are you?',sub:'6 questions. Find your genre, your story and your perfect male lead.',start:'Start the test',q:'Question',of:'of',genre:'Your drama',tropes:'Your story would have',match:'Your male lead',copy:'Copy my result',copied:'Copied!',fail:'Copy did not work',retry:'Try again',shot:'Tip: screenshot this poster and share it to your story.',note:'Just for fun. Characters are original drawings; no actors\' photos are used.',picks:'Dramas to watch next',me:'My C-drama heroine type'},
+ zh:{title:'你是哪种中剧女主？',sub:'6道题，找到你的剧种、你的故事和你的命定男主。',start:'开始测试',genre:'你的剧',tropes:'你的剧情一定会有',match:'你的男主',copy:'复制我的结果',copied:'已复制！',fail:'复制失败',retry:'再测一次',shot:'小贴士：截图这张海报，分享到你的快拍吧。',note:'仅供娱乐。角色为原创插画，未使用任何演员照片。',picks:'推荐给你的剧',me:'我的中剧女主类型'},
+ es:{title:'¿Qué protagonista de C-drama eres?',sub:'6 preguntas. Descubre tu género, tu historia y tu protagonista ideal.',start:'Empezar el test',genre:'Tu drama',tropes:'Tu historia tendría',match:'Tu protagonista',copy:'Copiar mi resultado',copied:'¡Copiado!',fail:'No se pudo copiar',retry:'Repetir',shot:'Consejo: haz captura de este póster y compártelo en tu historia.',note:'Solo por diversión. Los personajes son dibujos originales; no se usan fotos de actores.',picks:'Dramas para ver después',me:'Mi tipo de protagonista de C-drama'},
+ ko:{title:'나는 어떤 중드 여주일까?',sub:'질문 6개로 알아보는 나의 장르, 나의 이야기, 나의 남주.',start:'테스트 시작',q:'질문',of:'/',genre:'나의 드라마',tropes:'내 드라마에 꼭 나오는 전개',match:'나의 남주',copy:'결과 복사하기',copied:'복사했어요!',fail:'복사가 안 돼요',retry:'다시 하기',shot:'이 포스터를 캡처해서 스토리에 올려보세요.',note:'재미로 하는 테스트예요. 캐릭터는 직접 그린 오리지널이고, 배우 사진은 쓰지 않았어요.',picks:'이 유형에게 추천하는 중드',me:'나의 중드 여주 유형'}
 };
 const QF={en:(n,t)=>`Question ${n} of ${t}`,ko:(n,t)=>`질문 ${n} / ${t}`,zh:(n,t)=>`第 ${n} 题 / 共 ${t} 题`,es:(n,t)=>`Pregunta ${n} de ${t}`};
 const TYPES={
@@ -170,6 +181,60 @@ const QS=[
   {t:'r',en:'Turn red, run away, then text him right after',ko:'얼굴 빨개져서 도망치고, 바로 문자한다',zh:'脸一红跑掉，然后马上发消息给他',es:'Te sonrojas, huyes y luego le escribes enseguida'},
   {t:'w',en:'Say "Catch me if you can" and ride off',ko:'"잡을 수 있으면 잡아봐" 하고 말 타고 떠난다',zh:'说一句“有本事就来追我”，然后骑马离开',es:'Le dices "Atrápame si puedes" y te vas a caballo'}]}
 ];
+const INK='#161212',SKIN='#FFE6DA',RED='#D7263D';
+const face=(extra='')=>`<circle cx="60" cy="64" r="25" fill="${SKIN}" stroke="${INK}" stroke-width="2.5"/>
+<path d="M49 66q3-3 6 0M65 66q3-3 6 0" fill="none" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"/>
+<ellipse cx="46" cy="73" rx="4.5" ry="2.6" fill="${RED}" opacity=".3"/><ellipse cx="74" cy="73" rx="4.5" ry="2.6" fill="${RED}" opacity=".3"/>
+<path d="M56 76q4 3.5 8 0" fill="none" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/>${extra}`;
+const bangs=`<path d="M35 62Q35 38 60 38Q85 38 85 62Q78 49 66 47Q63 54 56 52Q48 50 44 53Q38 56 35 62Z" fill="${INK}"/>`;
+const CHAR={
+x:`<path d="M24 46Q20 82 18 98Q22 92 26 98Q30 70 24 46Z" fill="#FFC9D3" opacity=".9"/>
+<path d="M36 60Q30 110 36 150H84Q90 110 84 60Z" fill="${INK}"/>
+<path d="M53 84h14v22h-14z" fill="${SKIN}" stroke="${INK}" stroke-width="2.2"/>
+<path d="M30 150Q34 108 60 100Q86 108 90 150Z" fill="#fff" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M50 102L60 118L70 102" fill="none" stroke="${INK}" stroke-width="2.2"/>
+<rect x="44" y="120" width="32" height="8" rx="2" fill="#FF8FA3" stroke="${INK}" stroke-width="2"/>
+<path d="M96 104Q104 122 92 140Q108 128 100 104Z" fill="#FFC9D3" opacity=".9"/>
+${face()}${bangs}
+<circle cx="60" cy="31" r="11" fill="${INK}"/>
+<path d="M68 24L82 14" stroke="#7FCFB7" stroke-width="3.5" stroke-linecap="round"/><circle cx="83" cy="13" r="3.5" fill="#7FCFB7" stroke="${INK}" stroke-width="1.5"/>
+<path d="M60 50l2 3-2 3-2-3z" fill="#FF4D6D"/>`,
+p:`<path d="M34 64Q32 96 40 108H80Q88 96 86 64Z" fill="${INK}"/>
+<path d="M53 84h14v22h-14z" fill="${SKIN}" stroke="${INK}" stroke-width="2.2"/>
+<path d="M28 150Q32 106 60 100Q88 106 92 150Z" fill="${RED}" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M46 101L60 124L74 101" fill="#fff" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M40 134H80" stroke="#fff" stroke-width="3" stroke-dasharray="2 5" stroke-linecap="round"/>
+${face()}${bangs}
+<path d="M30 44Q34 20 60 18Q86 20 90 44Q78 34 60 34Q42 34 30 44Z" fill="${INK}"/>
+<ellipse cx="34" cy="42" rx="9" ry="6" fill="${INK}"/><ellipse cx="86" cy="42" rx="9" ry="6" fill="${INK}"/>
+<circle cx="60" cy="22" r="6" fill="${RED}" stroke="#fff" stroke-width="2"/><circle cx="46" cy="26" r="4" fill="#fff" stroke="${RED}" stroke-width="2"/><circle cx="74" cy="26" r="4" fill="#fff" stroke="${RED}" stroke-width="2"/>
+<path d="M82 46v14M86 46v10" stroke="${RED}" stroke-width="2" stroke-linecap="round"/><circle cx="82" cy="62" r="2.4" fill="${RED}"/><circle cx="86" cy="58" r="2.4" fill="${RED}"/>`,
+r:`<path d="M53 84h14v22h-14z" fill="${SKIN}" stroke="${INK}" stroke-width="2.2"/>
+<path d="M30 150Q32 108 60 102Q88 108 90 150Z" fill="#FFC2CF" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M52 104Q60 112 68 104" fill="none" stroke="${INK}" stroke-width="2.2"/><path d="M54 108v12M66 108v12" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>
+<path d="M33 62Q30 84 36 90Q38 70 40 62ZM87 62Q90 84 84 90Q82 70 80 62Z" fill="${INK}"/>
+${face()}
+<path d="M33 66Q30 36 60 36Q90 36 87 66Q80 52 70 50Q64 46 58 50Q46 50 33 66Z" fill="${INK}"/>
+<path d="M80 40q6-6 10-1q-5 2-4 7z" fill="${RED}"/>
+<g transform="translate(78 112) rotate(8)"><path d="M0 0h18l-2 26h-14z" fill="#fff" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/><path d="M-1 0h20" stroke="${INK}" stroke-width="2.2"/><path d="M11 0l4-12" stroke="${RED}" stroke-width="3" stroke-linecap="round"/><circle cx="5" cy="20" r="1.8" fill="${INK}"/><circle cx="10" cy="22" r="1.8" fill="${INK}"/><circle cx="13" cy="18" r="1.8" fill="${INK}"/></g>`,
+w:`<path d="M92 12L40 140" stroke="${INK}" stroke-width="4" stroke-linecap="round"/><path d="M84 30l12 5" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>
+<path d="M66 30Q100 34 104 70Q98 56 86 50Q92 66 88 82Q82 54 66 40Z" fill="${INK}"/>
+<path d="M53 84h14v22h-14z" fill="${SKIN}" stroke="${INK}" stroke-width="2.2"/>
+<path d="M28 150Q32 106 60 100Q88 106 92 150Z" fill="#3a3136" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M50 102L60 116L70 102" fill="none" stroke="#fff" stroke-width="2.2"/>
+<rect x="40" y="124" width="40" height="7" rx="2" fill="${RED}"/>
+${face()}${bangs}
+<circle cx="62" cy="34" r="9" fill="${INK}"/>
+<path d="M35 52Q60 44 85 52" fill="none" stroke="${RED}" stroke-width="4" stroke-linecap="round"/>
+<path d="M86 52Q98 54 104 46M86 52Q96 62 106 60" fill="none" stroke="${RED}" stroke-width="3" stroke-linecap="round"/>`
+};
+
+const PICKS={
+ x:[['三生三世十里桃花','Eternal Love',2017],['苍兰诀','Love Between Fairy and Devil',2022],['香蜜沉沉烬如霜','Ashes of Love',2018]],
+ p:[['延禧攻略','Story of Yanxi Palace',2018],['甄嬛传','Empresses in the Palace',2011],['如懿传','Ruyi\'s Royal Love in the Palace',2018]],
+ r:[['亲爱的，热爱的','Go Go Squid!',2019],['偷偷藏不住','Hidden Love',2023],['微微一笑很倾城','Love O2O',2016]],
+ w:[['山河令','Word of Honor',2021],['一念关山','A Journey to Love',2023],['雪中悍刀行','Sword Snow Stride',2021]]
+};
 const $=id=>document.getElementById(id);
 let lang='en',qi=0,score={},last=null,result=null;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -206,10 +271,11 @@ function answer(t){
 
 function showResult(){
   const T=TYPES[result],d=T[lang],u=UI[lang];
-  $('poster').innerHTML=`<div class="ptop"><span class="big" aria-hidden="true">${T.ch}</span><small>${esc(u.genre)} · ${esc(d.genre)}</small><h2>${esc(d.name)}</h2></div>
+  $('poster').innerHTML=`<div class="ptop"><span class="big" aria-hidden="true">${T.ch}</span><svg class="char" viewBox="10 0 100 150" aria-hidden="true">${CHAR[result]}</svg><small>${esc(u.genre)} · ${esc(d.genre)}</small><h2>${esc(d.name)}</h2></div>
   <div class="pbody"><p>${esc(d.desc)}</p>
   <div><div class="lab">${esc(u.tropes)}</div><div class="tags">${d.tropes.map(t=>`<span>${esc(t)}</span>`).join('')}</div></div>
   <div class="match"><span class="seal" aria-hidden="true">${T.ch}</span><div><div class="lab">${esc(u.match)}</div><strong>${esc(d.match)}</strong></div></div>
+  <div><div class="lab">${esc(u.picks)}</div><ol class="picks">${PICKS[result].map(p=>`<li><b>${esc(p[0])}</b><span>${esc(p[1])} · ${p[2]}</span></li>`).join('')}</ol></div>
   <div class="pfoot"><span>${esc(u.me)}</span><span>C-drama Heroine Test</span></div></div>`;
   $('poster').setAttribute('tabindex','-1');
 }
@@ -218,11 +284,12 @@ function start(){qi=0;score={};last=null;result=null;$('intro').hidden=true;$('r
 
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.l;try{localStorage.setItem('cdt-lang',lang)}catch(e){}texts()}));
 $('start').addEventListener('click',start);
+$('cast').innerHTML=['x','p','r','w'].map(k=>`<svg viewBox="10 0 100 150">${CHAR[k]}</svg>`).join('');
 $('retry').addEventListener('click',start);
 $('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)answer(b.dataset.t)});
 $('copy').addEventListener('click',async()=>{
   const d=TYPES[result][lang],u=UI[lang];
-  const txt=`${u.me}: ${d.name} ${TYPES[result].ch}\n${d.genre} · ${d.tropes.join(', ')}\n${u.match}: ${d.match}\n#cdrama #cdramatest`;
+  const txt=`${u.me}: ${d.name} ${TYPES[result].ch}\n${d.genre} · ${d.tropes.join(', ')}\n${u.match}: ${d.match}\n${u.picks}: ${PICKS[result].map(p=>p[1]).join(' / ')}\n#cdrama #cdramatest`;
   try{await navigator.clipboard.writeText(txt);$('copy').textContent=u.copied}catch(e){$('copy').textContent=u.fail}
   setTimeout(()=>{$('copy').textContent=UI[lang].copy},1800);
 });
