@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오늘의 남주 카드</title>
+<meta name="description" content="Which C-drama male lead will find you today? Pick a card. 한국어 · English · 中文 · Español">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MI3___LEE">
+<meta property="og:title" content="Today's Male Lead Card · 오늘의 남주 카드">
+<meta property="og:description" content="Which C-drama male lead will find you today? Pick a card. 한국어 · English · 中文 · Español">
+<meta property="og:url" content="https://mi3lee.pages.dev/male-lead-card/">
+<meta property="og:image" content="https://mi3lee.pages.dev/male-lead-card/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/male-lead-card/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;800&family=Noto+Serif+SC:wght@700;900&family=Gothic+A1:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 중드 팬끼리 뽑아 보는 오늘의 카드, 설레고 가볍게
+   IDEA: 붉은 인연(緣) 도장이 찍힌 카드 한 벌 — 뒤집으면 오늘 나를 찾아올 남주
+   PICTURE: 부채꼴로 펼친 카드 → 고른 한 장이 크게 뒤집히는 순간
+   COLOUR and TYPE: 복숭아빛 종이 #FFF1EC, 먹색 #161212, 주홍 #D7263D / Noto Serif KR + SC 제목, Gothic A1 본문
+   LAYOUT: 한 열 최대 560px. 언어 → 제목 → 부채꼴 → 결과 카드와 한마디 */
+:root{color-scheme:light dark;
+--bg:light-dark(#FFF1EC,#1a1214);--paper:light-dark(#FFFFFF,#251a1d);--ink:light-dark(#161212,#f7ece8);
+--soft:light-dark(#6e5f5c,#c4b0ab);--red:#D7263D;--redd:#b01a30;--line:light-dark(#f2d8cf,#3b2a2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;word-break:keep-all;background:var(--bg);color:var(--ink);font:16px/1.55 "Gothic A1",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:560px;margin:0 auto;padding:clamp(18px,4vw,36px) 16px 40px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.seal{display:inline-grid;place-items:center;background:var(--red);color:#fff;font:700 26px/1 "Noto Serif SC",serif;width:46px;height:46px;border-radius:6px;transform:rotate(-4deg);box-shadow:inset 0 0 0 3px rgba(255,255,255,.35)}
+.lang{display:flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden}
+.lang button{appearance:none;border:0;background:transparent;color:var(--ink);font:700 14px "Gothic A1",sans-serif;padding:8px 11px;min-height:40px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+h1{font:800 clamp(30px,7.4vw,42px)/1.12 "Noto Serif KR","Noto Serif SC",serif;margin:22px 0 6px;text-wrap:balance}
+h1 span{color:var(--red)}
+.sub{margin:0;color:var(--soft)}
+.fan{position:relative;height:clamp(230px,56vw,280px);margin:18px auto 0}
+.fc{appearance:none;border:0;padding:0;position:absolute;left:50%;bottom:24px;width:clamp(76px,20vw,108px);aspect-ratio:3/4.4;margin-left:calc(clamp(76px,20vw,108px) / -2);
+transform-origin:50% 120%;border-radius:12px;cursor:pointer;background:var(--red);border:2px solid var(--redd);display:grid;place-items:center;
+transition:transform .55s cubic-bezier(.3,.7,.3,1.15),translate .2s;box-shadow:0 10px 20px -12px rgba(80,10,20,.6)}
+.fc::before{content:"";position:absolute;inset:6px;border:1.5px dashed rgba(255,255,255,.7);border-radius:8px}
+.fc span{font:900 clamp(30px,8vw,40px)/1 "Noto Serif SC",serif;color:#fff;position:relative}
+.fc:hover,.fc:focus-visible{translate:0 -14px;outline:none}
+.fc:focus-visible{box-shadow:0 0 0 3px var(--ink)}
+.hint{text-align:center;color:var(--soft);font-size:14px;margin:4px 0 0}
+.res{margin-top:18px;display:grid;gap:16px;justify-items:center}
+.big{width:min(300px,78vw);aspect-ratio:3/4.2;perspective:1000px}
+.big .in{display:block;position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.3,.7,.3,1.15);transform-style:preserve-3d}
+.big.open .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;overflow:hidden}
+.bk{background:var(--red);border:3px solid var(--redd);display:grid;place-items:center}
+.bk span{font:900 80px/1 "Noto Serif SC",serif;color:#fff}
+.fr{transform:rotateY(180deg);background:var(--paper);border:3px solid var(--red);display:flex;flex-direction:column}
+.art{flex:1;display:grid;place-items:end center;background:var(--bg);overflow:hidden;position:relative}
+.art svg{height:96%;width:auto}
+.art img{width:100%;height:100%;object-fit:contain;background:#161212;display:block}
+.tag{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-top:2px solid var(--red)}
+.tag b{font:800 18px/1.2 "Noto Serif KR","Noto Serif SC",serif}
+.tag i{font-style:normal;color:#fff;background:var(--red);font:700 15px/1 "Noto Serif SC",serif;padding:6px 8px;border-radius:5px}
+.say{background:var(--paper);border-radius:18px;padding:18px 20px;width:100%;box-shadow:0 18px 40px -26px rgba(80,10,20,.5)}
+.say small{color:var(--soft);font-weight:700;font-size:13px}
+.say h2{margin:4px 0 6px;font:800 24px/1.25 "Noto Serif KR","Noto Serif SC",serif;color:var(--red)}
+.say p{margin:0;font-size:17px}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.btn{appearance:none;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font:800 16px "Gothic A1",sans-serif;padding:13px 20px;border-radius:999px;cursor:pointer;min-height:48px}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:focus-visible,.lang button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.tiny{font-size:13px;color:var(--soft);margin-top:22px}
+.tiny a{color:inherit}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.fc,.big .in{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar"><span class="seal" aria-hidden="true">緣</span><div class="lang" role="group" aria-label="Language" id="langs"></div></div>
+  <h1 id="title"></h1>
+  <p class="sub" id="sub"></p>
+  <section id="pick">
+    <div class="fan" id="fan"></div>
+    <p class="hint" id="hint"></p>
+  </section>
+  <section id="res" class="res" hidden>
+    <div class="big" id="big"><span class="in"><span class="face bk"><span>緣</span></span><span class="face fr"><span class="art" id="art"></span><span class="tag"><b id="cname"></b><i id="cch"></i></span></span></span></div>
+    <div class="say" id="say" hidden><small id="slab"></small><h2 id="stitle"></h2><p id="smsg"></p></div>
+    <div class="row" id="btns" hidden><button class="btn" id="copy" type="button"></button><button class="btn ghost" id="again" type="button"></button></div>
+  </section>
+  <p class="tiny" id="tiny"></p>
+  <p class="tiny"><a href="/cdrama-test/">C-drama Heroine Test →</a> · <a href="https://mi3lee.pages.dev/">made by MI3___LEE</a></p>
+</div>
+<script>
+{
+const INK='#161212',SKIN='#FFE6DA',RED='#D7263D';
+const neck=`<path d="M53 84h14v22h-14z" fill="${SKIN}" stroke="${INK}" stroke-width="2.2"/>`;
+const mface=(eyes='calm')=>`<circle cx="60" cy="64" r="25" fill="${SKIN}" stroke="${INK}" stroke-width="2.5"/>
+<path d="M47 59l8-1.5M73 59l-8-1.5" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/>
+${eyes==='wink'?`<path d="M49 67h6" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/><circle cx="68" cy="67" r="2.6" fill="${INK}"/>`:eyes==='smile'?`<path d="M49 68q3-3 6 0M65 68q3-3 6 0" fill="none" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"/>`:`<circle cx="52" cy="67" r="2.6" fill="${INK}"/><circle cx="68" cy="67" r="2.6" fill="${INK}"/>`}
+<ellipse cx="46" cy="74" rx="4" ry="2.2" fill="${RED}" opacity=".18"/><ellipse cx="74" cy="74" rx="4" ry="2.2" fill="${RED}" opacity=".18"/>
+${eyes==='smile'?`<path d="M55 77q5 4 10 0" fill="none" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/>`:`<path d="M57 78h6" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/>`}`;
+const MALE={
+immortal:`<path d="M36 58Q30 112 38 150H82Q90 112 84 58Z" fill="${INK}"/>${neck}
+<path d="M28 150Q32 106 60 100Q88 106 92 150Z" fill="#fff" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M48 101L60 120L72 101" fill="none" stroke="${INK}" stroke-width="2.2"/><path d="M60 120V150" stroke="#9FC8E8" stroke-width="5"/>
+<path d="M22 112Q14 130 24 146M98 112Q106 130 96 146" fill="none" stroke="#9FC8E8" stroke-width="3" stroke-linecap="round"/>
+${mface('calm')}
+<path d="M35 62Q34 36 60 36Q86 36 85 62Q80 46 64 44L60 52L56 44Q40 46 35 62Z" fill="${INK}"/>
+<circle cx="60" cy="31" r="8" fill="${INK}"/><path d="M52 27h16l-3-8h-10z" fill="#fff" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>
+<path d="M60 53l1.6 2.6-1.6 2.6-1.6-2.6z" fill="#9FC8E8"/>`,
+prince:`<path d="M37 60Q34 92 40 104H80Q86 92 83 60Z" fill="${INK}"/>${neck}
+<path d="M28 150Q32 106 60 100Q88 106 92 150Z" fill="${INK}" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M46 101L60 122L74 101" fill="${RED}" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M40 132q10-6 20 0t20 0" fill="none" stroke="${RED}" stroke-width="2.5" stroke-linecap="round"/>
+${mface('wink')}
+<path d="M35 62Q34 36 60 36Q86 36 85 62Q78 48 60 47Q42 48 35 62Z" fill="${INK}"/>
+<rect x="50" y="18" width="20" height="16" rx="3" fill="${RED}" stroke="${INK}" stroke-width="2"/><path d="M40 28h40" stroke="${INK}" stroke-width="2.5" stroke-linecap="round"/><circle cx="60" cy="26" r="2.6" fill="#fff"/>`,
+ceo:`${neck}
+<path d="M28 150Q32 106 60 100Q88 106 92 150Z" fill="${INK}" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M48 101L60 128L72 101Z" fill="#fff" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>
+<path d="M57 106h6l-1 4 3 18-5 6-5-6 3-18z" fill="${RED}"/>
+<path d="M44 104l10 22M76 104l-10 22" stroke="#4a4146" stroke-width="2"/>
+${mface('calm')}
+<path d="M34 62Q32 34 62 34Q88 36 86 60Q84 50 76 46Q66 52 48 48Q40 52 34 62Z" fill="${INK}"/>
+<path d="M66 40q10-2 16 6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+<g transform="translate(78 116) rotate(-8)"><rect width="20" height="14" rx="3" fill="#fff" stroke="${INK}" stroke-width="2"/><path d="M4 0v-5h12v5" fill="none" stroke="${INK}" stroke-width="2"/><path d="M6 7h8" stroke="${RED}" stroke-width="2.4" stroke-linecap="round"/></g>`,
+sword:`<path d="M94 10L42 140" stroke="${INK}" stroke-width="4" stroke-linecap="round"/><path d="M85 28l13 5" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>
+<path d="M68 30Q102 32 108 72Q100 58 88 52Q94 70 90 86Q84 56 68 40Z" fill="${INK}"/>${neck}
+<path d="M28 150Q32 106 60 100Q88 106 92 150Z" fill="#3a3136" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M48 101L60 118L72 101" fill="none" stroke="#fff" stroke-width="2.2"/><rect x="40" y="126" width="40" height="7" rx="2" fill="${RED}"/>
+${mface('smile')}
+<path d="M35 62Q34 36 60 36Q86 36 85 62Q80 50 70 48Q66 56 58 52Q50 56 46 50Q38 54 35 62Z" fill="${INK}"/>
+<circle cx="62" cy="33" r="8" fill="${INK}"/><path d="M54 30h16" stroke="${RED}" stroke-width="3" stroke-linecap="round"/>`,
+friend:`${neck}
+<path d="M28 150Q32 106 60 100Q88 106 92 150Z" fill="#C9DDF2" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M44 104Q60 116 76 104" fill="none" stroke="${INK}" stroke-width="2.2"/><path d="M54 110v12M66 110v12" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>
+<rect x="46" y="132" width="28" height="12" rx="3" fill="#fff" stroke="${INK}" stroke-width="2"/>
+${mface('smile')}
+<path d="M34 64Q30 34 60 34Q90 34 86 64Q84 54 78 50L80 58Q72 48 64 50L66 56Q58 48 50 52L52 58Q42 52 40 58Z" fill="${INK}"/>
+<path d="M60 34l-4-8 8 4z" fill="${INK}"/>`
+};
+
+const D={"key": "leadcard", "langs": ["ko", "en", "zh", "es"], "ui": {"ko": {"title": "오늘의 <span>남주 카드</span>", "sub": "오늘 나를 찾아올 중드 남주는 누구일까? 마음 가는 카드를 한 장 골라봐.", "hint": "카드를 눌러 한 장 골라요", "today": "오늘의 남주", "copy": "결과 복사하기", "copied": "복사했어요!", "fail": "복사가 안 돼요", "again": "다시 뽑기", "card": "카드", "tiny": "재미로 하는 카드예요. 캐릭터는 직접 그린 오리지널이에요."}, "en": {"title": "Today's <span>Male Lead</span> Card", "sub": "Which C-drama male lead will find you today? Pick the card that calls to you.", "hint": "Tap a card to pick one", "today": "Your male lead today", "copy": "Copy my card", "copied": "Copied!", "fail": "Copy did not work", "again": "Draw again", "card": "Card", "tiny": "Just for fun. All characters are original drawings."}, "zh": {"title": "今日<span>男主卡</span>", "sub": "今天会遇见哪位中剧男主？选一张最有感觉的牌吧。", "hint": "点一张牌", "today": "今日男主", "copy": "复制结果", "copied": "已复制！", "fail": "复制失败", "again": "再抽一次", "card": "牌", "tiny": "仅供娱乐，角色均为原创插画。"}, "es": {"title": "Tu <span>protagonista</span> de hoy", "sub": "¿Qué protagonista de C-drama te encontrará hoy? Elige la carta que te llame.", "hint": "Toca una carta para elegir", "today": "Tu protagonista de hoy", "copy": "Copiar mi carta", "copied": "¡Copiado!", "fail": "No se pudo copiar", "again": "Sacar otra", "card": "Carta", "tiny": "Solo por diversión. Todos los personajes son dibujos originales."}}, "cards": [{"art": "immortal", "ch": "仙", "name": {"ko": "냉미남 선존", "en": "The Immortal Master", "zh": "冷面仙尊", "es": "El maestro inmortal"}, "type": {"ko": "겉은 차갑고 속은 다정한 사람", "en": "Cold outside, gentle inside", "zh": "外冷内热", "es": "Frío por fuera, tierno por dentro"}, "msg": {"ko": "겉으론 차갑지만, 오늘 너만 몰래 지켜보고 있어. 천천히 다가와도 괜찮아.", "en": "Cold on the outside, but today he's quietly watching over only you. Take your time.", "zh": "表面冷淡，今天却只悄悄守着你。慢慢靠近也没关系。", "es": "Frío por fuera, pero hoy solo te cuida a ti en silencio. Tómate tu tiempo."}}, {"art": "prince", "ch": "宮", "name": {"ko": "속을 알 수 없는 황자", "en": "The Mysterious Prince", "zh": "腹黑皇子", "es": "El príncipe misterioso"}, "type": {"ko": "알고 보면 완전 내 편", "en": "Secretly on your side", "zh": "其实一直站在你这边", "es": "En secreto, de tu lado"}, "msg": {"ko": "계획은 그가 세울 테니, 오늘 너는 웃기만 해. 생각보다 네 편이야.", "en": "Let him make the plans; you just smile today. He's more on your side than you think.", "zh": "计划交给他，今天你只管笑。他比你想的更站在你这边。", "es": "Deja que él haga los planes; tú solo sonríe hoy. Está más de tu lado de lo que crees."}}, {"art": "ceo", "ch": "甜", "name": {"ko": "츤데레 대표", "en": "The Grumpy CEO", "zh": "傲娇总裁", "es": "El CEO gruñón"}, "type": {"ko": "투덜대지만 다 챙겨주는 사람", "en": "Grumbles, but takes care of everything", "zh": "嘴硬心软", "es": "Refunfuña, pero lo cuida todo"}, "msg": {"ko": "투덜대면서도 네 커피는 꼭 챙겨. 오늘 작은 배려를 받게 될 거야.", "en": "He grumbles, but never forgets your coffee. A small kindness is coming your way today.", "zh": "嘴上抱怨，却总记得给你带咖啡。今天会收到一份小小的体贴。", "es": "Refunfuña, pero nunca olvida tu café. Hoy te llega un pequeño detalle."}}, {"art": "sword", "ch": "俠", "name": {"ko": "장난스러운 검객", "en": "The Playful Swordsman", "zh": "江湖剑客", "es": "El espadachín bromista"}, "type": {"ko": "같이 떠나고 싶은 사람", "en": "The one you'd run away with", "zh": "想和他一起闯江湖", "es": "Con quien te escaparías"}, "msg": {"ko": "오늘은 같이 떠나자는 사람이 나타날지도. 새로운 곳, 새로운 계획에 예스!", "en": "Someone may ask you to go on an adventure today. Say yes to somewhere new!", "zh": "今天也许有人约你一起出发。对新的地方、新的计划说好吧！", "es": "Hoy alguien podría invitarte a una aventura. ¡Di que sí a algo nuevo!"}}, {"art": "friend", "ch": "竹", "name": {"ko": "다정한 소꿉친구", "en": "The Childhood Friend", "zh": "青梅竹马", "es": "El amigo de la infancia"}, "type": {"ko": "늘 곁에 있던 설렘", "en": "The spark that was always there", "zh": "一直都在的心动", "es": "La chispa que siempre estuvo ahí"}, "msg": {"ko": "늘 곁에 있던 사람이 오늘따라 달라 보여. 익숙한 데서 설렘을 찾아봐.", "en": "Someone who's always been there looks different today. Look for sparks in the familiar.", "zh": "一直在身边的人，今天看起来格外不同。在熟悉里找找心动吧。", "es": "Alguien que siempre estuvo ahí hoy se ve distinto. Busca la chispa en lo conocido."}}], "tags": "#cdrama #maleleadcard"};
+const LANGS=[['ko','한국어'],['en','EN'],['zh','中文'],['es','ES']].filter(l=>D.langs.includes(l[0]));
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let lang=D.langs[0],deck=[],chosen=null;
+try{const s=localStorage.getItem(D.key+'-lang');if(D.langs.includes(s))lang=s}catch(e){}
+const U=()=>D.ui[lang];
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function art(c){return c.img?`<img src="${esc(c.img)}" alt="${esc(c.name[lang])}">`:`<svg viewBox="10 0 100 150" role="img" aria-label="${esc(c.name[lang])}">${MALE[c.art]}</svg>`}
+function texts(){
+  const u=U();document.documentElement.lang=lang==='zh'?'zh-Hans':lang;
+  $('langs').innerHTML=LANGS.length>1?LANGS.map(([k,n])=>`<button type="button" data-l="${k}" aria-pressed="${k===lang}">${n}</button>`).join(''):'';
+  $('title').innerHTML=u.title;$('sub').textContent=u.sub;$('hint').textContent=u.hint;$('tiny').textContent=u.tiny;
+  $('copy').textContent=u.copy;$('again').textContent=u.again;
+  [...$('fan').children].forEach((b,i)=>b.setAttribute('aria-label',`${u.card} ${i+1}`));
+  if(chosen)fill();
+}
+function fill(){
+  const u=U(),c=chosen;
+  $('art').innerHTML=art(c);$('cname').textContent=c.name[lang];$('cch').textContent=c.ch;
+  $('slab').textContent=u.today;$('stitle').textContent=c.type[lang];$('smsg').textContent=c.msg[lang];
+}
+function deal(){
+  deck=shuffle([...D.cards]);chosen=null;
+  $('pick').hidden=false;$('res').hidden=true;$('big').classList.remove('open');$('say').hidden=true;$('btns').hidden=true;
+  const n=deck.length;
+  $('fan').innerHTML=deck.map((c,i)=>`<button class="fc" type="button" data-i="${i}" aria-label="${U().card} ${i+1}" style="transform:rotate(0deg)"><span aria-hidden="true">緣</span></button>`).join('');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>[...$('fan').children].forEach((el,i)=>{el.style.transform=`translateX(calc(${i-(n-1)/2} * min(56px,14vw))) rotate(${-14+28*i/(n-1)}deg)`})));
+}
+function choose(i){
+  chosen=deck[i];fill();
+  $('pick').hidden=true;$('res').hidden=false;
+  setTimeout(()=>{$('big').classList.add('open');setTimeout(()=>{$('say').hidden=false;$('btns').hidden=false;$('copy').focus()},650)},120);
+}
+$('langs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.l;try{localStorage.setItem(D.key+'-lang',lang)}catch(e){}texts()});
+$('fan').addEventListener('click',e=>{const b=e.target.closest('.fc');if(b)choose(+b.dataset.i)});
+$('again').addEventListener('click',()=>{deal();$('fan').querySelector('.fc').focus()});
+$('copy').addEventListener('click',async()=>{
+  const u=U(),c=chosen;
+  try{await navigator.clipboard.writeText(`${u.today}: ${c.name[lang]} — ${c.type[lang]}\n${c.msg[lang]}${D.tags?'\n'+D.tags:''}`);$('copy').textContent=u.copied}
+  catch(e){$('copy').textContent=u.fail}
+  setTimeout(()=>{$('copy').textContent=U().copy},1800);
+});
+texts();deal();
+}
+</script>
+</body>
+</html>
