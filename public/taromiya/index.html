@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Pick 3 cards and let Miya the cat read your past, present and future. 한국어 · English · 中文 · Español">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MI3___LEE">
+<meta property="og:title" content="Taromiya Tarot Room · 미야의 타로방">
+<meta property="og:description" content="Pick 3 cards and let Miya the cat read your past, present and future. 한국어 · English · 中文 · Español">
+<meta property="og:url" content="https://mi3lee.pages.dev/taromiya/">
+<meta property="og:image" content="https://mi3lee.pages.dev/taromiya/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/taromiya/icon.png">
+
+<title>Taromiya Tarot Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=ZCOOL+KuaiLe&family=Gothic+A1:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 친구가 다이어리에 써주는 오늘의 타로, 다정하고 가볍게
+   IDEA: 다이어리 한 페이지 위에서 미야가 카드를 부채꼴로 펼쳐 주는 타로방
+   PICTURE: 부채꼴 카드 8장 → 과거·현재·미래 3칸 → 손글씨 해석 쪽지
+   COLOUR and TYPE: 크림 #FFF8EE, 잉크 #1A1A1A, 체리핑크 #FF4D6D 하나, 라벤더 스티커 / Gaegu + Gothic A1
+   LAYOUT: 미야 말풍선 → 단계별 무대(고민 고르기 / 부채꼴 / 3칸) → 해석. 한 열, 최대 760px */
+:root{color-scheme:light dark;
+--bg:light-dark(#FFF8EE,#1B1715);--paper:light-dark(#FFFDF8,#26201D);--ink:light-dark(#1A1A1A,#F6EEE3);
+--soft:light-dark(#6b625a,#bcae9f);--line:light-dark(#f0e3d1,#3a302b);--pink:#FF4D6D;--pinkd:#e23a5a;--lav:light-dark(#d9ccff,#6f60a8);
+--tape:light-dark(rgba(255,77,109,.22),rgba(255,77,109,.3))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;word-break:keep-all;background:var(--bg);color:var(--ink);font:16px/1.55 "Gothic A1",system-ui,sans-serif;overflow-x:clip;
+background-image:repeating-linear-gradient(to bottom,transparent 0 31px,var(--line) 31px 32px)}
+.wrap{max-width:760px;margin:0 auto;padding:clamp(20px,4vw,44px) max(4vw,14px) 48px}
+.top{display:flex;align-items:center;gap:14px}
+.top svg.miya{width:clamp(72px,13vw,104px);flex:none}
+.bubble{position:relative;background:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:12px 16px;font:700 clamp(20px,3.6vw,26px)/1.3 Gaegu,"ZCOOL KuaiLe",cursive}
+.bubble::before{content:"";position:absolute;left:-10px;top:50%;width:16px;height:16px;background:var(--paper);border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateY(-50%) rotate(45deg)}
+h1{font:700 clamp(32px,6vw,46px)/1.05 Gaegu,"ZCOOL KuaiLe",cursive;margin:22px 0 4px}
+h1 span{color:var(--pink)}
+.sub{margin:0;color:var(--soft);font-size:15px}
+.stage{position:relative;margin-top:22px;background:var(--paper);border-radius:6px;padding:clamp(16px,3vw,28px);box-shadow:0 14px 30px -18px rgba(60,30,20,.35)}
+.stage::before,.stage::after{content:"";position:absolute;width:96px;height:26px;background:var(--tape);top:-12px}
+.stage::before{left:18px;transform:rotate(-6deg)}.stage::after{right:22px;transform:rotate(5deg)}
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cat{appearance:none;font:inherit;color:inherit;cursor:pointer;background:var(--bg);border:2px solid var(--ink);border-radius:16px;padding:16px;min-height:88px;display:flex;align-items:center;gap:12px;text-align:left}
+.cat svg{width:40px;height:40px;flex:none}
+.cat b{display:block;font:700 24px/1.1 Gaegu,"ZCOOL KuaiLe",cursive}.cat small{color:var(--soft);font-size:13px}
+.cat:hover,.cat:focus-visible{border-color:var(--pink);outline:none;box-shadow:0 0 0 3px var(--pink)}
+.fan{position:relative;height:clamp(170px,30vw,230px);margin:6px auto 0;max-width:560px}
+.fc{appearance:none;border:0;padding:0;position:absolute;left:50%;bottom:30px;width:clamp(56px,11vw,82px);aspect-ratio:3/4.6;margin-left:calc(clamp(56px,11vw,82px) / -2);
+transform-origin:50% 420%;border-radius:10px;cursor:pointer;background:var(--pink);border:2px solid var(--pinkd);transition:transform .5s cubic-bezier(.3,.7,.3,1.15),opacity .3s;display:grid;place-items:center}
+.fc::before{content:"";position:absolute;inset:5px;border:1.5px dashed rgba(255,255,255,.7);border-radius:7px}
+.fc svg{width:66%;position:relative}
+.fc:hover,.fc:focus-visible{outline:none;filter:brightness(1.06)}
+.fc:focus-visible{box-shadow:0 0 0 3px var(--ink)}
+.fc.picked{opacity:0;pointer-events:none}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2.4vw,20px);margin-top:20px}
+.slot{display:flex;flex-direction:column;align-items:center;gap:8px}
+.slot .lb{font:700 20px/1 Gaegu,"ZCOOL KuaiLe",cursive}
+.sc{appearance:none;border:0;padding:0;font:inherit;color:inherit;width:100%;max-width:150px;aspect-ratio:3/4.6;perspective:800px;background:none;cursor:pointer;border-radius:12px}
+.sc:disabled{cursor:default}
+.sc:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.sc .in{display:block;position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.3,.7,.3,1.2);transform-style:preserve-3d}
+.sc.open .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;display:grid;place-items:center}
+.empty{border:2px dashed var(--soft);border-radius:12px;width:100%;height:100%;display:grid;place-items:center;color:var(--soft);font:700 30px Gaegu,"ZCOOL KuaiLe",cursive}
+.bk{background:var(--pink);border:2px solid var(--pinkd)}
+.bk::before{content:"";position:absolute;inset:6px;border:2px dashed rgba(255,255,255,.7);border-radius:8px}
+.bk svg{width:62%;position:relative}
+.fr{transform:rotateY(180deg);background:var(--paper);border:2px solid var(--pink);grid-template-rows:1fr auto;padding:12% 6% 10%}
+.fr svg{width:60%;height:100%}.fr b{font:700 clamp(17px,3vw,22px)/1 Gaegu,"ZCOOL KuaiLe",cursive}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+.btn{appearance:none;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font:700 21px/1 Gaegu,"ZCOOL KuaiLe",cursive;padding:12px 20px;border-radius:999px;cursor:pointer;min-height:46px}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:hover{background:var(--pink);border-color:var(--pink);color:#fff}
+.btn:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.btn[hidden]{display:none}
+.read{display:grid;gap:14px;margin-top:22px}
+.note{position:relative;background:var(--bg);border-radius:4px;padding:16px 18px 14px;border-left:0}
+.note .k{font-size:13px;color:var(--soft)}
+.note h3{margin:2px 0 4px;font:700 25px/1.15 Gaegu,"ZCOOL KuaiLe",cursive}
+.note h3 em{font-style:normal;color:var(--pink)}
+.note p{margin:0;font:400 21px/1.4 Gaegu,"ZCOOL KuaiLe",cursive}
+.final{background:var(--pink);color:#fff;border-radius:16px;padding:18px 20px;transform:rotate(-.6deg)}
+.final .k{color:rgba(255,255,255,.85)}
+.final p{font:700 24px/1.35 Gaegu,"ZCOOL KuaiLe",cursive;margin:4px 0 0}
+.tiny{font-size:13px;color:var(--soft);margin-top:22px}
+[hidden]{display:none!important}
+.langbar{display:flex;justify-content:flex-end;margin-bottom:10px}
+.lang{display:flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--paper)}
+.lang button{appearance:none;border:0;background:transparent;color:var(--ink);font:700 14px "Gothic A1",sans-serif;padding:8px 12px;min-height:40px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lang button:focus-visible{outline:3px solid var(--pink);outline-offset:-3px}
+@media(max-width:520px){.cats{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.fc,.sc .in{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="miya" viewBox="30 4 140 150"><g fill="none" stroke="#1A1A1A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 84L44 40 84 62Z" fill="#fff"/><path d="M150 84L156 40 116 62Z" fill="#fff"/><ellipse cx="100" cy="104" rx="62" ry="50" fill="#fff"/><path d="M74 60C86 8 112-6 134 6c-14 6-18 24-10 52Z" fill="#FF4D6D"/><ellipse cx="100" cy="60" rx="44" ry="9" fill="#FF4D6D"/><path d="M88 122q6 7 12 0q6 7 12 0" stroke-width="4"/></g><ellipse cx="78" cy="104" rx="7" ry="9" fill="#1A1A1A"/><ellipse cx="122" cy="104" rx="7" ry="9" fill="#1A1A1A"/><path d="M96 114h8l-4 5z" fill="#FF4D6D"/><path d="M108 28l2.5 5 5.5.8-4 3.8 1 5.4-5-2.6-5 2.6 1-5.4-4-3.8 5.5-.8z" fill="#fff"/></symbol>
+<symbol id="miyaw" viewBox="30 4 140 150"><g fill="none" stroke="#1A1A1A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 84L44 40 84 62Z" fill="#fff"/><path d="M150 84L156 40 116 62Z" fill="#fff"/><ellipse cx="100" cy="104" rx="62" ry="50" fill="#fff"/><path d="M74 60C86 8 112-6 134 6c-14 6-18 24-10 52Z" fill="#FFF8EE"/><ellipse cx="100" cy="60" rx="44" ry="9" fill="#FFF8EE"/><path d="M88 122q6 7 12 0q6 7 12 0" stroke-width="4"/></g><ellipse cx="78" cy="104" rx="7" ry="9" fill="#1A1A1A"/><ellipse cx="122" cy="104" rx="7" ry="9" fill="#1A1A1A"/><path d="M96 114h8l-4 5z" fill="#FF4D6D"/></symbol>
+<symbol id="sun" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="24" cy="24" r="9"/><path d="M24 4v6M24 38v6M4 24h6M38 24h6M10 10l4 4M34 34l4 4M10 38l4-4M34 14l4-4"/></g></symbol>
+<symbol id="moon" viewBox="0 0 48 48"><path d="M30 6a18 18 0 1 0 12 30A15 15 0 0 1 30 6z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="14" cy="14" r="1.8" fill="currentColor"/></symbol>
+<symbol id="star" viewBox="0 0 48 48"><path d="M24 5l5.5 12.5L43 19l-10 9 3 14-12-7-12 7 3-14-10-9 13.5-1.5z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></symbol>
+<symbol id="lovers" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M17 36S5 28 5 19a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 9-12 17-12 17z"/><path d="M31 40s-8-5-8-11a4.5 4.5 0 0 1 8-2 4.5 4.5 0 0 1 8 2c0 6-8 11-8 11z"/></g></symbol>
+<symbol id="cup" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8h24c0 12-5 18-12 18S12 20 12 8z"/><path d="M24 26v10M15 42h18M18 36h12M17 13h14"/></g></symbol>
+<symbol id="sword" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4l4 6v20h-8V10z"/><path d="M14 30h20M24 30v8"/><circle cx="24" cy="41" r="3"/></g></symbol>
+<symbol id="wheel" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="5"/><path d="M24 7v12M24 29v12M7 24h12M29 24h12M12 12l8.5 8.5M27.5 27.5L36 36M12 36l8.5-8.5M27.5 20.5L36 12"/></g></symbol>
+<symbol id="magic" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 40l20-20M30 20l4-4M36 6v6M33 9h6M40 18v4M38 20h4M22 8v4M20 10h4"/><path d="M8 18c4 0 6-3 8-6 2 3 4 6 8 6-4 0-6 3-8 6-2-3-4-6-8-6z"/></g></symbol>
+</defs></svg>
+
+<div class="wrap">
+  <div class="langbar"><div class="lang" role="group" aria-label="Language" id="langs"></div></div>
+  <div class="top">
+    <svg class="miya" viewBox="0 0 140 150" role="img" aria-label="Miya"><use href="#miya" width="140" height="150"/></svg>
+    <div class="bubble" id="say" aria-live="polite"></div>
+  </div>
+  <h1 id="title"></h1>
+  <p class="sub" id="step"></p>
+
+  <section class="stage">
+    <div id="s1"><div class="cats" id="cats"></div></div>
+    <div id="s2" hidden>
+      <div class="fan" id="fan"></div>
+      <div class="slots" id="slots"></div>
+      <div class="row">
+        <button class="btn" id="flipAll" type="button" hidden></button>
+        <button class="btn ghost" id="back" type="button"></button>
+      </div>
+      <div class="read" id="read"></div>
+      <div class="row" id="endRow" hidden>
+        <button class="btn" id="copy" type="button"></button>
+        <button class="btn ghost" id="again" type="button"></button>
+      </div>
+    </div>
+  </section>
+  <p class="tiny" id="tiny"></p>
+  <p class="tiny"><a href="/taromiya/match/" style="color:inherit">카드 짝 맞추기 게임 →</a> · <a href="/works/ai-dx/taromiya" style="color:inherit">MI3___LEE 포트폴리오</a></p>
+</div>
+
+<script>
+{
+const LANGS=[['ko','한국어'],['en','EN'],['zh','中文'],['es','ES']];
+const CATICON={love:'lovers',friend:'cup',work:'magic',day:'sun'};
+const L={
+ko:{hello:'미미야 왔어? 오늘은 뭐가 제일 궁금해?',title:'미야의 <span>타로방</span>',step1:'고민을 고르면 미야가 카드를 섞어줘요.',
+ cats:{love:['연애','그 사람 마음이 궁금해'],friend:['친구','요즘 우리 사이 괜찮을까'],work:['공부·일','이번엔 잘 될까'],day:['오늘 하루','그냥 오늘 운세!']},
+ shuffle:c=>`${c} 고민이구나. 카드 섞는 중… 마음 가는 카드 3장 골라!`,step2:'마음 가는 카드를 3장 골라요. 고른 순서대로 과거, 현재, 미래 자리에 놓여요.',
+ more:n=>`좋아, ${n}장 더!`,ready:'3장 다 골랐다! 이제 한 장씩 뒤집어 볼까?',step3:'과거부터 차례로 카드를 눌러 뒤집어요.',
+ react:['오, 이건 꽤 의미 있는데?','지금 네 마음이 보여…'],done:'다 봤다! 오늘 카드 마음에 들어?',stepDone:c=>`${c} 타로 결과예요.`,
+ finalK:'미야의 한마디',final:(n,l)=>`미래 카드가 '${n}'이야. ${l} 걱정 말고, 미미야!`,
+ pos:[['과거','지나온 이야기'],['현재','지금 네 마음'],['미래','곧 다가올 일']],
+ flipAll:'한 장씩 뒤집어 보기',back:'고민 다시 고르기',copy:'결과 복사하기',copied:'복사했어!',fail:'복사가 안 돼요',again:'다시 보기',
+ tiny:'타로미야 타로방 시안 · 해석은 재미로 쓴 예시 문구예요.',head:c=>`[타로미야 · ${c}]`,fanLabel:'펼쳐진 카드 8장, 3장을 골라요',card:'카드',empty:'아직 비었어요'},
+en:{hello:'Hey Mimi! What are you most curious about today?',title:'Miya\'s <span>Tarot Room</span>',step1:'Pick a worry and Miya will shuffle the cards for you.',
+ cats:{love:['Love','What are they thinking?'],friend:['Friends','Are we okay lately?'],work:['Study & work','Will it go well?'],day:['My day','Just today\'s fortune!']},
+ shuffle:c=>`${c}, huh? Shuffling… pick the 3 cards that call to you!`,step2:'Pick 3 cards. They go to Past, Present and Future in the order you pick.',
+ more:n=>`Nice, ${n} more!`,ready:'All 3 picked! Shall we flip them one by one?',step3:'Tap the cards in order, starting with the Past.',
+ react:['Ooh, this one means something…','I can see how you feel right now…'],done:'All done! Do you like today\'s cards?',stepDone:c=>`Your ${c} reading.`,
+ finalK:'Miya says',final:(n,l)=>`Your Future card is ${n}. ${l} Don't worry, Mimi!`,
+ pos:[['Past','The story so far'],['Present','How you feel now'],['Future','What\'s coming soon']],
+ flipAll:'Flip one by one',back:'Pick another worry',copy:'Copy my reading',copied:'Copied!',fail:'Copy did not work',again:'Read again',
+ tiny:'Taromiya Tarot Room draft · Readings are just for fun.',head:c=>`[Taromiya · ${c}]`,fanLabel:'8 cards spread out, pick 3',card:'Card',empty:'empty'},
+zh:{hello:'咪咪来啦？今天最想知道什么？',title:'米娅的<span>塔罗屋</span>',step1:'选一个烦恼，米娅就帮你洗牌。',
+ cats:{love:['恋爱','TA在想什么？'],friend:['友情','我们最近还好吗？'],work:['学习·工作','这次会顺利吗？'],day:['今天','就看看今日运势！']},
+ shuffle:c=>`原来是${c}的烦恼呀。洗牌中……选3张最有感觉的牌吧！`,step2:'选3张牌，会按顺序放到过去、现在、未来的位置。',
+ more:n=>`好，再选${n}张！`,ready:'3张都选好啦！一张一张翻开看看吧？',step3:'从“过去”开始，依次点开牌。',
+ react:['哦，这张很有意思哦？','我看到你现在的心情了……'],done:'看完啦！喜欢今天的牌吗？',stepDone:c=>`${c}塔罗结果`,
+ finalK:'米娅的悄悄话',final:(n,l)=>`你的未来牌是「${n}」。${l}别担心，咪咪！`,
+ pos:[['过去','走过的故事'],['现在','你现在的心'],['未来','即将到来的事']],
+ flipAll:'一张张翻开',back:'重新选烦恼',copy:'复制结果',copied:'已复制！',fail:'复制失败',again:'再算一次',
+ tiny:'塔罗米娅塔罗屋试作 · 解读仅供娱乐。',head:c=>`[塔罗米娅 · ${c}]`,fanLabel:'展开的8张牌，选3张',card:'牌',empty:'空'},
+es:{hello:'¡Hola, Mimi! ¿Qué es lo que más te intriga hoy?',title:'La <span>sala de tarot</span> de Miya',step1:'Elige una preocupación y Miya barajará las cartas.',
+ cats:{love:['Amor','¿Qué estará pensando?'],friend:['Amistad','¿Estamos bien últimamente?'],work:['Estudio y trabajo','¿Saldrá bien?'],day:['Mi día','¡Solo la suerte de hoy!']},
+ shuffle:c=>`Así que es sobre ${c.toLowerCase()}. Barajando… ¡elige las 3 cartas que te llamen!`,step2:'Elige 3 cartas. Irán a Pasado, Presente y Futuro en el orden que elijas.',
+ more:n=>`¡Bien, ${n} más!`,ready:'¡Ya tienes las 3! ¿Las volteamos una por una?',step3:'Toca las cartas en orden, empezando por el Pasado.',
+ react:['Oh, esta significa algo…','Puedo ver cómo te sientes ahora…'],done:'¡Listo! ¿Te gustan tus cartas de hoy?',stepDone:c=>`Tu lectura de ${c.toLowerCase()}.`,
+ finalK:'Miya dice',final:(n,l)=>`Tu carta del Futuro es ${n}. ${l} ¡No te preocupes, Mimi!`,
+ pos:[['Pasado','La historia hasta ahora'],['Presente','Cómo te sientes'],['Futuro','Lo que viene pronto']],
+ flipAll:'Voltear una por una',back:'Elegir otra preocupación',copy:'Copiar mi lectura',copied:'¡Copiado!',fail:'No se pudo copiar',again:'Leer otra vez',
+ tiny:'Borrador de la sala de tarot de Taromiya · Las lecturas son solo por diversión.',head:c=>`[Taromiya · ${c}]`,fanLabel:'8 cartas abiertas, elige 3',card:'Carta',empty:'vacío'}
+};
+const CARDS=[
+ {id:'sun',ko:{name:'태양',key:'환하게 풀림',love:'마음을 숨길 필요 없어. 웃으면서 먼저 말 걸어봐.',friend:'같이 있으면 즐거운 사이야. 오늘은 네가 분위기 메이커!',work:'노력한 게 눈에 보이기 시작해. 칭찬 들을지도?',day:'기분 좋은 일이 하나쯤 꼭 생겨.'},
+  en:{name:'The Sun',key:'Things clear up',love:'No need to hide how you feel. Smile and say hi first.',friend:'Being together is pure fun. Today you are the mood maker!',work:'Your effort is starting to show. Praise might be coming!',day:'At least one good thing will definitely happen.'},
+  zh:{name:'太阳',key:'豁然开朗',love:'不用隐藏心意，笑着先跟TA打个招呼吧。',friend:'和朋友在一起超开心，今天你就是气氛担当！',work:'你的努力开始被看见了，说不定会被夸哦？',day:'今天一定会有一件开心的小事发生。'},
+  es:{name:'El Sol',key:'Todo se aclara',love:'No hace falta esconder lo que sientes. Sonríe y saluda tú primero.',friend:'Estar juntas es pura diversión. ¡Hoy tú pones el ambiente!',work:'Tu esfuerzo empieza a notarse. ¡Quizás te feliciten!',day:'Seguro que hoy te pasa al menos una cosa bonita.'}},
+ {id:'moon',ko:{name:'달',key:'흔들리는 마음',love:'그 사람 마음이 헷갈려도 서두르지 마. 시간이 답해줄 거야.',friend:'오해가 있을 수 있어. 혼자 상상하지 말고 직접 물어봐.',work:'확실하지 않은 건 한 번 더 확인하기!',day:'감이 예민한 날. 피곤하면 일찍 자.'},
+  en:{name:'The Moon',key:'Unsteady heart',love:'Even if their heart feels confusing, don\'t rush. Time will answer.',friend:'There may be a misunderstanding. Don\'t guess alone, just ask.',work:'Double-check anything you\'re not sure about!',day:'Your senses are sharp today. Tired? Sleep early.'},
+  zh:{name:'月亮',key:'摇摆的心',love:'TA的心意让你看不懂也别急，时间会给答案。',friend:'可能有点误会，别自己乱想，直接问问吧。',work:'不确定的事情，再确认一遍！',day:'今天直觉很敏感，累了就早点睡。'},
+  es:{name:'La Luna',key:'Corazón inquieto',love:'Aunque su corazón te confunda, no te apresures. El tiempo responderá.',friend:'Puede haber un malentendido. No imagines cosas, pregunta directamente.',work:'¡Revisa dos veces lo que no tengas claro!',day:'Hoy tu intuición está muy sensible. Si estás cansada, duerme temprano.'}},
+ {id:'star',ko:{name:'별',key:'작은 희망',love:'기다리던 연락이 올 수도 있어. 기대해도 돼.',friend:'오랜만에 생각나는 친구한테 연락해봐.',work:'목표를 작게 적어두면 이뤄질 확률이 쑥 올라가.',day:'작은 소원 하나 빌어봐. 의외로 가까이 있어.'},
+  en:{name:'The Star',key:'A little hope',love:'The message you\'ve been waiting for may arrive. Go ahead and hope.',friend:'Text the friend who suddenly came to mind.',work:'Write your goal down small, and your odds go way up.',day:'Make a tiny wish. It\'s closer than you think.'},
+  zh:{name:'星星',key:'小小的希望',love:'等待已久的消息可能会来，可以期待一下。',friend:'突然想起的朋友，给TA发个消息吧。',work:'把目标写小一点，实现的几率会大大提高。',day:'许个小小的愿望吧，它比你想的更近。'},
+  es:{name:'La Estrella',key:'Un poco de esperanza',love:'El mensaje que esperas podría llegar. Puedes ilusionarte.',friend:'Escríbele a esa amiga que de repente te vino a la mente.',work:'Escribe tu meta en pequeño y tus posibilidades suben mucho.',day:'Pide un pequeño deseo. Está más cerca de lo que crees.'}},
+ {id:'lovers',ko:{name:'연인',key:'통하는 마음',love:'두근두근, 마음이 통하는 타이밍이야.',friend:'진짜 내 편이 누군지 알게 되는 날.',work:'혼자보다 둘이 할 때 결과가 좋아. 같이 해봐.',day:'고민되는 선택은 마음이 끌리는 쪽으로!'},
+  en:{name:'The Lovers',key:'Hearts in sync',love:'Heart racing. This is the moment your feelings connect.',friend:'Today you\'ll see who is truly on your side.',work:'Two works better than one. Team up.',day:'Torn between choices? Go where your heart pulls.'},
+  zh:{name:'恋人',key:'心意相通',love:'心动时刻，你们的心意正好相通。',friend:'今天你会知道谁才是真正站在你这边的人。',work:'两个人一起做会比一个人更好，组队吧。',day:'纠结的时候，就选心里更想要的那个！'},
+  es:{name:'Los Enamorados',key:'Corazones en sintonía',love:'Corazón acelerado: es el momento en que sus sentimientos conectan.',friend:'Hoy sabrás quién está de verdad de tu lado.',work:'Dos funcionan mejor que una. Haz equipo.',day:'¿Dudas entre opciones? Elige lo que te pide el corazón.'}},
+ {id:'cup',ko:{name:'컵',key:'따뜻한 감정',love:'다정한 말 한마디가 큰 힘이 돼. 먼저 건네봐.',friend:'맛있는 거 같이 먹으면서 수다 떨기 딱 좋은 날.',work:'분위기 좋을 때 부탁하면 잘 들어줘.',day:'나를 위한 작은 선물 하나 사도 괜찮아.'},
+  en:{name:'The Cup',key:'Warm feelings',love:'One kind word means a lot. Say it first.',friend:'Perfect day for snacks and a long chat together.',work:'Ask for help while the mood is good. They\'ll say yes.',day:'It\'s okay to buy yourself a little gift.'},
+  zh:{name:'圣杯',key:'温暖的情感',love:'一句温柔的话很有力量，先说出口吧。',friend:'一起吃好吃的、聊个够的好日子。',work:'趁气氛好的时候拜托别人，会很顺利。',day:'给自己买个小礼物也没关系。'},
+  es:{name:'La Copa',key:'Sentimientos cálidos',love:'Una palabra amable vale mucho. Dila tú primero.',friend:'Día perfecto para comer algo rico y charlar sin parar.',work:'Pide ayuda cuando haya buen ambiente: te dirán que sí.',day:'Está bien regalarte algo pequeño a ti misma.'}},
+ {id:'sword',ko:{name:'검',key:'분명한 결단',love:'애매한 관계라면 오늘은 정리할 타이밍.',friend:'서운한 건 짧고 분명하게 말하는 게 나아.',work:'미뤄둔 일 하나만 딱 끝내. 그게 오늘의 승리야.',day:'말이 날카로워지기 쉬워. 한 번 숨 쉬고 말하기!'},
+  en:{name:'The Sword',key:'Clear decision',love:'If it\'s a vague relationship, today is the time to sort it out.',friend:'If you\'re hurt, say it short and clear.',work:'Finish just one task you\'ve been putting off. That\'s today\'s win.',day:'Words can come out sharp today. Breathe once before you speak!'},
+  zh:{name:'宝剑',key:'果断',love:'如果是暧昧关系，今天是该理清的时候。',friend:'有委屈就简短清楚地说出来。',work:'把拖了很久的一件事做完，就是今天的胜利。',day:'今天说话容易带刺，开口前先深呼吸！'},
+  es:{name:'La Espada',key:'Decisión clara',love:'Si es una relación indefinida, hoy toca aclararla.',friend:'Si algo te dolió, dilo corto y claro.',work:'Termina una sola tarea que llevas posponiendo. Esa es tu victoria de hoy.',day:'Hoy las palabras salen afiladas. ¡Respira antes de hablar!'}},
+ {id:'wheel',ko:{name:'수레바퀴',key:'흐름의 변화',love:'상황이 바뀌는 중이야. 기다리면 기회가 돌아와.',friend:'멀어졌던 친구랑 다시 가까워질 수도 있어.',work:'막혔던 일이 갑자기 풀려. 준비만 해둬.',day:'예상 못 한 일정 변경, 오히려 좋은 쪽이야.'},
+  en:{name:'Wheel of Fortune',key:'Changing tides',love:'Things are shifting. Wait, and the chance comes back around.',friend:'You may grow close again with a friend who drifted away.',work:'A stuck task suddenly moves. Just be ready.',day:'An unexpected change of plans turns out for the better.'},
+  zh:{name:'命运之轮',key:'运势转变',love:'情况正在改变，耐心等，机会会回来的。',friend:'可能会和疏远的朋友重新变亲近。',work:'卡住的事情会突然顺起来，准备好就行。',day:'意料之外的行程变化，反而是好事。'},
+  es:{name:'La Rueda',key:'Cambio de rumbo',love:'Las cosas están cambiando. Espera y la oportunidad volverá.',friend:'Podrías volver a acercarte a una amiga que se había alejado.',work:'Algo que estaba atascado se destraba de pronto. Solo prepárate.',day:'Un cambio de planes inesperado resulta ser para bien.'}},
+ {id:'magic',ko:{name:'마법사',key:'시작의 힘',love:'네 매력이 제일 잘 보이는 날. 자신감 가져!',friend:'네 아이디어로 모임이 재밌어져.',work:'새로 시작하기 딱 좋은 날. 첫 줄만 써봐.',day:'필요한 건 다 갖고 있어. 시작만 하면 돼.'},
+  en:{name:'The Magician',key:'Power to begin',love:'Your charm shines brightest today. Be confident!',friend:'Your idea makes the hangout way more fun.',work:'A perfect day to start something new. Just write the first line.',day:'You already have everything you need. Just begin.'},
+  zh:{name:'魔术师',key:'开始的力量',love:'今天是你魅力最闪耀的一天，自信点！',friend:'你的点子会让聚会变得超有趣。',work:'最适合开始新事物的一天，先写下第一行吧。',day:'你需要的一切都已经拥有了，开始就好。'},
+  es:{name:'El Mago',key:'El poder de empezar',love:'Hoy tu encanto brilla más que nunca. ¡Confía en ti!',friend:'Tu idea hará la quedada mucho más divertida.',work:'Día perfecto para empezar algo nuevo. Escribe solo la primera línea.',day:'Ya tienes todo lo que necesitas. Solo empieza.'}}
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let lang='ko',cat='day',deck=[],picks=[],opened=0,sayKey=['hello'];
+try{const s=localStorage.getItem('taromiya-lang');if(L[s])lang=s}catch(e){}
+const T=()=>L[lang],C=c=>c[lang],catName=()=>T().cats[cat][0];
+const back=`<svg viewBox="0 0 140 150" aria-hidden="true"><use href="#miyaw" width="140" height="150"/></svg>`;
+
+function speak(){
+  const t=T(),k=sayKey[0];let m;
+  if(k==='shuffle')m=t.shuffle(catName());else if(k==='more')m=t.more(sayKey[1]);else if(k==='react')m=t.react[sayKey[1]];else m=t[k];
+  $('say').textContent=m;
+}
+function say(...k){sayKey=k;speak()}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function fanLayout(spread){const n=deck.length;[...$('fan').children].forEach((el,i)=>{el.style.transform=`rotate(${spread?(-21+42*i/(n-1)):0}deg)`})}
+
+function stepText(){
+  const t=T();
+  if(!$('s1').hidden)return t.step1;
+  if(opened===3)return t.stepDone(catName());
+  return picks.length===3?t.step3:t.step2;
+}
+function renderStatic(){
+  const t=T();document.documentElement.lang=lang==='zh'?'zh-Hans':lang;
+  $('langs').innerHTML=LANGS.map(([k,n])=>`<button type="button" data-l="${k}" aria-pressed="${k===lang}">${n}</button>`).join('');
+  $('title').innerHTML=t.title;$('tiny').textContent=t.tiny;
+  $('cats').innerHTML=Object.keys(t.cats).map(k=>`<button class="cat" type="button" data-c="${k}"><svg viewBox="0 0 48 48"${k==='love'?' style="color:var(--pink)"':''} aria-hidden="true"><use href="#${CATICON[k]}"/></svg><span><b>${esc(t.cats[k][0])}</b><small>${esc(t.cats[k][1])}</small></span></button>`).join('');
+  $('flipAll').textContent=t.flipAll;$('back').textContent=t.back;$('copy').textContent=t.copy;$('again').textContent=t.again;
+  $('fan').setAttribute('aria-label',t.fanLabel);
+  [...$('fan').children].forEach((b,i)=>b.setAttribute('aria-label',`${t.card} ${i+1}`));
+  $('step').textContent=stepText();
+  speak();
+  if(!$('s2').hidden){renderSlots();renderRead()}
+}
+function renderSlots(){
+  const t=T();
+  $('slots').innerHTML=t.pos.map((p,i)=>{
+    const c=picks[i];
+    if(!c)return `<div class="slot"><span class="lb">${esc(p[0])}</span><button class="sc" type="button" data-s="${i}" disabled aria-label="${esc(p[0])}, ${esc(t.empty)}"><span class="empty">${i+1}</span></button></div>`;
+    const isOpen=i<opened,cc=C(c);
+    return `<div class="slot"><span class="lb">${esc(p[0])}</span><button class="sc${isOpen?' open':''}" type="button" data-s="${i}"${isOpen||picks.length<3?' disabled':''} aria-label="${esc(p[0])}${isOpen?': '+esc(cc.name):''}"><span class="in"><span class="face bk">${back}</span><span class="face fr"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#${c.id}"/></svg><b>${esc(cc.name)}</b></span></span></button></div>`;
+  }).join('');
+}
+function renderRead(){
+  const t=T();
+  let h=picks.slice(0,opened).map((c,i)=>{const cc=C(c);return `<div class="note"><span class="k">${esc(t.pos[i][0])} · ${esc(t.pos[i][1])}</span><h3><em>${esc(cc.name)}</em> — ${esc(cc.key)}</h3><p>${esc(cc[cat])}</p></div>`}).join('');
+  if(opened===3){const f=C(picks[2]);h+=`<div class="final"><span class="k">${esc(t.finalK)}</span><p>${esc(t.final(f.name,f.day))}</p></div>`}
+  $('read').innerHTML=h;
+  $('endRow').hidden=opened<3;$('flipAll').hidden=!(picks.length===3&&opened<3);
+}
+
+function toStep2(c){
+  cat=c;deck=shuffle([...CARDS]);picks=[];opened=0;
+  $('s1').hidden=true;$('s2').hidden=false;$('fan').hidden=false;
+  $('fan').innerHTML=deck.map((c,i)=>`<button class="fc" type="button" data-i="${i}" aria-label="${T().card} ${i+1}">${back}</button>`).join('');
+  renderSlots();renderRead();say('shuffle');$('step').textContent=stepText();
+  fanLayout(false);requestAnimationFrame(()=>requestAnimationFrame(()=>fanLayout(true)));
+}
+function pick(btn){
+  if(picks.length>=3)return;
+  btn.classList.add('picked');btn.disabled=true;picks.push(deck[+btn.dataset.i]);
+  const left=3-picks.length;renderSlots();
+  if(left)say('more',left);
+  else{say('ready');$('fan').hidden=true;$('flipAll').hidden=false;$('step').textContent=stepText();$('slots').querySelector('[data-s="0"]').focus()}
+}
+function open(i){
+  if(i!==opened||picks.length<3)return;
+  opened++;
+  const b=$('slots').querySelector(`[data-s="${i}"]`);b.classList.add('open');b.disabled=true;
+  b.setAttribute('aria-label',`${T().pos[i][0]}: ${C(picks[i]).name}`);
+  renderRead();
+  if(opened<3){say('react',i);$('slots').querySelector(`[data-s="${opened}"]`).disabled=false;$('slots').querySelector(`[data-s="${opened}"]`).focus()}
+  else{say('done');$('step').textContent=stepText()}
+}
+function resultText(){
+  const t=T();
+  return t.head(catName())+'\n'+picks.map((c,i)=>`${t.pos[i][0]}: ${C(c).name} — ${C(c)[cat]}`).join('\n')+`\n${t.finalK}: ${C(picks[2]).day}`;
+}
+function reset(){$('s1').hidden=false;$('s2').hidden=true;picks=[];opened=0;say('hello');$('step').textContent=stepText();document.querySelector('.cat').focus()}
+
+$('langs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.l;try{localStorage.setItem('taromiya-lang',lang)}catch(e){}renderStatic()});
+$('cats').addEventListener('click',e=>{const b=e.target.closest('.cat');if(b)toStep2(b.dataset.c)});
+$('fan').addEventListener('click',e=>{const b=e.target.closest('.fc');if(b)pick(b)});
+$('slots').addEventListener('click',e=>{const b=e.target.closest('.sc');if(b&&!b.disabled)open(+b.dataset.s)});
+$('flipAll').addEventListener('click',()=>open(opened));
+$('back').addEventListener('click',reset);
+$('again').addEventListener('click',()=>toStep2(cat));
+$('copy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(resultText());$('copy').textContent=T().copied}
+  catch(e){$('copy').textContent=T().fail}
+  setTimeout(()=>{$('copy').textContent=T().copy},1800);
+});
+renderStatic();
+}
+</script>
+
+</body>
+</html>

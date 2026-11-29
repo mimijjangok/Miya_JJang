@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="6 questions to find your C-drama genre, story and male lead. English · 한국어 · 中文 · Español">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MI3___LEE">
+<meta property="og:title" content="Which C-drama heroine are you?">
+<meta property="og:description" content="6 questions to find your C-drama genre, story and male lead. English · 한국어 · 中文 · Español">
+<meta property="og:url" content="https://mi3lee.pages.dev/cdrama-test/">
+<meta property="og:image" content="https://mi3lee.pages.dev/cdrama-test/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/cdrama-test/icon.png">
+
+<title>C-drama Heroine Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;800&family=Noto+Serif+SC:wght@700&family=Gothic+A1:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 중드 팬끼리 하는 가벼운 놀이, 설레고 드라마틱하게
+   IDEA: 드라마 포스터와 붉은 낙관(도장) — 결과는 내 이름이 찍힌 드라마 포스터 한 장
+   PICTURE: 질문 카드 한 장씩, 결과는 9:16 포스터 카드(스토리 캡처용) + 한자 낙관
+   COLOUR and TYPE: 연한 복숭아빛 종이 #FFF1EC, 먹색 #161212, 주홍 #D7263D 면, 장르별 낙관 / Noto Serif KR 제목 + Gothic A1 본문 + 한자 Noto Serif SC
+   LAYOUT: 한 열, 최대 560px — 휴대폰 화면 기준. 진행 막대 → 질문 → 4지선다 */
+:root{color-scheme:light dark;
+--bg:light-dark(#FFF1EC,#1a1214);--paper:light-dark(#FFFFFF,#251a1d);--ink:light-dark(#161212,#f7ece8);
+--soft:light-dark(#6e5f5c,#c4b0ab);--red:#D7263D;--redd:#b01a30;--line:light-dark(#f2d8cf,#3b2a2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;word-break:keep-all;background:var(--bg);color:var(--ink);font:16px/1.55 "Gothic A1",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:560px;margin:0 auto;padding:clamp(18px,4vw,36px) 16px 40px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.lang{display:flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden}
+.lang button{appearance:none;border:0;background:transparent;color:var(--ink);font:700 14px "Gothic A1",sans-serif;padding:8px 11px;min-height:40px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lang button:focus-visible,.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.seal{display:inline-grid;place-items:center;background:var(--red);color:#fff;font:700 26px/1 "Noto Serif SC",serif;width:46px;height:46px;border-radius:6px;transform:rotate(-4deg);box-shadow:inset 0 0 0 3px rgba(255,255,255,.35)}
+.hero{margin-top:22px;background:var(--red);color:#fff;border-radius:20px;padding:clamp(24px,6vw,40px) clamp(20px,5vw,32px);position:relative;overflow:hidden}
+.hero::after{content:"緣";position:absolute;right:-10px;bottom:-40px;font:700 200px/1 "Noto Serif SC",serif;color:rgba(255,255,255,.12)}
+.hero h1{font:800 clamp(30px,7.4vw,42px)/1.12 "Noto Serif KR","Noto Serif SC",serif;margin:0 0 10px;text-wrap:balance;position:relative}
+.hero p{margin:0 0 22px;font-size:16px;opacity:.95;position:relative}
+.btn{appearance:none;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font:800 17px "Gothic A1",sans-serif;padding:14px 22px;border-radius:999px;cursor:pointer;min-height:50px}
+.hero .btn{background:#fff;color:var(--red);border-color:#fff;position:relative}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:hover{filter:brightness(1.08)}
+.prog{height:8px;background:var(--line);border-radius:99px;margin:26px 0 8px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--red);width:0;transition:width .35s}
+.qn{font-size:14px;color:var(--soft)}
+.q{font:800 clamp(23px,5.6vw,30px)/1.3 "Noto Serif KR","Noto Serif SC",serif;margin:6px 0 18px;text-wrap:balance}
+.opts{display:grid;gap:10px}
+.opt{appearance:none;text-align:left;font:600 16px/1.45 "Gothic A1",sans-serif;color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:15px 16px;min-height:56px;cursor:pointer;display:flex;gap:12px;align-items:center}
+.opt b{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font:800 13px "Gothic A1",sans-serif}
+.opt:hover{border-color:var(--red)}
+.opt:hover b{background:var(--red);border-color:var(--red);color:#fff}
+.poster{margin-top:22px;background:var(--paper);border-radius:20px;overflow:hidden;box-shadow:0 18px 40px -24px rgba(80,10,20,.5)}
+.ptop{background:var(--red);color:#fff;padding:26px 22px 22px;position:relative;min-height:220px;display:flex;flex-direction:column;justify-content:flex-end}
+.big{position:absolute;right:16px;top:8px;font:700 150px/1 "Noto Serif SC",serif;color:rgba(255,255,255,.2)}
+.ptop small{font-size:13px;opacity:.9;letter-spacing:.02em}
+.ptop h2{font:800 clamp(28px,7vw,38px)/1.15 "Noto Serif KR","Noto Serif SC",serif;margin:6px 0 0;text-wrap:balance;position:relative}
+.pbody{padding:20px 22px 22px;display:grid;gap:16px}
+.pbody p{margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.tags span{font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--bg);border:1.5px solid var(--line)}
+.lab{font-size:13px;color:var(--soft);font-weight:700}
+.match{display:flex;gap:12px;align-items:center}
+.pfoot{display:flex;justify-content:space-between;align-items:center;border-top:2px dashed var(--line);padding-top:14px;font-size:13px;color:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.tiny{font-size:13px;color:var(--soft);margin-top:20px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.prog i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <span class="seal" aria-hidden="true">劇</span>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-l="en" aria-pressed="true">EN</button>
+      <button type="button" data-l="ko" aria-pressed="false">한국어</button>
+      <button type="button" data-l="zh" aria-pressed="false">中文</button>
+      <button type="button" data-l="es" aria-pressed="false">ES</button>
+    </div>
+  </div>
+
+  <section id="intro" class="hero">
+    <h1 id="t-title"></h1>
+    <p id="t-sub"></p>
+    <button class="btn" id="start" type="button"></button>
+  </section>
+
+  <section id="quiz" hidden>
+    <div class="prog" aria-hidden="true"><i id="pbar"></i></div>
+    <div class="qn" id="qn"></div>
+    <h2 class="q" id="q" tabindex="-1"></h2>
+    <div class="opts" id="opts"></div>
+  </section>
+
+  <section id="result" hidden>
+    <div class="poster" id="poster"></div>
+    <div class="row">
+      <button class="btn" id="copy" type="button"></button>
+      <button class="btn ghost" id="retry" type="button"></button>
+    </div>
+    <p class="tiny" id="t-shot"></p>
+  </section>
+
+  <p class="tiny" id="t-note"></p>
+  <p class="tiny"><a href="https://mi3lee.pages.dev/" style="color:inherit">made by MI3___LEE</a></p>
+</div>
+
+<script>
+{
+const UI={
+ en:{title:'Which C-drama heroine are you?',sub:'6 questions. Find your genre, your story and your perfect male lead.',start:'Start the test',q:'Question',of:'of',genre:'Your drama',tropes:'Your story would have',match:'Your male lead',copy:'Copy my result',copied:'Copied!',fail:'Copy did not work',retry:'Try again',shot:'Tip: screenshot this poster and share it to your story.',note:'Just for fun. No real actors or dramas are named.',me:'My C-drama heroine type'},
+ zh:{title:'你是哪种中剧女主？',sub:'6道题，找到你的剧种、你的故事和你的命定男主。',start:'开始测试',genre:'你的剧',tropes:'你的剧情一定会有',match:'你的男主',copy:'复制我的结果',copied:'已复制！',fail:'复制失败',retry:'再测一次',shot:'小贴士：截图这张海报，分享到你的快拍吧。',note:'仅供娱乐，未涉及任何真实演员或作品。',me:'我的中剧女主类型'},
+ es:{title:'¿Qué protagonista de C-drama eres?',sub:'6 preguntas. Descubre tu género, tu historia y tu protagonista ideal.',start:'Empezar el test',genre:'Tu drama',tropes:'Tu historia tendría',match:'Tu protagonista',copy:'Copiar mi resultado',copied:'¡Copiado!',fail:'No se pudo copiar',retry:'Repetir',shot:'Consejo: haz captura de este póster y compártelo en tu historia.',note:'Solo por diversión. No se menciona a actores ni dramas reales.',me:'Mi tipo de protagonista de C-drama'},
+ ko:{title:'나는 어떤 중드 여주일까?',sub:'질문 6개로 알아보는 나의 장르, 나의 이야기, 나의 남주.',start:'테스트 시작',q:'질문',of:'/',genre:'나의 드라마',tropes:'내 드라마에 꼭 나오는 전개',match:'나의 남주',copy:'결과 복사하기',copied:'복사했어요!',fail:'복사가 안 돼요',retry:'다시 하기',shot:'이 포스터를 캡처해서 스토리에 올려보세요.',note:'재미로 하는 테스트예요. 실제 배우나 작품과는 관련 없어요.',me:'나의 중드 여주 유형'}
+};
+const QF={en:(n,t)=>`Question ${n} of ${t}`,ko:(n,t)=>`질문 ${n} / ${t}`,zh:(n,t)=>`第 ${n} 题 / 共 ${t} 题`,es:(n,t)=>`Pregunta ${n} de ${t}`};
+const TYPES={
+ x:{ch:'仙',en:{name:'The Immortal Who Remembers',genre:'Xianxia fantasy',desc:'You love deeply and patiently. Your story crosses misty mountains, many lifetimes and one promise you never forget.',tropes:['Past-life lovers','Red string of fate','Master & disciple'],match:'The cold immortal master who melts only for you'},
+    zh:{name:'记得前世的仙女',genre:'仙侠',desc:'你爱得深沉又长久。穿过云雾缭绕的山与几世轮回，许下的承诺永远不忘。',tropes:['前世情缘','命中红线','师徒'],match:'只对你融化的冷面仙尊'},
+    es:{name:'La inmortal que recuerda',genre:'Fantasía xianxia',desc:'Amas con profundidad y paciencia. Tu historia cruza montañas de niebla, muchas vidas y una promesa que nunca olvidas.',tropes:['Amantes de vidas pasadas','El hilo rojo del destino','Maestro y discípula'],match:'El frío maestro inmortal que solo se derrite contigo'},
+    ko:{name:'천 년을 기다린 선녀',genre:'선협 판타지',desc:'깊고 오래 사랑하는 타입. 안개 낀 산과 몇 번의 생을 건너도, 한 번 한 약속은 절대 잊지 않아요.',tropes:['전생 인연','운명의 붉은 실','사부와 제자'],match:'나에게만 녹는 냉미남 선존'}},
+ p:{ch:'宮',en:{name:'The Strategist Empress',genre:'Palace drama',desc:'Calm, sharp and always three moves ahead. Behind your smile there is a plan, and in the end you change the whole game.',tropes:['Contract marriage','Palace intrigue','Enemies to lovers'],match:'The unreadable prince who becomes your ally'},
+    zh:{name:'执掌后宫的谋略家',genre:'宫廷剧',desc:'冷静聪慧，永远比别人多想三步。笑容背后藏着计划，最终改变整个棋局。',tropes:['契约婚姻','宫斗','从敌人到恋人'],match:'看不透却站在你这边的皇子'},
+    es:{name:'La emperatriz estratega',genre:'Drama de palacio',desc:'Tranquila, aguda y siempre tres pasos adelante. Detrás de tu sonrisa hay un plan, y al final cambias todo el juego.',tropes:['Matrimonio por contrato','Intrigas de palacio','De enemigos a amantes'],match:'El príncipe indescifrable que se vuelve tu aliado'},
+    ko:{name:'궁을 지배하는 책략가',genre:'궁중 사극',desc:'차분하고 영리해서 늘 세 수 앞을 봐요. 미소 뒤에 계획이 있고, 결국 판을 바꾸는 사람.',tropes:['계약 결혼','궁중 암투','적에서 연인으로'],match:'속을 알 수 없지만 내 편이 되는 황자'}},
+ r:{ch:'甜',en:{name:'The Sunshine Heroine',genre:'Modern rom-com',desc:'Bright and honest, you make everyone smile. You fall, you cry, and the next morning you are cheering everyone on again.',tropes:['CEO & new hire','Childhood friends','Fake dating'],match:'The grumpy CEO who secretly saves your snacks'},
+    zh:{name:'现代甜宠的阳光女主',genre:'现代爱情喜剧',desc:'开朗又真诚，总能让身边的人笑起来。跌倒了、哭过了，第二天又元气满满，是大家都想支持的主角。',tropes:['总裁与新人','青梅竹马','假装恋爱'],match:'偷偷给你藏零食的傲娇总裁'},
+    es:{name:'La protagonista radiante',genre:'Comedia romántica moderna',desc:'Alegre y sincera, haces sonreír a todos. Te caes, lloras, y a la mañana siguiente vuelves a animar a todo el mundo.',tropes:['El CEO y la nueva empleada','Amigos de la infancia','Noviazgo falso'],match:'El CEO gruñón que te guarda snacks en secreto'},
+    ko:{name:'현대 로코의 햇살 여주',genre:'현대 로맨스 코미디',desc:'밝고 솔직해서 주변을 웃게 만들어요. 넘어지고 울어도 다음 날엔 또 씩씩한, 모두가 응원하는 주인공.',tropes:['대표와 신입','소꿉친구','가짜 연애'],match:'몰래 간식 챙겨주는 츤데레 대표'}},
+ w:{ch:'俠',en:{name:'The Wandering Swordswoman',genre:'Wuxia',desc:'Freedom comes first. Loyal and fearless, you fall for the one who rides beside you, not the one who holds you back.',tropes:['Roaming the jianghu','Sworn siblings','Revenge & redemption'],match:'The playful swordsman who never leaves your side'},
+    zh:{name:'浪迹江湖的女侠',genre:'武侠',desc:'自由永远第一。重情重义、无所畏惧，你会爱上陪你一起闯江湖的人。',tropes:['浪迹江湖','结拜','复仇与救赎'],match:'爱闹却始终守在你身边的剑客'},
+    es:{name:'La espadachina errante',genre:'Wuxia',desc:'La libertad es lo primero. Leal y valiente, te enamoras de quien cabalga a tu lado, no de quien te detiene.',tropes:['Recorrer el jianghu','Hermanos de juramento','Venganza y redención'],match:'El espadachín bromista que nunca se aparta de ti'},
+    ko:{name:'강호를 떠도는 여협',genre:'무협',desc:'자유가 먼저인 사람. 의리 있고 거침없어서, 사랑도 같이 강호를 달릴 사람이랑 해요.',tropes:['강호 유랑','의형제','복수와 구원'],match:'장난스럽지만 끝까지 곁에 있는 검객'}}
+};
+const QS=[
+ {en:'A rainy night. A hurt stranger collapses at your door. You…',ko:'비 오는 밤, 문 앞에 다친 낯선 사람이 쓰러졌다. 나는?',zh:'雨夜，一个受伤的陌生人倒在你家门口。你会……',es:'Una noche lluviosa, un desconocido herido cae en tu puerta. Tú…',o:[
+  {t:'x',en:'Take them in and heal them, no questions asked',ko:'아무것도 묻지 않고 데려와 치료해준다',zh:'什么都不问，带进来为他疗伤',es:'Lo llevas adentro y lo curas sin preguntar'},
+  {t:'p',en:'Help, but quietly find out who they are first',ko:'돕되, 먼저 정체부터 조용히 알아본다',zh:'先帮忙，但悄悄查清他的身份',es:'Ayudas, pero primero averiguas en silencio quién es'},
+  {t:'r',en:'Call a friend, panic together, then help',ko:'친구한테 전화해서 같이 호들갑 떨고 돕는다',zh:'打电话给朋友一起慌，然后帮忙',es:'Llamas a una amiga, entran en pánico juntas y luego ayudas'},
+  {t:'w',en:'Grab your sword. Whoever hurt them may come back',ko:'칼부터 챙긴다. 다친 이유가 따라올 수 있으니까',zh:'先拿剑，伤他的人可能会追来',es:'Tomas tu espada: quien lo hirió podría volver'}]},
+ {en:'Your dream date?',ko:'꿈꾸는 데이트는?',zh:'你梦想中的约会？',es:'¿Tu cita soñada?',o:[
+  {t:'x',en:'Floating lanterns over a misty lake',ko:'안개 낀 호수 위로 연등 띄우기',zh:'在雾气弥漫的湖上放河灯',es:'Soltar farolillos sobre un lago con niebla'},
+  {t:'p',en:'A quiet tea house, sharing secrets',ko:'조용한 찻집에서 비밀 이야기 나누기',zh:'在安静的茶楼分享秘密',es:'Una casa de té tranquila, compartiendo secretos'},
+  {t:'r',en:'Late-night street food and a convenience store run',ko:'야식 포장마차랑 편의점 데이트',zh:'深夜路边摊加便利店约会',es:'Comida callejera de madrugada y una visita a la tienda 24 h'},
+  {t:'w',en:'Riding horses across the grassland at sunset',ko:'노을 지는 초원에서 말 타기',zh:'在夕阳下的草原骑马',es:'Cabalgar por la pradera al atardecer'}]},
+ {en:'Someone betrays you.',ko:'누군가 나를 배신했다면?',zh:'有人背叛了你。',es:'Alguien te traiciona.',o:[
+  {t:'x',en:'I wait. Fate will settle it, even if it takes three lifetimes',ko:'기다린다. 세 번의 생이 걸려도 운명이 갚아줄 거야',zh:'我等。就算要三生三世，命运也会讨回公道',es:'Espero. El destino lo resolverá, aunque tarde tres vidas'},
+  {t:'p',en:'I smile, and plan three moves ahead',ko:'웃으면서 세 수 앞을 준비한다',zh:'我微笑着，提前布好三步棋',es:'Sonrío y planeo tres jugadas por adelantado'},
+  {t:'r',en:'I cry for a day, eat cake and move on',ko:'하루 울고, 케이크 먹고 털어낸다',zh:'哭一天，吃块蛋糕，然后放下',es:'Lloro un día, como pastel y sigo adelante'},
+  {t:'w',en:'I tell them to their face and leave town',ko:'면전에 말하고 그 마을을 떠난다',zh:'当面说清楚，然后离开这座城',es:'Se lo digo a la cara y me voy del pueblo'}]},
+ {en:'Pick a gift.',ko:'받고 싶은 선물은?',zh:'选一份礼物。',es:'Elige un regalo.',o:[
+  {t:'x',en:'A jade hairpin that glows in moonlight',ko:'달빛에 빛나는 옥 비녀',zh:'月光下会发光的玉簪',es:'Una horquilla de jade que brilla a la luz de la luna'},
+  {t:'p',en:'A secret letter only you can read',ko:'나만 읽을 수 있는 비밀 편지',zh:'一封只有你能读懂的密信',es:'Una carta secreta que solo tú puedes leer'},
+  {t:'r',en:'A handmade couple phone case',ko:'직접 만든 커플 폰케이스',zh:'亲手做的情侣手机壳',es:'Fundas de móvil de pareja hechas a mano'},
+  {t:'w',en:'A wine gourd and a map of unknown lands',ko:'술 호리병과 미지의 땅 지도',zh:'一个酒葫芦和一张未知之地的地图',es:'Una calabaza de vino y un mapa de tierras desconocidas'}]},
+ {en:'Your friends say you are…',ko:'친구들이 말하는 나는?',zh:'朋友们说你是……',es:'Tus amigas dicen que eres…',o:[
+  {t:'x',en:'Gentle, but impossible to forget',ko:'다정한데 잊히지 않는 사람',zh:'温柔，却让人忘不掉',es:'Dulce, pero imposible de olvidar'},
+  {t:'p',en:'The smartest person in the room',ko:'그 방에서 제일 똑똑한 사람',zh:'屋子里最聪明的人',es:'La persona más lista de la sala'},
+  {t:'r',en:'The mood maker',ko:'분위기 메이커',zh:'气氛担当',es:'La que anima a todos'},
+  {t:'w',en:'Free and a little unpredictable',ko:'자유롭고 어디로 튈지 모르는 사람',zh:'自由，还有点让人捉摸不透',es:'Libre y un poco impredecible'}]},
+ {en:'The male lead confesses. You…',ko:'남주가 고백했다. 나는?',zh:'男主向你告白了。你会……',es:'El protagonista se te declara. Tú…',o:[
+  {t:'x',en:'Suddenly remember him from a past life',ko:'전생에서 그를 본 기억이 떠오른다',zh:'突然想起前世见过他',es:'De pronto lo recuerdas de una vida pasada'},
+  {t:'p',en:'Ask what he can offer your family\'s future',ko:'우리 가문의 미래에 뭘 줄 수 있는지 묻는다',zh:'问他能为你家族的未来带来什么',es:'Le preguntas qué puede ofrecer al futuro de tu familia'},
+  {t:'r',en:'Turn red, run away, then text him right after',ko:'얼굴 빨개져서 도망치고, 바로 문자한다',zh:'脸一红跑掉，然后马上发消息给他',es:'Te sonrojas, huyes y luego le escribes enseguida'},
+  {t:'w',en:'Say "Catch me if you can" and ride off',ko:'"잡을 수 있으면 잡아봐" 하고 말 타고 떠난다',zh:'说一句“有本事就来追我”，然后骑马离开',es:'Le dices "Atrápame si puedes" y te vas a caballo'}]}
+];
+const $=id=>document.getElementById(id);
+let lang='en',qi=0,score={},last=null,result=null;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function texts(){
+  const u=UI[lang];document.documentElement.lang=lang==='zh'?'zh-Hans':lang;
+  $('t-title').textContent=u.title;$('t-sub').textContent=u.sub;$('start').textContent=u.start;
+  $('copy').textContent=u.copy;$('retry').textContent=u.retry;$('t-shot').textContent=u.shot;$('t-note').textContent=u.note;
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
+  if(!$('quiz').hidden)showQ();
+  if(!$('result').hidden)showResult();
+}
+
+function showQ(){
+  const q=QS[qi],u=UI[lang];
+  $('pbar').style.width=(qi/QS.length*100)+'%';
+  $('qn').textContent=QF[lang](qi+1,QS.length);
+  $('q').textContent=q[lang];
+  $('opts').innerHTML=q.o.map((o,i)=>`<button class="opt" type="button" data-t="${o.t}"><b>${'ABCD'[i]}</b><span>${esc(o[lang])}</span></button>`).join('');
+}
+
+function answer(t){
+  score[t]=(score[t]||0)+1;last=t;qi++;
+  if(qi<QS.length){showQ();$('q').focus()}
+  else{
+    const best=Math.max(...Object.values(score));
+    const tied=Object.keys(score).filter(k=>score[k]===best);
+    result=tied.includes(last)?last:tied[0];
+    $('pbar').style.width='100%';
+    $('quiz').hidden=true;$('result').hidden=false;showResult();
+    $('poster').focus();
+  }
+}
+
+function showResult(){
+  const T=TYPES[result],d=T[lang],u=UI[lang];
+  $('poster').innerHTML=`<div class="ptop"><span class="big" aria-hidden="true">${T.ch}</span><small>${esc(u.genre)} · ${esc(d.genre)}</small><h2>${esc(d.name)}</h2></div>
+  <div class="pbody"><p>${esc(d.desc)}</p>
+  <div><div class="lab">${esc(u.tropes)}</div><div class="tags">${d.tropes.map(t=>`<span>${esc(t)}</span>`).join('')}</div></div>
+  <div class="match"><span class="seal" aria-hidden="true">${T.ch}</span><div><div class="lab">${esc(u.match)}</div><strong>${esc(d.match)}</strong></div></div>
+  <div class="pfoot"><span>${esc(u.me)}</span><span>C-drama Heroine Test</span></div></div>`;
+  $('poster').setAttribute('tabindex','-1');
+}
+
+function start(){qi=0;score={};last=null;result=null;$('intro').hidden=true;$('result').hidden=true;$('quiz').hidden=false;showQ();$('q').focus()}
+
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.l;try{localStorage.setItem('cdt-lang',lang)}catch(e){}texts()}));
+$('start').addEventListener('click',start);
+$('retry').addEventListener('click',start);
+$('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)answer(b.dataset.t)});
+$('copy').addEventListener('click',async()=>{
+  const d=TYPES[result][lang],u=UI[lang];
+  const txt=`${u.me}: ${d.name} ${TYPES[result].ch}\n${d.genre} · ${d.tropes.join(', ')}\n${u.match}: ${d.match}\n#cdrama #cdramatest`;
+  try{await navigator.clipboard.writeText(txt);$('copy').textContent=u.copied}catch(e){$('copy').textContent=u.fail}
+  setTimeout(()=>{$('copy').textContent=UI[lang].copy},1800);
+});
+try{const s=localStorage.getItem('cdt-lang');if(UI[s])lang=s}catch(e){}
+texts();
+}
+</script>
+</body>
+</html>
