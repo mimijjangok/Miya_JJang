@@ -106,6 +106,10 @@ body{margin:0;word-break:keep-all;background:var(--bg);color:var(--ink);font:16p
 .no{position:absolute;left:12px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font:800 13px/26px "Gothic A1",sans-serif;text-align:center}
 .rb{padding:12px 16px 16px;display:flex;flex-direction:column;gap:6px}.rb p{margin:0;font-size:15px;line-height:1.55}
 .lk{display:flex;flex-wrap:wrap;gap:14px}
+.ptop{min-height:clamp(300px,82vw,380px)!important}
+.ptop .her{position:absolute;right:0;top:0;height:100%;width:56%;object-fit:cover;object-position:center top;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 38%);mask-image:linear-gradient(to right,transparent 0,#000 38%)}
+.ptop small,.ptop h2,.ptop .big{position:relative;z-index:1}
+.ptop h2{text-shadow:0 2px 10px rgba(0,0,0,.25)}
 </style>
 </head>
 <body>
@@ -213,6 +217,7 @@ const face=(extra='')=>`<circle cx="60" cy="64" r="25" fill="${SKIN}" stroke="${
 <ellipse cx="46" cy="73" rx="4.5" ry="2.6" fill="${RED}" opacity=".3"/><ellipse cx="74" cy="73" rx="4.5" ry="2.6" fill="${RED}" opacity=".3"/>
 <path d="M56 76q4 3.5 8 0" fill="none" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/>${extra}`;
 const bangs=`<path d="M35 62Q35 38 60 38Q85 38 85 62Q78 49 66 47Q63 54 56 52Q48 50 44 53Q38 56 35 62Z" fill="${INK}"/>`;
+const HER={x:['img/4.jpg','img/8.jpg'],p:['img/1.jpg','img/6.jpg'],r:['img/2.jpg','img/3.jpg','img/5.jpg'],w:['img/7.jpg']};const herPick={};const herOf=k=>herPick[k]||(herPick[k]=HER[k][Math.floor(Math.random()*HER[k].length)]);
 const TH=(()=>{
 const R=(n)=>{let s=n*9301+49297;return()=>((s=(s*9301+49297)%233280)/233280)};
 const mtn=(c,y,amp,seed,op=1)=>{const r=R(seed);let d=`M0 180 L0 ${y}`;for(let x=0;x<=320;x+=40)d+=` L${x} ${y-amp*r()}`;return `<path d="${d} L320 180Z" fill="${c}" opacity="${op}"/>`};
@@ -322,7 +327,7 @@ function answer(t){
 
 function showResult(){
   const T=TYPES[result],d=T[lang],u=UI[lang];
-  $('poster').innerHTML=`<div class="ptop"><span class="big" aria-hidden="true">${T.ch}</span><svg class="char" viewBox="10 0 100 150" aria-hidden="true">${CHAR[result]}</svg><small>${esc(u.genre)} · ${esc(d.genre)}</small><h2>${esc(d.name)}</h2></div>
+  $('poster').innerHTML=`<div class="ptop"><span class="big" aria-hidden="true">${T.ch}</span><img class="her" src="${herOf(result)}" alt="" aria-hidden="true"><small>${esc(u.genre)} · ${esc(d.genre)}</small><h2>${esc(d.name)}</h2></div>
   <div class="pbody"><p>${esc(d.desc)}</p>
   <div><div class="lab">${esc(u.tropes)}</div><div class="tags">${d.tropes.map(t=>`<span>${esc(t)}</span>`).join('')}</div></div>
   <div class="match"><span class="seal" aria-hidden="true">${T.ch}</span><div><div class="lab">${esc(u.match)}</div><strong>${esc(d.match)}</strong></div></div>
@@ -333,7 +338,7 @@ function showResult(){
   $('poster').setAttribute('tabindex','-1');
 }
 
-function start(){qi=0;score={};last=null;result=null;$('intro').hidden=true;$('result').hidden=true;$('quiz').hidden=false;showQ();$('q').focus()}
+function start(){for(const k in herPick)delete herPick[k];qi=0;score={};last=null;result=null;$('intro').hidden=true;$('result').hidden=true;$('quiz').hidden=false;showQ();$('q').focus()}
 
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.l;try{localStorage.setItem('cdt-lang',lang)}catch(e){}texts()}));
 $('start').addEventListener('click',start);
