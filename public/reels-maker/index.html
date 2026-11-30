@@ -154,10 +154,28 @@ h2{font-size:26px;font-weight:800;letter-spacing:-.02em;margin:0}
 .share.on{display:inline-block}
 .dl{display:none;margin-left:8px;color:var(--coral-d);font-weight:700}
 .dl.on{display:inline-block}
-@media(max-width:999px){.bar{grid-template-columns:1fr auto;position:sticky;bottom:0;z-index:5}.tl{grid-column:1/-1;order:-1}.status{display:none}}
+@media(max-width:999px){.bar{grid-template-columns:1fr;position:sticky;bottom:0;z-index:5;gap:10px}.tl{order:-1}.status{display:none}.exp{align-items:stretch}.exrow{display:grid;grid-template-columns:1fr 1fr 1.3fr}.exrow .btn2,.exrow .btn{padding:11px 8px;font-size:14px}.ctrls{justify-content:center}}
 .igbox{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
 .igbox h3{margin:0 0 4px;font-size:17px}.igbox textarea,.igbox input{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:11px 12px;font-size:15px;margin-top:8px}
 .igrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}.igmsg{font-size:14px;color:var(--sub);margin:10px 0 0}
+.btn2{border:1px solid var(--line);background:#fff;border-radius:999px;padding:11px 18px;font-weight:700;font-size:14.5px;cursor:pointer;min-height:46px;color:var(--ink)}
+.btn2:hover{border-color:var(--ink)}
+.exrow{display:flex;gap:8px;align-items:center}
+.works{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.work{position:relative}.work .ld{border:0;padding:0;background:none;cursor:pointer;width:100%;display:block}
+.work img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;display:block}
+.work .del{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(31,31,31,.8);color:#fff;cursor:pointer}
+.work small{display:block;font-size:11.5px;color:var(--sub);margin-top:4px;text-align:center}
+.empty{font-size:13.5px;color:var(--sub);margin:0}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:60}.toast.on{opacity:1}
+dialog.pv{border:0;padding:0;border-radius:18px;background:#fff;box-shadow:0 40px 80px -20px rgba(0,0,0,.5);max-width:94vw}
+dialog.pv::backdrop{background:rgba(20,18,16,.78)}
+.pvhd{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);gap:12px}
+.pvhd b{font-size:16px}
+.pvbody{background:#111;display:grid;place-items:center;padding:16px}
+.pvbody canvas{height:min(68vh,640px);aspect-ratio:9/16;border-radius:12px;display:block}
+.pvft{display:flex;gap:8px;justify-content:flex-end;padding:12px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.pvx{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:18px}
 footer{padding:36px 0 60px;color:var(--sub);font-size:13px}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 footer a{color:var(--ink);font-weight:600}
@@ -210,6 +228,7 @@ footer a{color:var(--ink);font-weight:600}
    <button class="rbtn" role="tab" data-p="media" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>미디어</button>
    <button class="rbtn" role="tab" data-p="text" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg>텍스트</button>
    <button class="rbtn" role="tab" data-p="music" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>음악</button>
+   <button class="rbtn" role="tab" data-p="works" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>내 작업</button>
   </div>
   <div class="stagecol">
    <div class="screen"><canvas id="cv" width="1080" height="1920" role="img" aria-label="릴스 미리보기"></canvas>
@@ -223,6 +242,7 @@ footer a{color:var(--ink);font-weight:600}
    <div class="pane" data-pane="text" hidden><div class="ph"><h3 id="h_tx"></h3></div><p class="help">글자 수에 맞춰 자동으로 줄이 바뀌어요.</p><div class="fields" id="fields"></div></div>
    <div class="pane" data-pane="music" hidden><div class="ph"><h3 id="h_mu"></h3></div><p class="help">🎵 버튼(아래)으로 미리 들어볼 수 있어요.</p><div id="musicWrap"></div>
     <input type="file" id="aud" accept="audio/*" class="sr" aria-hidden="true" tabindex="-1"></div>
+   <div class="pane" data-pane="works" hidden><div class="ph"><h3>내 작업</h3></div><p class="help">저장하기를 누른 작업이 이 기기에 모여요. 눌러서 다시 열어요.</p><div class="works" id="works"></div></div>
   </div>
   <div class="bar">
    <div class="ctrls">
@@ -232,8 +252,8 @@ footer a{color:var(--ink);font-weight:600}
    </div>
    <div class="tl"><div class="tlt"><span id="tcur">0:00</span><span id="tdur">0:08</span></div>
     <div class="track" id="track" role="slider" aria-label="재생 위치" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="strip" id="strip"></div><div class="head" id="head"></div></div></div>
-   <div class="exp">
-    <button class="btn btn-p" id="rec" type="button"><span id="sealSm"></span><svg viewBox="0 0 132 132" aria-hidden="true"><circle cx="66" cy="66" r="56" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="14"/><circle id="ring" cx="66" cy="66" r="62" fill="none" stroke="#fff" stroke-width="14" stroke-dasharray="390" stroke-dashoffset="390" transform="scale(.9) translate(7 7)"/></svg></button>
+   <div class="exp"><div class="exrow"><button class="btn2" id="keepBtn" type="button">저장하기</button><button class="btn2" id="pvBtn" type="button">미리 보기</button>
+    <button class="btn btn-p" id="rec" type="button"><span id="sealSm"></span><svg viewBox="0 0 132 132" aria-hidden="true"><circle cx="66" cy="66" r="56" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="14"/><circle id="ring" cx="66" cy="66" r="62" fill="none" stroke="#fff" stroke-width="14" stroke-dasharray="390" stroke-dashoffset="390" transform="scale(.9) translate(7 7)"/></svg></button></div>
     <div class="status"><span id="h_sv" hidden></span><p id="svtx"></p><p id="fmt"></p><button class="share" id="share" type="button"></button><a class="dl" id="dl" href="#" download></a></div>
    </div>
   </div>
@@ -246,6 +266,10 @@ footer a{color:var(--ink);font-weight:600}
   </div>
 </div></section>
 </main>
+<dialog class="pv" id="pv" aria-labelledby="pvT"><div class="pvhd"><b id="pvT">미리 보기 · 실제 영상과 같아요</b><button class="pvx" id="pvX" type="button" aria-label="닫기">×</button></div>
+ <div class="pvbody"><canvas id="pvc" width="1080" height="1920" role="img" aria-label="릴스 미리 보기 재생"></canvas></div>
+ <div class="pvft"><button class="btn2" id="pvAgain" type="button">처음부터 다시</button><button class="btn2" id="pvKeep" type="button">저장하기</button><button class="btn btn-p" id="pvExp" type="button">이대로 내보내기</button></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <footer><div class="wrap"><p id="foot" style="max-width:640px;margin:0"></p><p style="margin:0">ReelsLab by <a href="/tools">MI3___LEE</a></p></div></footer>
 <script>
 /* ================= copy ================= */
@@ -659,6 +683,43 @@ requestAnimationFrame(frame);
  });
  // prefill caption with music credit when needed
  document.getElementById('rec').addEventListener('click',()=>{const c=$('igcap');if(!c.value&&FILES[music])c.value='\n\n'+FILES[music].credit});
+})();
+</script>
+<script>
+/* ===== 미리 보기 · 저장하기(내 작업) ===== */
+(function(){
+ const $=id=>document.getElementById(id);
+ const DB='mi3-reels-db',STORE='works';
+ const idb=()=>new Promise((res,rej)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE,{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+ const tx=async(mode,fn)=>{const d=await idb();return new Promise((res,rej)=>{const t=d.transaction(STORE,mode),q=fn(t.objectStore(STORE));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)})};
+ const toast=m=>{const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2400)};
+ function thumb(){const c=document.createElement('canvas');c.width=180;c.height=320;const x=c.getContext('2d');x.scale(180/1080,320/1920);tpl().draw(x,tpl().dur*.6,P(tpl().photos),F());return c.toDataURL('image/jpeg',.8)}
+ async function keep(){
+  const rec={id:Date.now(),tplI,vals:JSON.parse(JSON.stringify(vals)),music:music==='mine'?'none':music,photos:photos.map(p=>p?p.src:null),thumb:thumb()};
+  try{await tx('readwrite',s=>s.put(rec));const all=await tx('readonly',s=>s.getAll());if(all.length>12){for(const o of all.sort((a,b)=>a.id-b.id).slice(0,all.length-12))await tx('readwrite',s=>s.delete(o.id))}
+   toast(music==='mine'?'저장했어요 · 내 음악 파일은 다시 올려야 해요':'저장했어요 · 내 작업에서 다시 열 수 있어요');draw()}catch(e){toast('저장하지 못했어요. 브라우저 저장 공간을 확인해 주세요.')}
+ }
+ async function draw(){let all=[];try{all=(await tx('readonly',s=>s.getAll()))||[]}catch(e){}
+  all.sort((a,b)=>b.id-a.id);$('works').innerHTML=all.length?all.map(w=>`<div class="work"><button type="button" class="ld" data-id="${w.id}" aria-label="${TPL[w.tplI]?TPL[w.tplI].name[lang]:''} 작업 열기"><img src="${w.thumb}" alt=""></button><button type="button" class="del" data-del="${w.id}" aria-label="삭제">×</button><small>${TPL[w.tplI]?TPL[w.tplI].name[lang]:''} · ${new Date(w.id).toLocaleDateString('ko-KR',{month:'numeric',day:'numeric'})}</small></div>`).join(''):'<p class="empty">아직 저장한 작업이 없어요.</p>'}
+ const loadCanvas=src=>new Promise(r=>{if(!src)return r(null);const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;c.getContext('2d').drawImage(im,0,0);c.src=src;r(c)};im.onerror=()=>r(null);im.src=src});
+ $('works').addEventListener('click',async e=>{const d=e.target.closest('[data-del]');if(d){await tx('readwrite',s=>s.delete(+d.dataset.del));draw();return}
+  const b=e.target.closest('[data-id]');if(!b)return;const w=await tx('readonly',s=>s.get(+b.dataset.id));if(!w)return;
+  tplI=w.tplI;vals=w.vals||{};music=w.music||'calm';photos=await Promise.all((w.photos||[]).concat([null,null,null,null]).slice(0,4).map(loadCanvas));
+  persist();t0=performance.now();drawTpls();drawPhotos();drawFields();drawMusic();toast('저장한 작업을 열었어요')});
+ // preview modal: plays the exact reel once with music
+ const pvc=$('pvc'),px=pvc.getContext('2d');let pvRun=0,pvNode=null;
+ function stopPv(){pvRun++;if(pvNode){try{pvNode.gain.cancelScheduledValues(0);pvNode.gain.value=0;pvNode.disconnect()}catch(e){}}pvNode=null}
+ async function playPv(){stopPv();const my=pvRun;stopListen();if(FILES[music])await loadFile(music);const a=ac();const d=tpl().dur,P0=P(tpl().photos),F0=F();
+  if(music!=='none')pvNode=schedule(music,a.destination,a.currentTime+.05,d);const st=performance.now();
+  (function step(){if(my!==pvRun)return;const t=Math.min((performance.now()-st)/1000,d-.001);px.save();tpl().draw(px,t,P0,F0);px.restore();if(t<d-.01)requestAnimationFrame(step)})()}
+ $('pvBtn').addEventListener('click',()=>{$('pv').showModal();playPv()});
+ $('pvAgain').addEventListener('click',playPv);
+ const closePv=()=>{stopPv();$('pv').close()};
+ $('pvX').addEventListener('click',closePv);$('pv').addEventListener('cancel',stopPv);
+ $('pv').addEventListener('click',e=>{if(e.target===$('pv'))closePv()});
+ $('pvKeep').addEventListener('click',keep);$('keepBtn').addEventListener('click',keep);
+ $('pvExp').addEventListener('click',()=>{closePv();$('rec').click()});
+ draw();
 })();
 </script>
 </body>
