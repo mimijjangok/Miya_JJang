@@ -11,6 +11,7 @@ import { Contact } from "./pages/Contact";
 import { MotionPrompt } from "./pages/MotionPrompt";
 import { Motion100 } from "./pages/Motion100";
 import { Inquiry } from "./pages/Inquiry";
+import { Tools } from "./pages/Tools";
 
 export const router = createBrowserRouter([
   {
@@ -28,6 +29,7 @@ export const router = createBrowserRouter([
       { path: "motion-prompt", Component: MotionPrompt },
       { path: "motion-100", Component: Motion100 },
       { path: "inquiry", Component: Inquiry },
+      { path: "tools", Component: Tools },
     ],
   },
 ]);
