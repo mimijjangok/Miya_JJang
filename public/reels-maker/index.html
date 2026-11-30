@@ -155,6 +155,9 @@ h2{font-size:26px;font-weight:800;letter-spacing:-.02em;margin:0}
 .dl{display:none;margin-left:8px;color:var(--coral-d);font-weight:700}
 .dl.on{display:inline-block}
 @media(max-width:999px){.bar{grid-template-columns:1fr auto;position:sticky;bottom:0;z-index:5}.tl{grid-column:1/-1;order:-1}.status{display:none}}
+.igbox{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.igbox h3{margin:0 0 4px;font-size:17px}.igbox textarea,.igbox input{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:11px 12px;font-size:15px;margin-top:8px}
+.igrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}.igmsg{font-size:14px;color:var(--sub);margin:10px 0 0}
 footer{padding:36px 0 60px;color:var(--sub);font-size:13px}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 footer a{color:var(--ink);font-weight:600}
@@ -235,6 +238,12 @@ footer a{color:var(--ink);font-weight:600}
    </div>
   </div>
  </div>
+  <div class="igbox" id="igbox" hidden>
+   <h3>내 인스타에 바로 올리기</h3><p class="help" style="margin:0">주인 전용이에요. 먼저 내보내기로 영상을 만든 다음 올려요.</p>
+   <label for="igcap" class="sr">캡션</label><textarea id="igcap" rows="3" maxlength="2200" placeholder="캡션과 해시태그"></textarea>
+   <label for="igpw" class="sr">주인 비밀번호</label><input id="igpw" type="password" autocomplete="current-password" placeholder="주인 비밀번호">
+   <div class="igrow"><button class="btn btn-p" id="igGo" type="button">인스타에 올리기</button><span class="igmsg" id="igmsg" role="status" aria-live="polite"></span></div>
+  </div>
 </div></section>
 </main>
 <footer><div class="wrap"><p id="foot" style="max-width:640px;margin:0"></p><p style="margin:0">ReelsLab by <a href="/tools">MI3___LEE</a></p></div></footer>
@@ -620,6 +629,36 @@ requestAnimationFrame(frame);
  // keep gallery labels in sync with language
  $('langs').addEventListener('click',()=>setTimeout(drawGal,0));
  drawGal();drawStrip();
+})();
+
+/* ===== owner-only: publish to my Instagram ===== */
+(function(){
+ const $=id=>document.getElementById(id);
+ let owner=false;try{const q=new URLSearchParams(location.search).get('owner');if(q==='1')localStorage.setItem('mi3lee-owner','1');if(q==='0')localStorage.removeItem('mi3lee-owner');owner=localStorage.getItem('mi3lee-owner')==='1'}catch(e){}
+ if(!owner)return;
+ const box=$('igbox');box.hidden=false;
+ try{$('igpw').value=sessionStorage.getItem('mi3-igpw')||''}catch(e){}
+ const msg=t=>$('igmsg').textContent=t;
+ fetch('/api/ig?step=ready').then(r=>r.json()).then(d=>{if(!d.ready)msg('아직 인스타 연결 설정 전이에요. 안내대로 Cloudflare에 토큰을 넣으면 쓸 수 있어요.')}).catch(()=>{});
+ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+ $('igGo').addEventListener('click',async()=>{
+  if(!lastBlob){msg('먼저 내보내기를 눌러 영상을 만들어 주세요.');return}
+  if(!(lastBlob.type||'').includes('mp4')){msg('인스타는 MP4만 받아요. 아이폰 사파리나 최신 크롬에서 내보내기 해 주세요.');return}
+  const pw=$('igpw').value;if(!pw){msg('주인 비밀번호를 넣어 주세요.');return}
+  try{sessionStorage.setItem('mi3-igpw',pw)}catch(e){}
+  const H={'x-password':pw},btn=$('igGo');btn.disabled=true;
+  const fail=(d)=>{msg(d&&d.error==='wrong_password'?'비밀번호가 맞지 않아요.':d&&d.error==='not_configured'?'아직 인스타 연결 설정 전이에요.':'올리지 못했어요. '+(d&&d.detail||''));btn.disabled=false};
+  try{
+   msg('영상 보내는 중…');let r=await fetch('/api/ig?step=upload',{method:'POST',headers:{...H,'content-type':'video/mp4'},body:lastBlob});let d=await r.json();if(!r.ok)return fail(d);const key=d.key;
+   msg('인스타에 릴스 만드는 중…');r=await fetch('/api/ig?step=create',{method:'POST',headers:{...H,'content-type':'application/json'},body:JSON.stringify({key,caption:$('igcap').value})});d=await r.json();if(!r.ok)return fail(d);const id=d.id;
+   for(let i=0;i<30;i++){await sleep(i<3?4000:10000);r=await fetch('/api/ig?step=status&id='+id,{headers:H});d=await r.json();if(!r.ok)return fail(d);
+    if(d.status==='FINISHED')break;if(d.status==='ERROR'||d.status==='EXPIRED')return fail({detail:d.detail||d.status});msg('인스타가 영상을 처리하는 중… ('+(i+1)+')')}
+   msg('게시하는 중…');r=await fetch('/api/ig?step=publish',{method:'POST',headers:{...H,'content-type':'application/json'},body:JSON.stringify({id,key})});d=await r.json();if(!r.ok)return fail(d);
+   $('igmsg').innerHTML=d.permalink?'올렸어요! <a href="'+d.permalink+'" target="_blank" rel="noopener">인스타에서 보기</a>':'올렸어요!';btn.disabled=false;
+  }catch(e){fail({detail:e.message})}
+ });
+ // prefill caption with music credit when needed
+ document.getElementById('rec').addEventListener('click',()=>{const c=$('igcap');if(!c.value&&FILES[music])c.value='\n\n'+FILES[music].credit});
 })();
 </script>
 </body>
