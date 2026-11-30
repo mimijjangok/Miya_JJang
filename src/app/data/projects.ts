@@ -492,6 +492,9 @@ export const works: Work[] = [
     ],
     copyright: "© MI3___LEE · 자체 프로젝트\n캐릭터·코드·다국어 문구는 Claude와 협업해 제작했습니다. 배우 사진은 사용하지 않았습니다.",
     hero: { src: "/works/ai/play-banner.jpg", alt: "MI3 PLAY 목록 화면과 3D 게임 3종 화면" },
+    videos: [
+      { title: "PROMO REELS", desc: "인스타그램 홍보 릴스 · 21초 · 9:16 · 직접 기획·편집, 배경음악 자체 제작", src: "/works/ai/play-promo.mp4", poster: "/works/ai/play-promo-poster.jpg" },
+    ],
     images: [],
     extras: [],
   },
