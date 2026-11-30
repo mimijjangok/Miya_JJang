@@ -239,7 +239,7 @@ footer a{color:var(--ink);font-weight:600}
    <div class="pane" data-pane="tpl"><div class="ph"><h3 id="h_tpl"></h3><span class="ratio">9:16 · 릴스</span></div><p class="help">고르면 미리보기가 바로 바뀌어요.</p><div class="tpls" id="tpls"></div></div>
    <div class="pane" data-pane="media" hidden><div class="ph"><h3 id="h_ph"></h3></div><p class="help" id="help_ph"></p><div class="photos" id="photos"></div>
     <input type="file" id="file" accept="image/*" class="sr" aria-hidden="true" tabindex="-1"></div>
-   <div class="pane" data-pane="text" hidden><div class="ph"><h3 id="h_tx"></h3></div><p class="help">글자 수에 맞춰 자동으로 줄이 바뀌어요.</p><div class="fields" id="fields"></div></div>
+   <div class="pane" data-pane="text" hidden><div class="ph"><h3 id="h_tx"></h3></div><p class="help">글자 수에 맞춰 자동으로 줄이 바뀌어요.</p><div id="fontbox"></div><div class="fields" id="fields"></div></div>
    <div class="pane" data-pane="music" hidden><div class="ph"><h3 id="h_mu"></h3></div><p class="help">🎵 버튼(아래)으로 미리 들어볼 수 있어요.</p><div id="musicWrap"></div>
     <input type="file" id="aud" accept="audio/*" class="sr" aria-hidden="true" tabindex="-1"></div>
    <div class="pane" data-pane="works" hidden><div class="ph"><h3>내 작업</h3></div><p class="help">저장하기를 누른 작업이 이 기기에 모여요. 눌러서 다시 열어요.</p><div class="works" id="works"></div></div>
@@ -695,7 +695,7 @@ requestAnimationFrame(frame);
  const toast=m=>{const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2400)};
  function thumb(){const c=document.createElement('canvas');c.width=180;c.height=320;const x=c.getContext('2d');x.scale(180/1080,320/1920);tpl().draw(x,tpl().dur*.6,P(tpl().photos),F());return c.toDataURL('image/jpeg',.8)}
  async function keep(){
-  const rec={id:Date.now(),tplI,vals:JSON.parse(JSON.stringify(vals)),music:music==='mine'?'none':music,photos:photos.map(p=>p?p.src:null),thumb:thumb()};
+  const rec={id:Date.now(),tplI,vals:JSON.parse(JSON.stringify(vals)),music:music==='mine'?'none':music,photos:photos.map(p=>p?p.src:null),font:window.__rf?window.__rf.get():null,thumb:thumb()};
   try{await tx('readwrite',s=>s.put(rec));const all=await tx('readonly',s=>s.getAll());if(all.length>12){for(const o of all.sort((a,b)=>a.id-b.id).slice(0,all.length-12))await tx('readwrite',s=>s.delete(o.id))}
    toast(music==='mine'?'저장했어요 · 내 음악 파일은 다시 올려야 해요':'저장했어요 · 내 작업에서 다시 열 수 있어요');draw()}catch(e){toast('저장하지 못했어요. 브라우저 저장 공간을 확인해 주세요.')}
  }
@@ -705,7 +705,7 @@ requestAnimationFrame(frame);
  $('works').addEventListener('click',async e=>{const d=e.target.closest('[data-del]');if(d){await tx('readwrite',s=>s.delete(+d.dataset.del));draw();return}
   const b=e.target.closest('[data-id]');if(!b)return;const w=await tx('readonly',s=>s.get(+b.dataset.id));if(!w)return;
   tplI=w.tplI;vals=w.vals||{};music=w.music||'calm';photos=await Promise.all((w.photos||[]).concat([null,null,null,null]).slice(0,4).map(loadCanvas));
-  persist();t0=performance.now();drawTpls();drawPhotos();drawFields();drawMusic();toast('저장한 작업을 열었어요')});
+  if(window.__rf)window.__rf.set(w.font||{t:'',b:''});persist();t0=performance.now();drawTpls();drawPhotos();drawFields();drawMusic();toast('저장한 작업을 열었어요')});
  // preview modal: plays the exact reel once with music
  const pvc=$('pvc'),px=pvc.getContext('2d');let pvRun=0,pvNode=null;
  function stopPv(){pvRun++;if(pvNode){try{pvNode.gain.cancelScheduledValues(0);pvNode.gain.value=0;pvNode.disconnect()}catch(e){}}pvNode=null}
@@ -720,6 +720,89 @@ requestAnimationFrame(frame);
  $('pvKeep').addEventListener('click',keep);$('keepBtn').addEventListener('click',keep);
  $('pvExp').addEventListener('click',()=>{closePv();$('rec').click()});
  draw();
+})();
+</script>
+<style>
+#fontbox{margin:0 0 16px}
+.fgrp{margin:0 0 12px}
+.fgrp h4{font-size:13px;font-weight:600;color:var(--ink);margin:0 0 8px;display:flex;justify-content:space-between}
+.fgrp h4 span{font-weight:400;color:var(--sub)}
+.fchips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.fchip{flex:0 0 auto;min-width:76px;height:52px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-size:17px;line-height:1;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.fchip small{font:400 10.5px/1 "IBM Plex Sans KR",sans-serif;color:var(--sub)}
+.fchip[aria-pressed="true"]{border-color:var(--coral);box-shadow:0 0 0 2px var(--coral) inset;background:#FFF4F2}
+.fchip:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+.fchip.ld{opacity:.55}
+</style>
+<script>
+/* ===== 글꼴 선택: 제목 / 본문 ===== */
+(function(){
+ const FONTS=[
+  ['','템플릿 기본',''],
+  ['Noto Serif KR','노토 세리프','Noto+Serif+KR:wght@600;900'],
+  ['Nanum Myeongjo','나눔명조','Nanum+Myeongjo:wght@400;700;800'],
+  ['Hahmlet','함렛','Hahmlet:wght@100..900'],
+  ['Song Myung','송명','Song+Myung',1],
+  ['Gowun Batang','고운바탕','Gowun+Batang:wght@400;700'],
+  ['Noto Sans KR','노토 산스','Noto+Sans+KR:wght@100..900'],
+  ['IBM Plex Sans KR','플렉스','IBM+Plex+Sans+KR:wght@400;500;600;700'],
+  ['Gowun Dodum','고운돋움','Gowun+Dodum',1],
+  ['Black Han Sans','검은고딕','Black+Han+Sans',1],
+  ['Do Hyeon','도현','Do+Hyeon',1],
+  ['Jua','주아','Jua',1],
+  ['Bagel Fat One','베이글','Bagel+Fat+One',1],
+  ['Gasoek One','가석','Gasoek+One',1],
+  ['Orbit','오르빗','Orbit',1],
+  ['Yeon Sung','연성','Yeon+Sung',1],
+  ['Gaegu','개구','Gaegu:wght@300;400;700',0,1.1],
+  ['Nanum Pen Script','나눔 펜','Nanum+Pen+Script',1,1.3],
+  ['Hi Melody','하이멜로디','Hi+Melody',1,1.2],
+  ['Dokdo','독도','Dokdo',1,1.15]
+ ];
+ const BY=Object.fromEntries(FONTS.map(f=>[f[0],f]));
+ let cur={t:'',b:''};
+ try{const o=JSON.parse(localStorage.getItem('mi3-reels-font')||'null');if(o&&typeof o==='object')cur={t:BY[o.t]?o.t:'',b:BY[o.b]?o.b:''}}catch(e){}
+ // 캔버스 글꼴 바꿔치기: 템플릿의 제목(세리프)·본문(플렉스·고운바탕) 글꼴을 고른 글꼴로
+ const D=Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype,'font');
+ function remap(v){
+  if(!cur.t&&!cur.b)return v;
+  const m=/^(\S+)\s+([\d.]+)px\s+(.+)$/.exec(String(v));if(!m)return v;
+  const fam=m[3].trim();let pick='';
+  if(fam.startsWith('"Noto Serif KR"'))pick=cur.t;
+  else if(fam.startsWith('"IBM Plex Sans KR"')||fam.startsWith('"Gowun Batang"'))pick=cur.b;
+  if(!pick)return v;const f=BY[pick];
+  return `${f[3]?'400':m[1]} ${(+m[2]*(f[4]||1)).toFixed(1)}px "${f[0]}",${fam}`;
+ }
+ Object.defineProperty(CanvasRenderingContext2D.prototype,'font',{configurable:true,enumerable:true,get(){return D.get.call(this)},set(v){D.set.call(this,remap(v))}});
+ const loaded=new Set(['Noto Serif KR','Gowun Batang','IBM Plex Sans KR']);
+ function load(name){
+  const f=BY[name];if(!f||!f[0])return Promise.resolve();
+  if(!loaded.has(name)){loaded.add(name);const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+f[2]+'&display=swap';document.head.appendChild(l)}
+  const w=f[3]?'400':'700';
+  return Promise.race([Promise.all([document.fonts.load(`${w} 60px "${f[0]}"`,'가나다Aa'),document.fonts.load(`900 60px "${f[0]}"`,'가나다Aa')]),new Promise(r=>setTimeout(r,6000))]).catch(()=>{});
+ }
+ // 미리보기 칩용: 이름 글자만 담은 작은 글꼴 파일
+ const txt=encodeURIComponent([...new Set(FONTS.map(f=>f[1]).join('')+'가나다Aa')].join(''));
+ const pl=document.createElement('link');pl.rel='stylesheet';
+ pl.href='https://fonts.googleapis.com/css2?'+FONTS.filter(f=>f[0]).map(f=>'family='+f[2].split(':')[0]).join('&')+'&text='+txt+'&display=swap';
+ document.head.appendChild(pl);
+ const box=document.getElementById('fontbox');
+ const L={ko:{t:'제목 글꼴',b:'본문 글꼴'},en:{t:'Title font',b:'Body font'}};
+ function render(){
+  const g=k=>`<div class="fgrp"><h4>${(L[lang]||L.ko)[k]}<span>${BY[cur[k]][1]}</span></h4><div class="fchips" role="group" aria-label="${(L[lang]||L.ko)[k]}">`+
+   FONTS.map(f=>`<button type="button" class="fchip" data-k="${k}" data-f="${f[0]}" aria-pressed="${cur[k]===f[0]}" style="font-family:${f[0]?`'${f[0]}',`:''}'IBM Plex Sans KR',sans-serif">${f[0]?'가나다':'기본'}<small>${f[1]}</small></button>`).join('')+'</div></div>';
+  box.innerHTML=g('t')+g('b');
+  box.querySelectorAll('.fchips').forEach(r=>{const c=r.querySelector('[aria-pressed="true"]');if(c)r.scrollLeft=Math.max(0,c.offsetLeft-r.offsetLeft-r.clientWidth/2+c.offsetWidth/2)});
+ }
+ function save(){try{localStorage.setItem('mi3-reels-font',JSON.stringify(cur))}catch(e){}}
+ box.addEventListener('click',async e=>{
+  const b=e.target.closest('.fchip');if(!b)return;const k=b.dataset.k,n=b.dataset.f;
+  b.classList.add('ld');await load(n);cur[k]=n;save();render();
+ });
+ window.__rf={get:()=>({...cur}),set(o){cur={t:o&&BY[o.t]?o.t:'',b:o&&BY[o.b]?o.b:''};save();Promise.all([load(cur.t),load(cur.b)]);render()},ready:()=>Promise.all([load(cur.t),load(cur.b)])};
+ Promise.all([load(cur.t),load(cur.b)]);render();
+ // 언어 바꾸면 제목 다시 그리기
+ document.addEventListener('click',e=>{if(e.target.closest('[data-lang],.lang button'))setTimeout(render,0)});
 })();
 </script>
 </body>
