@@ -1,145 +1,263 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>릴스 장면 만들기 · MI3</title>
-<meta name="description" content="사진을 올리고 글만 바꾸면 9:16 릴스 영상이 완성돼요. 명대사, 추천, TOP 3, 무드, 케미 템플릿.">
-<meta property="og:title" content="릴스 장면 만들기 · MI3">
-<meta property="og:description" content="사진 올리고 글만 바꾸면 9:16 릴스 영상 완성">
+<title>ReelsLab · 무료로 만드는 숏폼 릴스</title>
+<meta name="description" content="사진과 텍스트로 9:16 릴스 영상을 쉽게 제작하세요. 템플릿 5종, 무료 음악 13곡, 1080×1920 고화질 다운로드.">
+<meta property="og:title" content="ReelsLab · 무료로 만드는 숏폼 릴스">
+<meta property="og:description" content="사진과 텍스트로 9:16 릴스 영상을 쉽게 제작하세요.">
 <meta property="og:url" content="https://mi3lee.pages.dev/reels-maker/">
 <meta property="og:image" content="https://mi3lee.pages.dev/reels-maker/og.jpg">
-<link rel="icon" href="/taromiya/icon.png">
+<meta name="theme-color" content="#F9F7F3">
+<link rel="icon" type="image/png" href="/reels-maker/icon-192.png">
+<link rel="apple-touch-icon" href="/reels-maker/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@600;900&family=Noto+Serif+SC:wght@900&family=Black+Han+Sans&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@600;900&family=Noto+Serif+SC:wght@900&family=Black+Han+Sans&display=swap" rel="stylesheet">
 <style>
-:root{
- --paper:#EEF2EC; --ink:#17201D; --jade:#2F5D50; --jade-2:#d5e0d8; --cinnabar:#C23B2B; --gold:#A98236; --white:#fff;
- --serif:"Gowun Batang","Noto Serif KR",serif; --sans:"IBM Plex Sans KR",system-ui,sans-serif;
-}
+:root{--bg:#F9F7F3;--card:#FFFFFF;--ink:#1F1F1F;--coral:#FF6B5B;--coral-d:#E8503F;--sub:#777777;--line:#E5E3DF;--soft:#F2EFE9;--r:12px;
+ --font:"Pretendard Variable",Pretendard,"Noto Sans KR",system-ui,sans-serif}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 var(--sans);word-break:keep-all}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+#editor,#gallery,#guide{scroll-margin-top:64px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--font);word-break:keep-all}
 button,input,textarea{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--cinnabar);outline-offset:2px}
-.wrap{max-width:1080px;margin:0 auto;padding:20px 18px 40px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+/* header */
+.hd{position:sticky;top:0;z-index:30;background:rgba(249,247,243,.92);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+.hd .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:20px;letter-spacing:-.02em;text-decoration:none}
+.logo svg{width:28px;height:28px}
+.nav{display:flex;gap:28px;font-size:15px;font-weight:500}
+.nav a{text-decoration:none;color:#3a3a3a}
+.nav a:hover{color:var(--coral)}
 .lang{display:flex;gap:4px}
-.lang button{border:1px solid var(--ink);background:none;border-radius:6px;padding:5px 10px;font-size:13px;font-weight:600;min-height:34px;cursor:pointer}
-.lang button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
-.brand{font:700 13px var(--sans);color:var(--jade);text-decoration:none}
-h1{font:700 clamp(34px,8vw,54px)/1.15 var(--serif);margin:18px 0 6px;letter-spacing:-.01em}
-.lead{margin:0 0 22px;color:#3d4a45;max-width:34em}
-.grid{display:grid;gap:28px}
-@media(min-width:900px){.grid{grid-template-columns:minmax(320px,400px) 1fr;align-items:start}.stagecol{position:sticky;top:18px}}
-/* preview */
-.stage{display:flex;gap:12px;align-items:flex-end;justify-content:center}
-.phone{position:relative;width:min(64vw,330px);aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 0 0 6px var(--ink),0 18px 40px rgba(23,32,29,.25)}
-.phone canvas{width:100%;height:100%;display:block}
+.lang button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:600;min-height:32px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+@media(max-width:760px){.nav{display:none}}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:14px 26px;font-weight:700;font-size:16px;cursor:pointer;text-decoration:none;min-height:48px}
+.btn-p{background:var(--coral);color:#fff}
+.btn-p:hover{background:var(--coral-d)}
+.btn-s{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn-s:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+/* hero */
+.hero{padding:56px 0 24px}
+.hero .wrap{display:grid;gap:40px;align-items:center}
+@media(min-width:900px){.hero .wrap{grid-template-columns:1.05fr .95fr}}
+.eyebrow{font-weight:700;font-size:17px;margin:0 0 10px}
+h1{max-width:8.2em;font-size:clamp(40px,6vw,64px);line-height:1.12;letter-spacing:-.035em;font-weight:800;margin:0 0 18px}
+.lead{font-size:18px;color:#4a4a4a;margin:0 0 30px;max-width:30em}
+.visual{position:relative;height:440px}
+.phone{position:absolute;left:50%;top:0;transform:translateX(-62%) rotate(-6deg);width:220px;aspect-ratio:9/19;border-radius:36px;background:#111;padding:9px;box-shadow:0 30px 60px -20px rgba(31,31,31,.45)}
+.phone img{width:100%;height:100%;object-fit:cover;border-radius:28px;display:block}
+.phone::after{content:"";position:absolute;top:16px;left:50%;transform:translateX(-50%);width:64px;height:18px;border-radius:9px;background:#111}
+.fan{position:absolute;right:4%;top:30px;display:grid;grid-template-columns:repeat(2,92px);gap:10px;transform:rotate(-6deg)}
+.fan img{width:92px;aspect-ratio:9/16;object-fit:cover;border-radius:12px;box-shadow:0 10px 24px -12px rgba(31,31,31,.4)}
+.fan img:nth-child(2n){margin-top:28px}
+@media(max-width:899px){.visual{height:380px}.phone{width:190px}.fan{grid-template-columns:repeat(2,74px)}.fan img{width:74px}}
+/* features */
+.feats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:28px 0 8px;border-top:1px solid var(--line);margin-top:20px}
+.feat{text-align:center;font-weight:600;font-size:15px}
+.feat svg{width:30px;height:30px;stroke:var(--coral);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block;margin:0 auto 8px}
+.feat small{display:block;font-weight:400;color:var(--sub);font-size:13px}
+@media(max-width:600px){.feats{grid-template-columns:repeat(2,1fr);row-gap:22px}}
+/* sections */
+.sec{padding:56px 0 8px}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px}
+h2{font-size:26px;font-weight:800;letter-spacing:-.02em;margin:0}
+.more{font-size:14px;color:var(--sub);text-decoration:none}
+.gal{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.gcard{border:0;background:none;padding:0;text-align:left;cursor:pointer}
+.gcard img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:var(--r);display:block;transition:transform .2s}
+.gcard:hover img{transform:translateY(-3px)}
+.gcard b{display:block;font-size:15px;margin-top:10px}
+.gcard span{display:block;font-size:13px;color:var(--sub)}
+@media(max-width:760px){.gal{grid-template-columns:repeat(5,42%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.gcard{scroll-snap-align:start}}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.step b{display:flex;align-items:center;gap:10px;font-size:17px;margin-bottom:6px}
+.step b::before{counter-increment:s;content:counter(s);width:26px;height:26px;border-radius:50%;background:var(--coral);color:#fff;font-size:14px;display:grid;place-items:center}
+.step p{margin:0;color:var(--sub);font-size:14.5px}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+/* editor */
+.editor{margin-top:56px;padding:40px 0 48px;background:#F1EEE8;border-top:1px solid var(--line)}
+.ed-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:12px}
+.ed{display:grid;grid-template-columns:minmax(0,1fr);gap:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+@media(min-width:1000px){.ed{grid-template-columns:92px 1fr 380px;min-height:640px}}
+.rail{display:flex;gap:4px;padding:10px;border-bottom:1px solid var(--line);overflow-x:auto}
+@media(min-width:1000px){.rail{flex-direction:column;border-bottom:0;border-right:1px solid var(--line);padding:14px 10px}.rail .rbtn{flex:none}}
+.rbtn{flex:1 0 auto;display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;border-radius:10px;padding:10px 8px;font-size:12.5px;font-weight:600;color:#555;cursor:pointer;min-width:64px}
+.rbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rbtn[aria-selected=true]{background:#FFEDEA;color:var(--coral-d)}
+.stagecol{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px;background:var(--soft);order:-1}
+@media(min-width:1000px){.stagecol{order:0}}
+.screen{position:relative;width:min(60vw,300px);aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 18px 40px -18px rgba(31,31,31,.45)}
+@media(min-width:1000px){.screen{width:min(30vw,320px)}}
+.screen canvas{width:100%;height:100%;display:block}
 .safe{position:absolute;inset:0;pointer-events:none;display:none}
 .safe.on{display:block}
-.safe i{position:absolute;background:rgba(194,59,43,.18);border:1px dashed rgba(255,255,255,.7)}
+.safe i{position:absolute;background:rgba(255,107,91,.22);border:1px dashed rgba(255,255,255,.8)}
 .safe .b{left:0;right:0;bottom:0;height:20%}.safe .r{right:0;top:45%;bottom:20%;width:14%}.safe .t{left:0;right:0;top:0;height:7%}
-.side{display:flex;flex-direction:column;gap:8px}
-.ic{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--ink);background:var(--white);display:grid;place-items:center;cursor:pointer;font-size:18px}
-.ic[aria-pressed=true]{background:var(--ink);color:var(--paper)}
-.ic svg{width:20px;height:20px}
-.capt{text-align:center;font-size:13px;color:#56635e;margin:12px 0 0}
-/* controls */
-section{padding:0 0 22px;margin:0 0 22px;border-bottom:1px solid var(--jade-2)}
-section:last-of-type{border-bottom:0}
-h2{font:700 21px/1.3 var(--serif);margin:0 0 4px}
-.help{font-size:14px;color:#56635e;margin:0 0 12px}
-.tpls{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 8px;scroll-snap-type:x mandatory}
-.tpl{flex:none;width:96px;border:0;background:none;padding:0;cursor:pointer;text-align:center;scroll-snap-align:start}
-.tpl canvas{width:96px;height:171px;border-radius:10px;display:block;outline:2px solid transparent;outline-offset:3px;transition:outline-color .15s}
-.tpl span{display:block;font-size:13px;font-weight:600;margin-top:8px}
-.tpl[aria-pressed=true] canvas{outline-color:var(--cinnabar)}
-.tpl[aria-pressed=true] span{color:var(--cinnabar)}
-.photos{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.slot{position:relative;aspect-ratio:3/4;border-radius:10px;border:1.5px dashed var(--jade);background:var(--white);display:grid;place-items:center;cursor:pointer;overflow:hidden;font-size:13px;color:var(--jade);font-weight:600;text-align:center;padding:4px}
+.capt{font-size:12.5px;color:var(--sub);margin:10px 0 0;text-align:center;max-width:300px}
+.panel{padding:22px;border-top:1px solid var(--line)}
+@media(min-width:1000px){.panel{border-top:0;border-left:1px solid var(--line);max-height:640px;overflow:auto}}
+.pane[hidden]{display:none}
+.ph{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 4px}
+.ph h3{font-size:18px;margin:0}
+.ratio{font-size:12.5px;font-weight:700;color:var(--coral-d);background:#FFEDEA;border-radius:999px;padding:3px 10px}
+.help{font-size:13.5px;color:var(--sub);margin:4px 0 14px}
+.tpls{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tpl{border:0;background:none;padding:0;cursor:pointer;text-align:center}
+.tpl canvas{width:100%;aspect-ratio:9/16;height:auto;border-radius:10px;display:block;outline:2px solid transparent;outline-offset:2px}
+.tpl span{display:block;font-size:13px;font-weight:600;margin-top:6px}
+.tpl[aria-pressed=true] canvas{outline-color:var(--coral)}
+.tpl[aria-pressed=true] span{color:var(--coral-d)}
+.photos{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.slot{position:relative;aspect-ratio:4/5;border-radius:10px;border:1.5px dashed #CFCAC2;background:var(--bg);display:grid;place-items:center;cursor:pointer;overflow:hidden;font-size:13.5px;color:var(--sub);font-weight:600;text-align:center;padding:6px}
+.slot.need{border-color:var(--coral);color:var(--coral-d)}
 .slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.slot .x{position:absolute;top:4px;right:4px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(23,32,29,.8);color:#fff;cursor:pointer;z-index:2;font-size:15px}
-.slot.need{border-style:solid}
+.slot .x{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(31,31,31,.8);color:#fff;cursor:pointer;z-index:2}
 .fields{display:grid;gap:14px}
 .f label{display:flex;justify-content:space-between;font-weight:600;font-size:14px;margin-bottom:6px}
-.f label small{font-weight:400;color:#56635e}
-.f input,.f textarea{width:100%;border:1.5px solid var(--ink);background:var(--white);border-radius:8px;padding:11px 12px;font-size:16px;resize:vertical}
-.music{display:flex;gap:8px;flex-wrap:wrap}.mg{font-size:13px;color:#56635e;margin:14px 0 8px;font-weight:600}.mg:first-child{margin-top:0}.credit{font-size:13px;background:#fff;border-left:3px solid var(--gold);padding:8px 10px;margin:10px 0 0;border-radius:4px;user-select:all}.rng{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:13.5px;font-weight:600}.rng input{flex:1;accent-color:var(--jade)}
-.chip{border:1.5px solid var(--ink);background:var(--white);border-radius:999px;padding:9px 15px;font-weight:600;cursor:pointer;min-height:44px}
-.chip[aria-pressed=true]{background:var(--jade);border-color:var(--jade);color:#fff}
-.save{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-.seal{position:relative;width:118px;height:118px;border:0;border-radius:14px;background:var(--cinnabar);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:inset 0 0 0 5px var(--cinnabar),inset 0 0 0 8px #fff3;transform:rotate(-3deg);transition:transform .15s}
-.seal:hover{transform:rotate(0)}
-.seal b{font:900 38px/1 "Noto Serif SC","Noto Serif KR",serif;letter-spacing:.06em}
-.seal small{position:absolute;bottom:12px;font:600 12px var(--sans)}
-.seal[disabled]{cursor:wait}
-.seal svg{position:absolute;inset:-7px;width:132px;height:132px;transform:rotate(-90deg);pointer-events:none}
-.savetx{flex:1;min-width:200px;font-size:14px;color:#3d4a45}
-.savetx p{margin:0 0 8px}
-.share{display:none;margin-top:6px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:8px;padding:11px 16px;font-weight:600;cursor:pointer;min-height:44px}
+.f label small{font-weight:400;color:var(--sub)}
+.f input,.f textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:11px 12px;font-size:16px;resize:vertical}
+.f input:focus,.f textarea:focus{border-color:var(--ink);outline:0;background:#fff}
+.music{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 13px;font-weight:600;font-size:14px;cursor:pointer;min-height:40px}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.mg{font-size:13px;color:var(--sub);margin:16px 0 8px;font-weight:600}.mg:first-child{margin-top:0}
+.credit{font-size:13px;background:var(--bg);border-left:3px solid var(--coral);padding:8px 10px;margin:10px 0 0;border-radius:4px;user-select:all}
+.rng{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:13.5px;font-weight:600}.rng input{flex:1;accent-color:var(--coral)}
+/* bottom bar */
+.bar{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:14px 18px;border-top:1px solid var(--line);background:var(--card)}
+@media(min-width:1000px){.bar{grid-column:1/-1}}
+.ctrls{display:flex;gap:6px;align-items:center}
+.ic{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer}
+.ic[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.ic svg{width:18px;height:18px}
+.tl{min-width:0}
+.tlt{display:flex;justify-content:space-between;font-size:12px;color:var(--sub);margin-bottom:6px;font-variant-numeric:tabular-nums}
+.track{position:relative;height:46px;border-radius:8px;overflow:hidden;background:var(--soft);cursor:pointer}
+.strip{display:flex;height:100%}
+.strip canvas{flex:1;height:100%;min-width:0;display:block;object-fit:cover}
+.head{position:absolute;top:0;bottom:0;width:2px;background:var(--coral);left:0;pointer-events:none}
+.head::before{content:"";position:absolute;top:-1px;left:-5px;width:12px;height:12px;border-radius:50%;background:var(--coral)}
+.exp{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+#rec{position:relative;padding:13px 24px;gap:10px}
+#rec svg{width:20px;height:20px;transform:rotate(-90deg)}
+#rec[disabled]{opacity:.85;cursor:wait}
+.status{font-size:12.5px;color:var(--sub);text-align:right;max-width:280px}
+.status p{margin:0}
+.share{display:none;margin-top:6px;border:0;background:var(--ink);color:#fff;border-radius:999px;padding:9px 16px;font-weight:600;cursor:pointer;min-height:40px}
 .share.on{display:inline-block}
-.dl{display:none;margin:6px 0 0 8px;color:var(--jade);font-weight:600}
+.dl{display:none;margin-left:8px;color:var(--coral-d);font-weight:700}
 .dl.on{display:inline-block}
-footer{font-size:12.5px;color:#56635e;margin-top:10px;line-height:1.7}
+@media(max-width:999px){.bar{grid-template-columns:1fr auto;position:sticky;bottom:0;z-index:5}.tl{grid-column:1/-1;order:-1}.status{display:none}}
+footer{padding:36px 0 60px;color:var(--sub);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{color:var(--ink);font-weight:600}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@media (prefers-reduced-motion:reduce){.seal{transition:none}}
 </style></head><body>
-<div class="wrap">
- <div class="top"><a class="brand" href="/">MI3___LEE</a><div class="lang" id="langs" role="group" aria-label="Language"></div></div>
- <h1 id="title"></h1>
- <p class="lead" id="lead"></p>
-
- <div class="grid">
-  <div class="stagecol">
-   <div class="stage">
-    <div class="phone"><canvas id="cv" width="1080" height="1920" role="img" aria-label="Reel preview"></canvas>
-     <div class="safe" id="safe" aria-hidden="true"><i class="t"></i><i class="r"></i><i class="b"></i></div></div>
-    <div class="side">
-     <button class="ic" id="play" type="button" aria-pressed="true"></button>
-     <button class="ic" id="safeBtn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M5 17h14" stroke-dasharray="2 2"/></svg></button>
-     <button class="ic" id="listen" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button>
-    </div>
-   </div>
-   <p class="capt" id="capt"></p>
-  </div>
-
-  <div>
-   <section><h2 id="h_tpl"></h2><div class="tpls" id="tpls"></div></section>
-   <section><h2 id="h_ph"></h2><p class="help" id="help_ph"></p><div class="photos" id="photos"></div>
-    <input type="file" id="file" accept="image/*" class="sr" aria-hidden="true" tabindex="-1"></section>
-   <section><h2 id="h_tx"></h2><div class="fields" id="fields"></div></section>
-   <section><h2 id="h_mu"></h2><div id="musicWrap"></div>
-    <input type="file" id="aud" accept="audio/*" class="sr" aria-hidden="true" tabindex="-1"></section>
-   <section><h2 id="h_sv"></h2>
-    <div class="save">
-     <button class="seal" id="rec" type="button"><b id="sealTx">完成</b><small id="sealSm"></small>
-      <svg viewBox="0 0 132 132" aria-hidden="true"><circle id="ring" cx="66" cy="66" r="62" fill="none" stroke="#C23B2B" stroke-width="4" stroke-dasharray="390" stroke-dashoffset="390"/></svg></button>
-     <div class="savetx"><p id="svtx"></p><p id="fmt"></p><button class="share" id="share" type="button"></button><a class="dl" id="dl" href="#" download></a></div>
-    </div>
-   </section>
-   <footer id="foot"></footer>
-  </div>
+<header class="hd"><div class="wrap">
+ <a class="logo" href="#top" aria-label="ReelsLab"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#FF6B5B"/><rect x="8.5" y="5.5" width="11" height="17" rx="2.6" fill="none" stroke="#fff" stroke-width="2"/><path d="M12.2 10.6v6.8l5.6-3.4z" fill="#fff"/></svg>ReelsLab</a>
+ <nav class="nav" aria-label="메뉴"><a href="#editor">릴스 만들기</a><a href="#gallery">템플릿</a><a href="#guide">가이드</a></nav>
+ <div class="lang" id="langs" role="group" aria-label="Language"></div>
+</div></header>
+<main id="top">
+<section class="hero"><div class="wrap">
+ <div>
+  <p class="eyebrow">아이디어만 있으면 OK!</p>
+  <h1 id="title"></h1>
+  <p class="lead" id="lead"></p>
+  <a class="btn btn-p" href="#editor">지금 릴스 만들기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+ </div>
+ <div class="visual" aria-hidden="true">
+  <div class="fan"><img src="img/pick.jpg" alt=""><img src="img/mood.jpg" alt=""><img src="img/top3.jpg" alt=""><img src="img/duo.jpg" alt=""></div>
+  <div class="phone"><img src="img/quote.jpg" alt=""></div>
  </div>
 </div>
+<div class="wrap"><div class="feats">
+ <div class="feat"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>무료 사용<small>가입 없이 바로</small></div>
+ <div class="feat"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18M17 3v18M3 8h4M3 16h4M17 8h4M17 16h4"/></svg>다양한 템플릿<small>5종 · 음악 13곡</small></div>
+ <div class="feat"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>9:16 최적화<small>인스타 가림 영역 표시</small></div>
+ <div class="feat"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>고화질 다운로드<small>1080×1920 MP4</small></div>
+</div></div></section>
 
+<section class="sec" id="gallery"><div class="wrap">
+ <div class="sec-h"><h2>인기 템플릿</h2><a class="more" href="#editor">전체 보기 ›</a></div>
+ <div class="gal" id="gal"></div>
+</div></section>
+
+<section class="sec" id="guide"><div class="wrap">
+ <div class="sec-h"><h2>이렇게 만들어요</h2></div>
+ <div class="steps">
+  <div class="step"><b>템플릿 고르기</b><p>명대사, 오늘의 추천, TOP 3, 무드, 케미 중에서 골라요.</p></div>
+  <div class="step"><b>사진과 글 바꾸기</b><p>내 사진을 넣고 문구를 고친 뒤, 음악을 고르거나 내 음악을 올려요.</p></div>
+  <div class="step"><b>내보내기</b><p>8~9초 영상을 MP4로 저장하고 휴대폰 사진 앱으로 바로 공유해요.</p></div>
+ </div>
+</div></section>
+
+<section class="editor" id="editor"><div class="wrap">
+ <div class="ed-top"><h2>릴스 편집</h2></div>
+ <div class="ed">
+  <div class="rail" role="tablist" aria-label="편집 메뉴">
+   <button class="rbtn" role="tab" data-p="tpl" aria-selected="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>템플릿</button>
+   <button class="rbtn" role="tab" data-p="media" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>미디어</button>
+   <button class="rbtn" role="tab" data-p="text" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg>텍스트</button>
+   <button class="rbtn" role="tab" data-p="music" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>음악</button>
+  </div>
+  <div class="stagecol">
+   <div class="screen"><canvas id="cv" width="1080" height="1920" role="img" aria-label="릴스 미리보기"></canvas>
+    <div class="safe" id="safe" aria-hidden="true"><i class="t"></i><i class="r"></i><i class="b"></i></div></div>
+   <p class="capt" id="capt"></p>
+  </div>
+  <div class="panel">
+   <div class="pane" data-pane="tpl"><div class="ph"><h3 id="h_tpl"></h3><span class="ratio">9:16 · 릴스</span></div><p class="help">고르면 미리보기가 바로 바뀌어요.</p><div class="tpls" id="tpls"></div></div>
+   <div class="pane" data-pane="media" hidden><div class="ph"><h3 id="h_ph"></h3></div><p class="help" id="help_ph"></p><div class="photos" id="photos"></div>
+    <input type="file" id="file" accept="image/*" class="sr" aria-hidden="true" tabindex="-1"></div>
+   <div class="pane" data-pane="text" hidden><div class="ph"><h3 id="h_tx"></h3></div><p class="help">글자 수에 맞춰 자동으로 줄이 바뀌어요.</p><div class="fields" id="fields"></div></div>
+   <div class="pane" data-pane="music" hidden><div class="ph"><h3 id="h_mu"></h3></div><p class="help">🎵 버튼(아래)으로 미리 들어볼 수 있어요.</p><div id="musicWrap"></div>
+    <input type="file" id="aud" accept="audio/*" class="sr" aria-hidden="true" tabindex="-1"></div>
+  </div>
+  <div class="bar">
+   <div class="ctrls">
+    <button class="ic" id="play" type="button" aria-pressed="true"></button>
+    <button class="ic" id="listen" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button>
+    <button class="ic" id="safeBtn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M6 16h12" stroke-dasharray="2 2"/></svg></button>
+   </div>
+   <div class="tl"><div class="tlt"><span id="tcur">0:00</span><span id="tdur">0:08</span></div>
+    <div class="track" id="track" role="slider" aria-label="재생 위치" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="strip" id="strip"></div><div class="head" id="head"></div></div></div>
+   <div class="exp">
+    <button class="btn btn-p" id="rec" type="button"><span id="sealSm"></span><svg viewBox="0 0 132 132" aria-hidden="true"><circle cx="66" cy="66" r="56" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="14"/><circle id="ring" cx="66" cy="66" r="62" fill="none" stroke="#fff" stroke-width="14" stroke-dasharray="390" stroke-dashoffset="390" transform="scale(.9) translate(7 7)"/></svg></button>
+    <div class="status"><span id="h_sv" hidden></span><p id="svtx"></p><p id="fmt"></p><button class="share" id="share" type="button"></button><a class="dl" id="dl" href="#" download></a></div>
+   </div>
+  </div>
+ </div>
+</div></section>
+</main>
+<footer><div class="wrap"><p id="foot" style="max-width:640px;margin:0"></p><p style="margin:0">ReelsLab by <a href="/tools">MI3___LEE</a></p></div></footer>
 <script>
 /* ================= copy ================= */
 const T={
-ko:{title:'사진 몇 장으로 릴스 한 편',lead:'템플릿을 고르고 사진과 글만 바꾸면 9:16 릴스 영상이 돼요. 음악도 넣을 수 있어요.',
- h_tpl:'템플릿',h_ph:'사진',help_ph:'칸을 눌러 사진을 넣어요. 비어 있는 칸은 그림 배경으로 채워져요.',h_tx:'글',h_mu:'음악',h_sv:'영상으로 저장',
+ko:{title:'무료로 만드는 숏폼 릴스',lead:'사진과 텍스트로 9:16 릴스 영상을 쉽게 제작하세요.',
+ h_tpl:'템플릿',h_ph:'미디어',help_ph:'칸을 눌러 사진을 넣어요. 비어 있는 칸은 그림 배경으로 채워져요.',h_tx:'텍스트',h_mu:'음악',h_sv:'내보내기',
  add:'사진 넣기',rm:'사진 빼기',play:'재생 / 멈춤',safe:'인스타 가림 영역 보기',listen:'음악 미리 듣기',
  capt:'빨간 영역은 인스타 버튼과 설명이 덮는 곳이에요.',
- svtx:'도장을 누르면 영상을 처음부터 끝까지 한 번 재생하면서 녹화해요. 그동안 화면을 끄지 마세요.',
- seal:'저장',recording:'녹화 중',done:'완성!',share:'사진 앱에 저장 / 공유',dl:'파일 받기',
+ svtx:'내보내기를 누르면 처음부터 끝까지 한 번 재생하면서 녹화해요. 그동안 화면을 끄지 마세요.',
+ seal:'내보내기',recording:'녹화 중…',done:'완성!',share:'사진 앱에 저장 / 공유',dl:'파일 받기',
  fmtMp4:'MP4로 저장돼서 인스타에 바로 올릴 수 있어요.',fmtWebm:'이 브라우저는 WebM으로 저장돼요. 인스타에 올리려면 아이폰 사파리나 최신 크롬에서 만들어 주세요.',fmtNo:'이 브라우저는 영상 녹화를 지원하지 않아요. 크롬이나 사파리에서 열어 주세요.',
  foot:'사진은 이 기기 안에서만 쓰이고 어디에도 올라가지 않아요. 다른 사람 사진이나 드라마 장면을 쓸 때는 출처 표시와 저작권을 꼭 확인하세요.',
  m:{none:'없음',calm:'가야금 잔잔',flutter:'설레는 박자',night:'밤 산책',lofi:'로파이 카페',piano:'피아노 발라드',musicbox:'오르골',pop:'팝 비트',epic:'웅장한 사극',pizz:'귀여운 피치카토',bossa:'보사노바',synth:'신스웨이브',rain:'비 오는 날',gymno:'짐노페디 (피아노)'},
  mOrig:'직접 만든 음악 · 출처 표시 없이 자유롭게',mFree:'무료 음원 · 출처 표시 필요',mMine:'내 음악',myUp:'🎵 내 음악 올리기',myHelp:'휴대폰에 있는 mp3, m4a 파일을 넣을 수 있어요. 인스타에 올릴 때는 그 음악을 써도 되는지 꼭 확인하세요.',myStart:'시작 위치',myVol:'음량',
  credit:'인스타 설명에 이렇게 적어 주세요:',loading:'음악 불러오는 중…'},
-en:{title:'A reel from a few photos',lead:'Pick a template, swap the photos and words, and get a 9:16 reel. Music included.',
- h_tpl:'Template',h_ph:'Photos',help_ph:'Tap a slot to add a photo. Empty slots use a painted background.',h_tx:'Words',h_mu:'Music',h_sv:'Save as video',
+en:{title:'Short-form reels, free',lead:'Make 9:16 reels from your photos and text in minutes.',
+ h_tpl:'Templates',h_ph:'Media',help_ph:'Tap a slot to add a photo. Empty slots use a painted background.',h_tx:'Text',h_mu:'Music',h_sv:'Export',
  add:'Add photo',rm:'Remove photo',play:'Play / pause',safe:'Show Instagram cover area',listen:'Preview music',
  capt:'Red areas are covered by Instagram buttons and captions.',
- svtx:'Tap the seal to record the reel once from start to end. Keep the screen on.',
- seal:'Save',recording:'Recording',done:'Done!',share:'Save to Photos / Share',dl:'Download file',
+ svtx:'Export plays the reel once from start to end while recording. Keep the screen on.',
+ seal:'Export',recording:'Recording…',done:'Done!',share:'Save to Photos / Share',dl:'Download file',
  fmtMp4:'Saves as MP4, ready for Instagram.',fmtWebm:'This browser saves WebM. For Instagram, make it in iPhone Safari or a recent Chrome.',fmtNo:'This browser cannot record video. Open in Chrome or Safari.',
  foot:'Photos stay on this device and are never uploaded. When using other people’s photos or drama scenes, credit them and check copyright.',
  m:{none:'None',calm:'Calm zither',flutter:'Fluttery beat',night:'Night walk',lofi:'Lo-fi café',piano:'Piano ballad',musicbox:'Music box',pop:'Pop beat',epic:'Epic historical',pizz:'Cute pizzicato',bossa:'Bossa nova',synth:'Synthwave',rain:'Rainy day',gymno:'Gymnopédie (piano)'},
@@ -296,7 +414,7 @@ function persist(){try{localStorage.setItem('mi3-reels',JSON.stringify({tplI,val
 let playing=true,t0=performance.now(),pausedAt=0,recording=false;
 function frame(now){
  if(!recording){const d=tpl().dur;let t=playing?((now-t0)/1000)%d:pausedAt;
-  ctx.save();tpl().draw(ctx,t,P(tpl().photos),F());ctx.restore();}
+  ctx.save();tpl().draw(ctx,t,P(tpl().photos),F());ctx.restore();if(window.onT)onT(t,tpl().dur);}
  requestAnimationFrame(frame);
 }
 document.getElementById('play').addEventListener('click',e=>{
@@ -307,7 +425,7 @@ function setPlayIcon(){document.getElementById('play').innerHTML=playing?'<svg v
 document.getElementById('safeBtn').addEventListener('click',e=>{const on=document.getElementById('safe').classList.toggle('on');e.currentTarget.setAttribute('aria-pressed',on);document.getElementById('capt').style.visibility=on?'visible':'hidden'});
 
 /* ================= UI ================= */
-function drawTpls(){
+function drawTpls(){if(window.drawStrip)setTimeout(drawStrip,0);
  const el=document.getElementById('tpls');
  el.innerHTML=TPL.map((p,i)=>`<button type="button" class="tpl" data-i="${i}" aria-pressed="${i===tplI}"><canvas width="216" height="384" aria-hidden="true"></canvas><span>${p.name[lang]}</span></button>`).join('');
  el.querySelectorAll('canvas').forEach((c,i)=>{const x=c.getContext('2d');x.scale(216/W,384/H);
@@ -459,7 +577,7 @@ document.getElementById('rec').addEventListener('click',async()=>{
  rec.start(250);const start=performance.now();
  if(music!=='none'){schedule(music,dest,a.currentTime+.02,d);const mon=a.createGain();mon.gain.value=.0;dest.stream;}
  await new Promise(res=>{function step(){const t=(performance.now()-start)/1000;ctx.save();tpl().draw(ctx,Math.min(t,d-.001),P0,F0);ctx.restore();
-   ring.setAttribute('stroke-dashoffset',390*(1-Math.min(1,t/d)));if(t<d+.15)requestAnimationFrame(step);else res()}requestAnimationFrame(step)});
+   ring.setAttribute('stroke-dashoffset',390*(1-Math.min(1,t/d)));if(window.onT)onT(Math.min(t,d),d);if(t<d+.15)requestAnimationFrame(step);else res()}requestAnimationFrame(step)});
  rec.stop();await done;
  const type=(mime||rec.mimeType||'video/webm').split(';')[0],ext=type.includes('mp4')?'mp4':'webm';
  lastBlob=new Blob(chunks,{type});lastName=`mi3-reel-${tpl().id}-${Date.now()}.${ext}`;
@@ -476,6 +594,33 @@ drawAll();
 const fontsReady=document.fonts&&document.fonts.load?Promise.all(['900 74px "Noto Serif KR"','600 40px "Noto Serif KR"','900 60px "Noto Serif SC"','400 38px "Gowun Batang"','500 36px "IBM Plex Sans KR"','600 36px "IBM Plex Sans KR"'].map(f=>document.fonts.load(f,'가나다劇')).concat([document.fonts.ready])):Promise.resolve();
 fontsReady.then(drawTpls,drawTpls);
 requestAnimationFrame(frame);
+</script>
+
+<script>
+/* ===== ReelsLab UI layer (layout only; engine above unchanged) ===== */
+(function(){
+ const $=id=>document.getElementById(id);
+ const fmtT=x=>`0:${String(Math.floor(x)).padStart(2,'0')}`;
+ // editor rail tabs
+ const rail=document.querySelector('.rail');
+ function showPane(p){rail.querySelectorAll('.rbtn').forEach(b=>b.setAttribute('aria-selected',b.dataset.p===p));document.querySelectorAll('.pane').forEach(x=>x.hidden=x.dataset.pane!==p)}
+ rail.addEventListener('click',e=>{const b=e.target.closest('.rbtn');if(b)showPane(b.dataset.p)});
+ // landing gallery = real templates
+ const DESC={quote:{ko:'명장면 대사를 한 글자씩',en:'Type out a famous line'},pick:{ko:'작품 추천 카드',en:'Recommendation card'},top3:{ko:'3→2→1 카운트다운',en:'3-2-1 countdown'},mood:{ko:'필름 질감 · 세로 글',en:'Film grain mood'},duo:{ko:'두 사람 화면 분할',en:'Split-screen duo'}};
+ function drawGal(){$('gal').innerHTML=TPL.map((t,i)=>`<button type="button" class="gcard" data-i="${i}"><img src="img/${t.id}.jpg" alt="${t.name[lang]} 템플릿 예시" loading="lazy"><b>${t.name[lang]}</b><span>${DESC[t.id][lang]}</span></button>`).join('')}
+ $('gal').addEventListener('click',e=>{const b=e.target.closest('.gcard');if(!b)return;tplI=+b.dataset.i;t0=performance.now();persist();drawTpls();drawPhotos();drawFields();showPane('tpl');$('editor').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+ // timeline
+ const head=$('head'),track=$('track');
+ window.onT=(t,d)=>{const k=Math.min(1,t/d);head.style.left=`calc(${(k*100).toFixed(2)}% - 1px)`;$('tcur').textContent=fmtT(t);$('tdur').textContent=fmtT(d);track.setAttribute('aria-valuenow',Math.round(k*100))};
+ window.drawStrip=()=>{const n=8,d=tpl().dur,el=$('strip');el.innerHTML='';for(let i=0;i<n;i++){const c=document.createElement('canvas');c.width=90;c.height=160;const x=c.getContext('2d');x.scale(90/1080,160/1920);tpl().draw(x,d*(i+.5)/n,P(tpl().photos),F());el.appendChild(c)}};
+ function seek(clientX){const r=track.getBoundingClientRect(),k=Math.max(0,Math.min(1,(clientX-r.left)/r.width));pausedAt=k*tpl().dur*0.999;if(playing){t0=performance.now()-pausedAt*1000}else{ctx.save();tpl().draw(ctx,pausedAt,P(tpl().photos),F());ctx.restore();onT(pausedAt,tpl().dur)}}
+ let dragging=false;track.addEventListener('pointerdown',e=>{if(recording)return;dragging=true;track.setPointerCapture(e.pointerId);seek(e.clientX)});
+ track.addEventListener('pointermove',e=>{if(dragging)seek(e.clientX)});track.addEventListener('pointerup',()=>dragging=false);
+ track.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;e.preventDefault();const d=tpl().dur;const cur=playing?((performance.now()-t0)/1000)%d:pausedAt;const r=track.getBoundingClientRect();seek(r.left+r.width*Math.max(0,Math.min(1,(cur+(e.key==='ArrowRight'?.5:-.5))/d)))});
+ // keep gallery labels in sync with language
+ $('langs').addEventListener('click',()=>setTimeout(drawGal,0));
+ drawGal();drawStrip();
+})();
 </script>
 </body>
 </html>

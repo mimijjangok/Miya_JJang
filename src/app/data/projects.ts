@@ -378,11 +378,11 @@ export const works: Work[] = [
   {
     slug: "reels-maker",
     category: "ai-dx",
-    name: "릴스 장면 만들기 · 9:16 영상 템플릿",
+    name: "ReelsLab · 무료로 만드는 숏폼 릴스",
     desc: "사진 몇 장과 글만 바꾸면 음악까지 들어간 9:16 릴스 영상을 만드는 웹 도구",
     thumb: "/works/ai/reels-maker-main.jpg",
     icon: "/works/ai/reels-maker-icon.png",
-    cta: { label: "릴스 장면 만들기 써보기", url: "https://mi3lee.pages.dev/reels-maker/", note: "누구나 무료 · 사진은 내 폰 안에서만 쓰여요 · 한국어 · English" },
+    cta: { label: "ReelsLab 써보기", url: "https://mi3lee.pages.dev/reels-maker/", note: "누구나 무료 · 사진은 내 폰 안에서만 쓰여요 · 한국어 · English" },
     info: {
       client: "자체 프로젝트 · 인스타그램 팬 계정용",
       year: "2026",
@@ -407,9 +407,9 @@ export const works: Work[] = [
       { title: "인스타 가림 영역 보기", desc: "버튼과 설명글이 덮는 곳을 빨간 영역으로 보여 줘서 글자가 가려지지 않게 배치할 수 있어요." },
     ],
     copyright: "© MI3___LEE · 자체 프로젝트\n템플릿 그림·음악·코드는 Claude와 협업해 직접 만들었습니다. 배우 사진이나 드라마 장면은 들어 있지 않습니다.",
-    hero: { src: "/works/ai/reels-maker-main.jpg", alt: "릴스 장면 만들기 화면 · 9:16 미리보기와 템플릿, 사진 칸" },
+    hero: { src: "/works/ai/reels-maker-main.jpg", alt: "ReelsLab 메인 화면 · 무료로 만드는 숏폼 릴스" },
     images: [
-      { src: "/works/ai/reels-maker-templates.jpg", alt: "템플릿 5종 · 명대사, 오늘의 추천, TOP 3, 무드, 케미" },
+      { src: "/works/ai/reels-maker-templates.jpg", alt: "ReelsLab 편집 화면 · 왼쪽 메뉴, 9:16 미리보기, 템플릿 설정, 타임라인과 내보내기" },
     ],
     extras: [
       {
@@ -424,11 +424,11 @@ export const works: Work[] = [
   {
     slug: "mockup-studio",
     category: "ai-dx",
-    name: "3D 목업 스튜디오 · 디자인을 3D 장면에",
+    name: "Mockup3D · 3D 목업 스튜디오",
     desc: "디자인 이미지를 포스터·책·휴대폰·명함·머그 3D 목업에 입혀 바로 저장하는 웹 도구",
     thumb: "/works/ai/mockup-main.jpg",
     icon: "/works/ai/mockup-icon.png",
-    cta: { label: "3D 목업 스튜디오 써보기", url: "https://mi3lee.pages.dev/mockup/", note: "누구나 무료 · 상업용 사용 가능 · 올린 이미지는 내 기기 안에서만 쓰여요" },
+    cta: { label: "Mockup3D 써보기", url: "https://mi3lee.pages.dev/mockup/", note: "누구나 무료 · 상업용 사용 가능 · 올린 이미지는 내 기기 안에서만 쓰여요" },
     info: {
       client: "자체 프로젝트",
       year: "2026",
@@ -454,9 +454,9 @@ export const works: Work[] = [
       { title: "창문·나뭇잎 그림자", desc: "빛에 무늬를 실어 비추는 방식이라 오브제 위에도 그림자가 자연스럽게 떨어져요." },
     ],
     copyright: "© MI3___LEE · 자체 프로젝트\n장면·소품·코드는 Claude와 협업해 직접 만들었습니다. 외부 목업 파일은 쓰지 않았습니다.",
-    hero: { src: "/works/ai/mockup-main.jpg", alt: "3D 목업 스튜디오 화면 · 포스터 목업과 색감·연출 설정" },
+    hero: { src: "/works/ai/mockup-main.jpg", alt: "Mockup3D 메인 화면 · 3D 목업 스튜디오" },
     images: [
-      { src: "/works/ai/mockup-scenes.jpg", alt: "오브제와 색감 조합 6가지 장면" },
+      { src: "/works/ai/mockup-scenes.jpg", alt: "Mockup3D 편집 화면 · 큰 3D 미리보기와 오른쪽 설정 패널" },
     ],
     extras: [],
   },
