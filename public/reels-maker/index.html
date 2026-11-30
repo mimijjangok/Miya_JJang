@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ReelsLab · 무료로 만드는 숏폼 릴스</title>
-<meta name="description" content="사진과 텍스트로 9:16 릴스 영상을 쉽게 제작하세요. 템플릿 5종, 무료 음악 13곡, 1080×1920 고화질 다운로드.">
+<meta name="description" content="사진과 텍스트로 9:16 릴스 영상을 쉽게 제작하세요. 템플릿 7종, 무료 음악 13곡, 1080×1920 고화질 다운로드.">
 <meta property="og:title" content="ReelsLab · 무료로 만드는 숏폼 릴스">
 <meta property="og:description" content="사진과 텍스트로 9:16 릴스 영상을 쉽게 제작하세요.">
 <meta property="og:url" content="https://mi3lee.pages.dev/reels-maker/">
@@ -201,7 +201,7 @@ footer a{color:var(--ink);font-weight:600}
 </div>
 <div class="wrap"><div class="feats">
  <div class="feat"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>무료 사용<small>가입 없이 바로</small></div>
- <div class="feat"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18M17 3v18M3 8h4M3 16h4M17 8h4M17 16h4"/></svg>다양한 템플릿<small>5종 · 음악 13곡</small></div>
+ <div class="feat"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18M17 3v18M3 8h4M3 16h4M17 8h4M17 16h4"/></svg>다양한 템플릿<small>7종 · 음악 13곡</small></div>
  <div class="feat"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>9:16 최적화<small>인스타 가림 영역 표시</small></div>
  <div class="feat"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>고화질 다운로드<small>1080×1920 MP4</small></div>
 </div></div></section>
@@ -214,7 +214,7 @@ footer a{color:var(--ink);font-weight:600}
 <section class="sec" id="guide"><div class="wrap">
  <div class="sec-h"><h2>이렇게 만들어요</h2></div>
  <div class="steps">
-  <div class="step"><b>템플릿 고르기</b><p>명대사, 오늘의 추천, TOP 3, 무드, 케미 중에서 골라요.</p></div>
+  <div class="step"><b>템플릿 고르기</b><p>명대사, 오늘의 추천, 추천 음악, 추천 책, TOP 3, 무드, 케미 중에서 골라요.</p></div>
   <div class="step"><b>사진과 글 바꾸기</b><p>내 사진을 넣고 문구를 고친 뒤, 음악을 고르거나 내 음악을 올려요.</p></div>
   <div class="step"><b>내보내기</b><p>8~9초 영상을 MP4로 저장하고 휴대폰 사진 앱으로 바로 공유해요.</p></div>
  </div>
@@ -240,7 +240,7 @@ footer a{color:var(--ink);font-weight:600}
    <div class="pane" data-pane="media" hidden><div class="ph"><h3 id="h_ph"></h3></div><p class="help" id="help_ph"></p><div class="photos" id="photos"></div>
     <input type="file" id="file" accept="image/*" class="sr" aria-hidden="true" tabindex="-1"></div>
    <div class="pane" data-pane="text" hidden><div class="ph"><h3 id="h_tx"></h3></div><p class="help">글자 수에 맞춰 자동으로 줄이 바뀌어요.</p><div id="fontbox"></div><div class="fields" id="fields"></div></div>
-   <div class="pane" data-pane="music" hidden><div class="ph"><h3 id="h_mu"></h3></div><p class="help">🎵 버튼(아래)으로 미리 들어볼 수 있어요.</p><div id="musicWrap"></div>
+   <div class="pane" data-pane="music" hidden><div class="ph"><h3 id="h_mu"></h3></div><p class="help">음악을 누르면 바로 들려요. 한 번 더 누르면 멈춰요.</p><div id="musicWrap"></div>
     <input type="file" id="aud" accept="audio/*" class="sr" aria-hidden="true" tabindex="-1"></div>
    <div class="pane" data-pane="works" hidden><div class="ph"><h3>내 작업</h3></div><p class="help">저장하기를 누른 작업이 이 기기에 모여요. 눌러서 다시 열어요.</p><div class="works" id="works"></div></div>
   </div>
@@ -344,6 +344,9 @@ const grain=(()=>{const c=document.createElement('canvas');c.width=c.height=256;
  for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=26}x.putImageData(d,0,0);return c})();
 
 /* ================= templates ================= */
+function ottColor(s){s=String(s).toLowerCase().replace(/\s/g,'');
+ const M=[['넷플릭스|netflix','#E50914'],['티빙|tving','#FF153C'],['디즈니|disney','#113CCF'],['웨이브|wavve','#1351F9'],['쿠팡|coupang','#4B2FC6'],['왓챠|watcha','#FF0558'],['애플|apple','#1C1C1E'],['프라임|prime|아마존','#00A8E1'],['유튜브|youtube','#FF0000'],['멜론|melon','#00B33C'],['스포티파이|spotify','#1DB954'],['지니|genie','#2E6BE6'],['벅스|bugs','#FF3B30'],['밀리|millie','#E0A800'],['리디|ridi','#1E9EFF'],['교보','#4F2F86'],['예스24|yes24','#2D63E2'],['알라딘|aladin','#E6462E'],['라프텔|laftel','#7B3FF2'],['네이버|naver','#03A94D'],['카카오|kakao','#F2B705']];
+ for(const[k,c]of M)if(new RegExp(k).test(s))return c;return '#C23B2B'}
 const SERIF='"Noto Serif KR","Gowun Batang",serif';
 const TPL=[
 {id:'quote',name:{ko:'명대사',en:'Quote'},dur:8,photos:1,
@@ -359,11 +362,12 @@ const TPL=[
   c.font=`900 74px ${SERIF}`;c.fillStyle='#fff';
   const lines=wrap(c,F.quote,880);let shown=Math.floor(prog(t,1,4.2)*F.quote.replace(/\n/g,'').length);
   lines.slice(0,4).forEach((ln,i)=>{const s=ln.slice(0,Math.max(0,shown));shown-=ln.length;c.fillText(s,100,1250+i*108)});
-  c.globalAlpha=ease(prog(t,4.4,5.2));seal(c,130,1500,64,'劇');c.fillStyle='rgba(255,255,255,.82)';c.font=`500 36px "IBM Plex Sans KR",sans-serif`;c.fillText(F.drama,186,1514);c.globalAlpha=1;
+  c.globalAlpha=ease(prog(t,4.4,5.2));c.fillStyle='rgba(255,255,255,.82)';c.font=`500 36px "IBM Plex Sans KR",sans-serif`;c.fillText(F.drama,100,1514);c.globalAlpha=1;
   c.fillStyle=`rgba(0,0,0,${prog(t,7.4,8)})`;c.fillRect(0,0,W,H);
  }},
 {id:'pick',name:{ko:'오늘의 추천',en:'Today’s pick'},dur:8,photos:1,
- fields:[{k:'title',lab:{ko:'작품 이름',en:'Title'},def:{ko:'달빛 아래 그대',en:'Under the Moon'},max:18},
+ fields:[{k:'kind',lab:{ko:'분류 (드라마·영화·웹툰·여행지 등)',en:'Category'},def:{ko:'드라마',en:'Drama'},max:8},
+  {k:'title',lab:{ko:'작품 이름',en:'Title'},def:{ko:'달빛 아래 그대',en:'Under the Moon'},max:18},
   {k:'line',lab:{ko:'한 줄 소개',en:'One-liner'},def:{ko:'첫 화부터 설렘이 멈추지 않아요',en:'Butterflies from episode one'},max:30},
   {k:'where',lab:{ko:'어디서 보나',en:'Where to watch'},def:{ko:'넷플릭스',en:'Netflix'},max:14},
   {k:'tags',lab:{ko:'태그',en:'Tags'},def:{ko:'#로맨스 #사극 #쌍방구원',en:'#romance #historical'},max:30}],
@@ -371,13 +375,13 @@ const TPL=[
   c.fillStyle='#15201C';c.fillRect(0,0,W,H);
   c.globalAlpha=.35;cover(c,P[0],0,0,W,H,1.25);c.globalAlpha=1;c.fillStyle='rgba(21,32,28,.72)';c.fillRect(0,0,W,H);
   const k=ease(prog(t,0,.9)),y=170+(1-k)*140;c.globalAlpha=k;
-  c.save();rr(c,110,y,860,1020,28);c.clip();cover(c,P[0],110,y,860,1020,1.02+.06*(t/8));c.restore();
-  c.strokeStyle='rgba(227,194,122,.9)';c.lineWidth=3;rr(c,94,y-16,892,1052,36);c.stroke();c.globalAlpha=1;
-  c.globalAlpha=ease(prog(t,.9,1.6));seal(c,880,y+80,92,'推',.08);
-  c.textAlign='left';c.fillStyle='#fff';c.font=`900 92px ${SERIF}`;c.fillText(F.title,110,1330-(1-ease(prog(t,1,1.7)))*30);
+  c.save();rr(c,110,y,860,960,28);c.clip();cover(c,P[0],110,y,860,960,1.02+.06*(t/8));c.restore();
+  c.strokeStyle='rgba(227,194,122,.9)';c.lineWidth=3;rr(c,94,y-16,892,992,36);c.stroke();c.globalAlpha=1;
+    c.textAlign='left';c.globalAlpha=ease(prog(t,.8,1.4));c.fillStyle='#E3C27A';c.font=`600 34px "IBM Plex Sans KR",sans-serif`;c.fillText(F.kind?`오늘의 추천 · ${F.kind}`:'오늘의 추천',110,1218);c.globalAlpha=1;
+  c.fillStyle='#fff';c.font=`900 92px ${SERIF}`;c.fillText(F.title,110,1330-(1-ease(prog(t,1,1.7)))*30);
   c.globalAlpha=ease(prog(t,1.6,2.3));c.font=`500 42px "IBM Plex Sans KR",sans-serif`;c.fillStyle='rgba(255,255,255,.86)';c.fillText(F.line,110,1405);
   c.globalAlpha=ease(prog(t,2.3,3));c.font=`600 36px "IBM Plex Sans KR",sans-serif`;const tw=c.measureText(F.where).width;
-  c.fillStyle='#C23B2B';rr(c,110,1450,tw+104,70,35);c.fill();c.fillStyle='#fff';c.beginPath();c.moveTo(146,1468);c.lineTo(146,1502);c.lineTo(174,1485);c.fill();c.fillText(F.where,190,1498);
+  c.fillStyle=ottColor(F.where);rr(c,110,1450,tw+104,70,35);c.fill();c.fillStyle='#fff';c.beginPath();c.moveTo(146,1468);c.lineTo(146,1502);c.lineTo(174,1485);c.fill();c.fillText(F.where,190,1498);
   c.fillStyle='#E3C27A';c.font=`500 34px "IBM Plex Sans KR",sans-serif`;c.fillText(F.tags,110+tw+134,1498);c.globalAlpha=1;
  }},
 {id:'top3',name:{ko:'TOP 3',en:'Top 3'},dur:9,photos:3,
@@ -432,6 +436,68 @@ const TPL=[
   c.save();c.translate(W/2,930);c.scale(sc,sc);c.fillStyle='#C23B2B';c.beginPath();c.arc(0,0,78,0,7);c.fill();c.fillStyle='#fff';c.font='900 72px "Noto Serif SC",serif';c.textAlign='center';c.textBaseline='middle';c.fillText('緣',0,6);c.restore();
   c.globalAlpha=ease(prog(t,2.4,3.2));c.textAlign='center';c.textBaseline='alphabetic';c.font=`600 48px ${SERIF}`;
   const tw=c.measureText(F.cap).width;c.fillStyle='rgba(23,32,29,.78)';rr(c,W/2-tw/2-36,1440,tw+72,84,42);c.fill();c.fillStyle='#fff';c.fillText(F.cap,W/2,1497);c.globalAlpha=1;
+ }},
+{id:'song',name:{ko:'추천 음악',en:'Song pick'},dur:8,photos:1,
+ fields:[{k:'title',lab:{ko:'곡 제목',en:'Song title'},def:{ko:'밤편지',en:'Night Letter'},max:18},
+  {k:'artist',lab:{ko:'가수',en:'Artist'},def:{ko:'가수 이름',en:'Artist name'},max:18},
+  {k:'line',lab:{ko:'한 줄 소개',en:'One-liner'},def:{ko:'잠 안 오는 밤에 꼭 들어요',en:'For nights I can\'t sleep'},max:30},
+  {k:'where',lab:{ko:'어디서 듣나',en:'Where to listen'},def:{ko:'멜론',en:'Spotify'},max:14}],
+ draw(c,t,P,F){
+  c.fillStyle='#17141F';c.fillRect(0,0,W,H);
+  c.globalAlpha=.4;cover(c,P[0],0,0,W,H,1.5,0,-40*(t/8));c.globalAlpha=1;
+  const bg=c.createLinearGradient(0,0,0,H);bg.addColorStop(0,'rgba(23,20,31,.55)');bg.addColorStop(.6,'rgba(23,20,31,.82)');bg.addColorStop(1,'rgba(23,20,31,.95)');c.fillStyle=bg;c.fillRect(0,0,W,H);
+  const k=ease(prog(t,0,.9)),o=ease(prog(t,.7,1.7)),y=200+(1-k)*80,sz=680;
+  // LP
+  c.globalAlpha=k;c.save();c.translate(W/2+o*190,y+sz/2);c.rotate(t*1.3);
+  c.fillStyle='#0B0A0E';c.beginPath();c.arc(0,0,320,0,7);c.fill();
+  c.strokeStyle='rgba(255,255,255,.07)';c.lineWidth=2;for(let r=120;r<312;r+=13){c.beginPath();c.arc(0,0,r,0,7);c.stroke()}
+  c.strokeStyle='rgba(255,255,255,.16)';c.lineWidth=10;c.beginPath();c.arc(0,0,230,-.6,-.1);c.stroke();
+  c.save();c.beginPath();c.arc(0,0,104,0,7);c.clip();cover(c,P[0],-104,-104,208,208,1.3);c.restore();
+  c.fillStyle='#17141F';c.beginPath();c.arc(0,0,11,0,7);c.fill();c.restore();
+  // album cover
+  const ax=(W-sz)/2-o*150;c.save();c.shadowColor='rgba(0,0,0,.55)';c.shadowBlur=60;c.shadowOffsetY=24;c.fillStyle='#000';rr(c,ax,y,sz,sz,18);c.fill();c.restore();
+  c.save();rr(c,ax,y,sz,sz,18);c.clip();cover(c,P[0],ax,y,sz,sz,1.04+.04*(t/8));c.restore();c.globalAlpha=1;
+  // player
+  c.textAlign='left';c.textBaseline='alphabetic';
+  c.globalAlpha=ease(prog(t,1.2,1.9));c.fillStyle='#fff';c.font=`900 80px ${SERIF}`;c.fillText(F.title,110,1010-(1-ease(prog(t,1.2,1.9)))*24);
+  c.globalAlpha=ease(prog(t,1.5,2.2));c.fillStyle='rgba(255,255,255,.66)';c.font=`500 40px "IBM Plex Sans KR",sans-serif`;c.fillText(F.artist,110,1074);
+  c.fillStyle='rgba(255,255,255,.18)';rr(c,110,1118,860,8,4);c.fill();
+  const pr=prog(t,0,8);c.fillStyle='#FF6B5B';rr(c,110,1118,Math.max(8,860*pr),8,4);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(110+860*pr,1122,14,0,7);c.fill();
+  c.fillStyle='rgba(255,255,255,.55)';c.font=`500 28px "IBM Plex Sans KR",sans-serif`;const sec=Math.floor(t+42);c.fillText(`${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`,110,1170);c.textAlign='right';c.fillText('3:24',970,1170);c.textAlign='left';
+  // controls
+  c.fillStyle='#fff';const cy=1250;
+  c.beginPath();c.moveTo(380,cy);c.lineTo(420,cy-26);c.lineTo(420,cy+26);c.fill();c.fillRect(370,cy-26,8,52);
+  c.beginPath();c.arc(W/2,cy,52,0,7);c.fill();c.fillStyle='#17141F';c.fillRect(W/2-18,cy-22,12,44);c.fillRect(W/2+6,cy-22,12,44);
+  c.fillStyle='#fff';c.beginPath();c.moveTo(700,cy);c.lineTo(660,cy-26);c.lineTo(660,cy+26);c.fill();c.fillRect(702,cy-26,8,52);
+  c.globalAlpha=ease(prog(t,2.2,2.9));c.fillStyle='rgba(255,255,255,.88)';c.font=`500 42px "IBM Plex Sans KR",sans-serif`;wrap(c,F.line,860).slice(0,2).forEach((l,i)=>c.fillText(l,110,1370+i*58));
+  if(F.where){c.globalAlpha=ease(prog(t,2.8,3.4));c.font=`600 34px "IBM Plex Sans KR",sans-serif`;const tw=c.measureText(F.where).width;c.fillStyle=ottColor(F.where);rr(c,110,1452,tw+100,66,33);c.fill();
+   c.fillStyle='#fff';c.fillRect(144,1474,6,24);c.fillRect(156,1468,6,36);c.fillRect(168,1478,6,16);c.fillText(F.where,190,1497)}
+  c.globalAlpha=1;
+ }},
+{id:'book',name:{ko:'추천 책',en:'Book pick'},dur:8,photos:1,
+ fields:[{k:'quote',lab:{ko:'책 속 한 문장',en:'A line from the book'},def:{ko:'오늘의 나를 아껴 주는 일,\n그게 시작이었다.',en:'Caring for who I am today\nwas where it began.'},max:60,area:1},
+  {k:'title',lab:{ko:'책 제목',en:'Book title'},def:{ko:'책 제목',en:'Book title'},max:20},
+  {k:'author',lab:{ko:'지은이',en:'Author'},def:{ko:'지은이',en:'Author'},max:16},
+  {k:'tags',lab:{ko:'태그',en:'Tags'},def:{ko:'#책추천 #에세이',en:'#booktok #essay'},max:30}],
+ draw(c,t,P,F){
+  c.fillStyle='#F1E9DA';c.fillRect(0,0,W,H);
+  c.fillStyle='rgba(120,90,60,.06)';for(let i=0;i<24;i++)c.fillRect(0,i*80+((t*6)%80),W,1);
+  const k=ease(prog(t,0,1.1)),bw=500,bh=720,bx=(W-bw)/2,by=170+(1-k)*120;
+  c.save();c.globalAlpha=k;c.translate(bx+bw/2,by+bh/2);c.rotate(-.05+.02*ease(prog(t,0,8)));
+  c.shadowColor='rgba(70,45,20,.35)';c.shadowBlur=50;c.shadowOffsetX=18;c.shadowOffsetY=30;c.fillStyle='#fff';c.fillRect(-bw/2,-bh/2,bw+14,bh);c.shadowColor='transparent';
+  c.fillStyle='#FBF7EF';c.fillRect(bw/2,-bh/2+6,14,bh-12);c.fillStyle='rgba(0,0,0,.08)';for(let i=0;i<5;i++)c.fillRect(bw/2+2+i*2.5,-bh/2+8,1,bh-16);
+  cover(c,P[0],-bw/2,-bh/2,bw,bh,1.03);
+  const sp=c.createLinearGradient(-bw/2,0,-bw/2+40,0);sp.addColorStop(0,'rgba(0,0,0,.35)');sp.addColorStop(.4,'rgba(255,255,255,.18)');sp.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=sp;c.fillRect(-bw/2,-bh/2,40,bh);
+  c.restore();c.globalAlpha=1;
+  c.textAlign='left';c.textBaseline='alphabetic';
+  c.globalAlpha=ease(prog(t,1,1.5));c.fillStyle='#FF6B5B';c.font=`900 120px ${SERIF}`;c.fillText('\u201C',96,1040);c.globalAlpha=1;
+  c.fillStyle='#2A2420';c.font=`600 52px ${SERIF}`;const lines=wrap(c,F.quote,860).slice(0,4);
+  let shown=Math.floor(prog(t,1.4,4.4)*F.quote.replace(/\n/g,'').length);lines.forEach((ln,i)=>{const s=ln.slice(0,Math.max(0,shown));shown-=ln.length;c.fillText(s,110,1090+i*76)});
+  c.globalAlpha=ease(prog(t,4.6,5.3));c.fillStyle='#2A2420';c.fillRect(110,1400,56,3);
+  c.font=`600 38px "IBM Plex Sans KR",sans-serif`;c.fillText(`『${F.title}』`,110,1462);const tw=c.measureText(`『${F.title}』`).width;
+  c.fillStyle='#7A6A5A';c.font=`500 34px "IBM Plex Sans KR",sans-serif`;c.fillText(F.author,110+tw+18,1462);
+  c.fillStyle='#C9553F';c.font=`500 32px "IBM Plex Sans KR",sans-serif`;c.fillText(F.tags,110,1516);c.globalAlpha=1;
+  c.fillStyle=`rgba(241,233,218,${prog(t,7.5,8)})`;c.fillRect(0,0,W,H);
  }}
 ];
 
@@ -500,7 +566,7 @@ function drawMusic(){
  const mv=document.getElementById('myVol');if(mv)mv.addEventListener('input',()=>{myVol=+mv.value});
 }
 const fmt=x=>`${Math.floor(x/60)}:${String(Math.floor(x%60)).padStart(2,'0')}`;
-document.getElementById('musicWrap').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;music=b.dataset.m;if(music!=='mine')persist();if(FILES[music])loadFile(music);drawMusic();if(listening){stopListen();startListen()}});
+document.getElementById('musicWrap').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;const again=b.dataset.m===music&&listening;music=b.dataset.m;if(music!=='mine')persist();drawMusic();stopListen();if(!again&&music!=='none')startListen()});
 document.getElementById('aud').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const ab=await f.arrayBuffer();myBuf=await new Promise((res,rej)=>ac().decodeAudioData(ab,res,rej));myName=f.name.replace(/\.[^.]+$/,'');myStart=0;music='mine';drawMusic();stopListen();startListen()}catch(x){alert('이 파일은 열 수 없어요. mp3나 m4a로 다시 시도해 주세요.')}});
 async function loadFile(k){if(bufs[k]||!FILES[k])return bufs[k];const r=await fetch(FILES[k].src);const ab=await r.arrayBuffer();bufs[k]=await new Promise((res,rej)=>ac().decodeAudioData(ab,res,rej));return bufs[k]}
 function drawAll(){
@@ -639,7 +705,7 @@ requestAnimationFrame(frame);
  function showPane(p){rail.querySelectorAll('.rbtn').forEach(b=>b.setAttribute('aria-selected',b.dataset.p===p));document.querySelectorAll('.pane').forEach(x=>x.hidden=x.dataset.pane!==p)}
  rail.addEventListener('click',e=>{const b=e.target.closest('.rbtn');if(b)showPane(b.dataset.p)});
  // landing gallery = real templates
- const DESC={quote:{ko:'명장면 대사를 한 글자씩',en:'Type out a famous line'},pick:{ko:'작품 추천 카드',en:'Recommendation card'},top3:{ko:'3→2→1 카운트다운',en:'3-2-1 countdown'},mood:{ko:'필름 질감 · 세로 글',en:'Film grain mood'},duo:{ko:'두 사람 화면 분할',en:'Split-screen duo'}};
+ const DESC={quote:{ko:'명장면 대사를 한 글자씩',en:'Type out a famous line'},pick:{ko:'작품 추천 카드',en:'Recommendation card'},top3:{ko:'3→2→1 카운트다운',en:'3-2-1 countdown'},mood:{ko:'필름 질감 · 세로 글',en:'Film grain mood'},duo:{ko:'두 사람 화면 분할',en:'Split-screen duo'},song:{ko:'앨범 · LP · 재생 바',en:'Album, vinyl and player'},book:{ko:'책 표지 · 책 속 한 문장',en:'Cover and a favourite line'}};
  function drawGal(){$('gal').innerHTML=TPL.map((t,i)=>`<button type="button" class="gcard" data-i="${i}"><img src="img/${t.id}.jpg" alt="${t.name[lang]} 템플릿 예시" loading="lazy"><b>${t.name[lang]}</b><span>${DESC[t.id][lang]}</span></button>`).join('')}
  $('gal').addEventListener('click',e=>{const b=e.target.closest('.gcard');if(!b)return;tplI=+b.dataset.i;t0=performance.now();persist();drawTpls();drawPhotos();drawFields();showPane('tpl');$('editor').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
  // timeline
