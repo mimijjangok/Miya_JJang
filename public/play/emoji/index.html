@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>내 캐릭터 이모티콘 만들기 · MI3 PLAY</title>
+<meta name="description" content="얼굴, 눈, 입, 꾸미기를 골라 나만의 캐릭터 이모티콘을 만들고 사진으로 저장해요.">
+<meta property="og:title" content="내 캐릭터 이모티콘 만들기 · MI3 PLAY">
+<meta property="og:description" content="골라서 꾸미고, 한 마디 넣고, 저장! 나만의 이모티콘 만들기">
+<meta property="og:url" content="https://mi3lee.pages.dev/play/emoji/">
+<meta property="og:image" content="https://mi3lee.pages.dev/play/emoji/og.jpg">
+<link rel="icon" href="/taromiya/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;700;800;900&family=Jua&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF6EC;--ink:#2b2230;--pink:#FF4D6D;--yel:#FFD84D;--soft:#7a6a70;--line:#f0dccd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Gothic A1",sans-serif;word-break:keep-all;-webkit-tap-highlight-color:transparent}
+.w{max-width:520px;margin:0 auto;padding:14px 14px 30px}
+.lang{display:flex;gap:6px;justify-content:flex-end}
+.lang button{border:1.5px solid var(--ink);background:none;border-radius:999px;padding:6px 11px;font:700 12px "Gothic A1",sans-serif;color:var(--ink);min-height:34px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+h1{font:400 clamp(30px,9vw,40px)/1.1 "Jua","Gothic A1",sans-serif;margin:14px 0 4px;text-align:center}
+h1 b{color:var(--pink);font-weight:400}
+.sub{text-align:center;color:var(--soft);margin:0 0 14px;font-size:15px}
+.stage{position:relative;background:#fff;border-radius:26px;box-shadow:0 3px 0 var(--line),0 10px 30px rgba(43,34,48,.08);padding:12px;display:grid;place-items:center}
+.stage canvas{width:min(78vw,320px);height:min(78vw,320px);border-radius:18px;background:repeating-conic-gradient(#f4eee9 0 25%,#fff 0 50%) 0 0/20px 20px}
+.acts{display:flex;gap:8px;justify-content:center;margin:12px 0 4px;flex-wrap:wrap}
+.btn{border:0;border-radius:999px;padding:12px 18px;font:800 15px "Gothic A1",sans-serif;cursor:pointer;min-height:48px;display:inline-flex;align-items:center;gap:6px}
+.btn.p{background:var(--pink);color:#fff;box-shadow:0 3px 0 #c8304f}
+.btn.y{background:var(--yel);color:var(--ink);box-shadow:0 3px 0 #d9b02d}
+.btn.g{background:#fff;color:var(--ink);box-shadow:0 0 0 2px var(--ink) inset}
+.btn:active{transform:translateY(2px);box-shadow:none}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:14px 2px 8px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:2px solid var(--ink);background:#fff;border-radius:14px;padding:9px 13px;font:800 15px "Gothic A1",sans-serif;cursor:pointer;color:var(--ink);min-height:44px}
+.tab[aria-selected=true]{background:var(--ink);color:#fff}
+.panel{background:#fff;border-radius:20px;padding:12px;box-shadow:0 2px 0 var(--line)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.opt{border:2.5px solid transparent;background:#fbf6f2;border-radius:16px;padding:4px;cursor:pointer;aspect-ratio:1;display:grid;place-items:center}
+.opt svg{width:100%;height:100%}
+.opt[aria-pressed=true]{border-color:var(--pink);background:#fff0f3}
+.sw{border:3px solid #fff;border-radius:50%;aspect-ratio:1;cursor:pointer;box-shadow:0 0 0 2px var(--line)}
+.sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--pink)}
+.lbl{font:800 13px "Gothic A1",sans-serif;color:var(--soft);margin:12px 2px 8px}
+.lbl:first-child{margin-top:2px}
+.txt{width:100%;border:2px solid var(--ink);border-radius:14px;padding:12px 14px;font:400 20px "Jua","Gothic A1",sans-serif;color:var(--ink)}
+.hint{font-size:13px;color:var(--soft);margin:8px 2px 0;line-height:1.5}
+.gal h2{font:400 22px "Jua","Gothic A1",sans-serif;margin:22px 2px 8px}
+.gal .row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.gal img{width:100%;aspect-ratio:1;border-radius:14px;background:#fff;box-shadow:0 2px 0 var(--line);cursor:pointer}
+.gal .empty{color:var(--soft);font-size:14px;grid-column:1/-1}
+.note{margin-top:18px;font-size:12.5px;color:var(--soft);text-align:center;line-height:1.6}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font-weight:800;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
+.toast.on{opacity:1}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style></head><body>
+<div class="w">
+<div class="lang" role="group" aria-label="Language" id="langs"></div>
+<h1 id="title"></h1>
+<p class="sub" id="sub"></p>
+
+<div class="stage"><canvas id="cv" width="480" height="480" role="img" aria-label=""></canvas></div>
+<div class="acts">
+<button class="btn y" id="rand" type="button"></button>
+<button class="btn p" id="save" type="button"></button>
+<button class="btn g" id="reset" type="button"></button>
+</div>
+
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="panel" id="panel" role="tabpanel"></div>
+
+<section class="gal"><h2 id="galT"></h2><div class="row" id="gal"></div></section>
+<p class="note" id="note"></p>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<a class="mi3back" href="/play/">← 게임 목록</a>
+
+<script>
+const INK='#2b2230';
+const COLORS=['#FFD84D','#FFB5C8','#A8E6CF','#9FD3FF','#C9B6FF','#FFC48C','#FFFFFF','#8B6B5A','#7ED957','#FF6B6B'];
+const BGS=['none','#FFE8EF','#FFF4C2','#DFF6EA','#E1F0FF','#EFE7FF','grad','dots'];
+
+/* ---------- parts (viewBox 0 0 200 200) ---------- */
+const sw=(w=5,c=INK)=>`stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;const S=sw();
+const FACES={
+ round:c=>`<circle cx="100" cy="112" r="62" fill="${c}" ${S}/>`,
+ cat:c=>`<path d="M52 82 46 30 90 58Z" fill="${c}" ${S}/><path d="M148 82 154 30 110 58Z" fill="${c}" ${S}/><path d="M56 70 54 44 74 58Z" fill="#FFB5C8"/><path d="M144 70 146 44 126 58Z" fill="#FFB5C8"/><circle cx="100" cy="112" r="62" fill="${c}" ${S}/>`,
+ bunny:c=>`<ellipse cx="74" cy="42" rx="14" ry="38" fill="${c}" ${S}/><ellipse cx="126" cy="42" rx="14" ry="38" fill="${c}" ${S}/><ellipse cx="74" cy="44" rx="6" ry="26" fill="#FFB5C8"/><ellipse cx="126" cy="44" rx="6" ry="26" fill="#FFB5C8"/><circle cx="100" cy="116" r="60" fill="${c}" ${S}/>`,
+ bear:c=>`<circle cx="52" cy="66" r="20" fill="${c}" ${S}/><circle cx="148" cy="66" r="20" fill="${c}" ${S}/><circle cx="52" cy="66" r="9" fill="#00000022"/><circle cx="148" cy="66" r="9" fill="#00000022"/><circle cx="100" cy="114" r="62" fill="${c}" ${S}/>`,
+ ghost:c=>`<path d="M40 176V112a60 60 0 0 1 120 0v64l-15-12-15 12-15-12-15 12-15-12-15 12-15-12z" fill="${c}" ${S}/>`,
+ alien:c=>`<path d="M76 58 64 26M124 58 136 26" fill="none" ${S}/><circle cx="64" cy="24" r="9" fill="${c}" ${S}/><circle cx="136" cy="24" r="9" fill="${c}" ${S}/><ellipse cx="100" cy="112" rx="66" ry="58" fill="${c}" ${S}/>`,
+ dino:c=>`<path d="M72 56l8-20 12 16 8-22 10 22 12-16 6 20" fill="#7ED957" ${S}/><circle cx="100" cy="112" r="62" fill="${c}" ${S}/>`,
+ chick:c=>`<path d="M92 52c-4-14 4-22 10-20-2 6 4 8 8 4 2 8-4 16-12 18" fill="${c}" ${S}/><circle cx="100" cy="114" r="62" fill="${c}" ${S}/><path d="M86 52c0 0 0 0 0 0" fill="none"/>`
+};
+const EYES={
+ dot:`<circle cx="78" cy="106" r="7" fill="${INK}"/><circle cx="122" cy="106" r="7" fill="${INK}"/>`,
+ shiny:`<ellipse cx="78" cy="106" rx="11" ry="13" fill="${INK}"/><ellipse cx="122" cy="106" rx="11" ry="13" fill="${INK}"/><circle cx="82" cy="101" r="4.5" fill="#fff"/><circle cx="126" cy="101" r="4.5" fill="#fff"/><circle cx="75" cy="111" r="2" fill="#fff"/><circle cx="119" cy="111" r="2" fill="#fff"/>`,
+ happy:`<path d="M66 110q12-14 24 0M110 110q12-14 24 0" fill="none" ${S}/>`,
+ wink:`<ellipse cx="78" cy="106" rx="8" ry="10" fill="${INK}"/><circle cx="81" cy="102" r="3" fill="#fff"/><path d="M110 108l12-6 12 6" fill="none" ${S}/>`,
+ star:`<path d="M78 92l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="#FFD84D" ${sw(3)}/><path d="M122 92l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="#FFD84D" ${sw(3)}/>`,
+ heart:`<path d="M78 116c-14-9-16-20-9-24 4-2 8 0 9 4 1-4 5-6 9-4 7 4 5 15-9 24z" fill="#FF4D6D" ${sw(3)}/><path d="M122 116c-14-9-16-20-9-24 4-2 8 0 9 4 1-4 5-6 9-4 7 4 5 15-9 24z" fill="#FF4D6D" ${sw(3)}/>`,
+ sleepy:`<path d="M66 106q12 8 24 0M110 106q12 8 24 0" fill="none" ${S}/>`,
+ teary:`<ellipse cx="78" cy="104" rx="11" ry="13" fill="${INK}"/><ellipse cx="122" cy="104" rx="11" ry="13" fill="${INK}"/><circle cx="82" cy="99" r="4.5" fill="#fff"/><circle cx="126" cy="99" r="4.5" fill="#fff"/><path d="M70 116q-4 10 0 16q6-2 4-14" fill="#7FC8FF"/><path d="M130 116q4 10 0 16q-6-2-4-14" fill="#7FC8FF"/>`,
+ angry:`<path d="M66 92l22 8M134 92l-22 8" fill="none" ${S}/><circle cx="80" cy="110" r="6" fill="${INK}"/><circle cx="120" cy="110" r="6" fill="${INK}"/>`,
+ xx:`<path d="M70 98l16 16M86 98l-16 16M114 98l16 16M130 98l-16 16" fill="none" ${S}/>`
+};
+const MOUTHS={
+ smile:`<path d="M86 132q14 14 28 0" fill="none" ${S}/>`,
+ laugh:`<path d="M82 128h36q0 22-18 22t-18-22z" fill="#C2185B" ${S}/><path d="M90 142q10-6 20 0" fill="#FF8FA3"/>`,
+ cat:`<path d="M84 130q8 8 16 0q8 8 16 0" fill="none" ${S}/>`,
+ o:`<ellipse cx="100" cy="136" rx="8" ry="10" fill="#C2185B" ${S}/>`,
+ tongue:`<path d="M86 130q14 12 28 0" fill="none" ${S}/><path d="M104 136q0 14 8 14t6-16" fill="#FF8FA3" ${sw(3)}/>`,
+ flat:`<path d="M88 136h24" fill="none" ${S}/>`,
+ sad:`<path d="M86 142q14-14 28 0" fill="none" ${S}/>`,
+ grin:`<rect x="80" y="126" width="40" height="18" rx="8" fill="#fff" ${S}/><path d="M90 126v18M100 126v18M110 126v18" ${sw(3)}/>`,
+ wavy:`<path d="M82 136q6-6 12 0t12 0 12 0" fill="none" ${S}/>`
+};
+const CHEEKS={none:'',pink:`<ellipse cx="62" cy="128" rx="11" ry="7" fill="#FF8FA3" opacity=".7"/><ellipse cx="138" cy="128" rx="11" ry="7" fill="#FF8FA3" opacity=".7"/>`,
+ lines:`<path d="M54 126l6-6M62 128l6-6M132 126l6-6M140 128l6-6" ${sw(3,"#FF6B8A")}/>`,
+ freckle:`<g fill="#B5764E"><circle cx="58" cy="126" r="2.5"/><circle cx="66" cy="130" r="2.5"/><circle cx="60" cy="134" r="2.5"/><circle cx="142" cy="126" r="2.5"/><circle cx="134" cy="130" r="2.5"/><circle cx="140" cy="134" r="2.5"/></g>`};
+const ACCS={
+ ribbon:`<path d="M100 56l-28-14v30zM100 56l28-14v30z" fill="#FF4D6D" ${sw(4)}/><circle cx="100" cy="56" r="8" fill="#FF4D6D" ${sw(4)}/>`,
+ crown:`<path d="M70 58l-4-30 18 14 16-20 16 20 18-14-4 30z" fill="#FFD84D" ${sw(4)}/><circle cx="100" cy="46" r="4" fill="#FF4D6D"/>`,
+ glasses:`<circle cx="78" cy="106" r="17" fill="#ffffff55" ${sw(4)}/><circle cx="122" cy="106" r="17" fill="#ffffff55" ${sw(4)}/><path d="M95 104h10" ${sw(4)}/>`,
+ sunglass:`<path d="M58 96h36q0 22-18 22t-18-22zM106 96h36q0 22-18 22t-18-22zM94 100h12" fill="${INK}" ${sw(4)}/><path d="M66 102l8 0" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`,
+ beanie:`<path d="M42 92q0-56 58-56t58 56z" fill="#9FD3FF" ${sw(4)}/><rect x="40" y="82" width="120" height="16" rx="8" fill="#5AA9E6" ${sw(4)}/><circle cx="100" cy="32" r="10" fill="#fff" ${sw(4)}/>`,
+ flower:`<g transform="translate(140 60)"><circle r="8" cx="0" cy="-10" fill="#FFB5C8" ${sw(3)}/><circle r="8" cx="10" cy="-2" fill="#FFB5C8" ${sw(3)}/><circle r="8" cx="6" cy="10" fill="#FFB5C8" ${sw(3)}/><circle r="8" cx="-6" cy="10" fill="#FFB5C8" ${sw(3)}/><circle r="8" cx="-10" cy="-2" fill="#FFB5C8" ${sw(3)}/><circle r="6" fill="#FFD84D" ${sw(3)}/></g>`,
+ sprout:`<path d="M100 52v-18" ${sw(5,"#3c8a3c")}/><path d="M100 36q-18-14-26 0 14 8 26 0zM100 36q18-14 26 0-14 8-26 0z" fill="#7ED957" ${sw(4)}/>`,
+ halo:`<ellipse cx="100" cy="34" rx="34" ry="9" fill="none" stroke="#FFD84D" stroke-width="7"/>`,
+ headphone:`<path d="M42 116q0-74 58-74t58 74" fill="none" ${sw(7)}/><rect x="30" y="100" width="22" height="34" rx="10" fill="#FF4D6D" ${sw(4)}/><rect x="148" y="100" width="22" height="34" rx="10" fill="#FF4D6D" ${sw(4)}/>`,
+ band:`<path d="M126 126l14-14M128 112l14 14" stroke="#e7c9a9" stroke-width="10" stroke-linecap="round"/><path d="M126 126l14-14" ${sw(2)}/>`
+};
+const FX={
+ hearts:`<path d="M30 52c-12-8-13-17-7-20 3-2 6 0 7 3 1-3 4-5 7-3 6 3 5 12-7 20z" fill="#FF4D6D"/><path d="M170 40c-9-6-10-13-5-15 2-1 4 0 5 2 1-2 3-3 5-2 5 2 4 9-5 15z" fill="#FF8FA3"/><path d="M178 150c-8-5-9-11-5-13 2-1 4 0 5 2 1-2 3-3 5-2 4 2 3 8-5 13z" fill="#FF4D6D"/>`,
+ sparkle:`<path d="M30 40l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#FFD84D"/><path d="M172 64l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#FFD84D"/><path d="M164 158l3 6 6 3-6 3-3 6-3-6-6-3 6-3z" fill="#9FD3FF"/>`,
+ sweat:`<path d="M160 70q10 16 0 22q-10-6 0-22z" fill="#7FC8FF" ${sw(3)}/>`,
+ angry:`<g transform="translate(160 54)" stroke="#E53935" stroke-width="5" stroke-linecap="round" fill="none"><path d="M-12-4q8 0 8-8M4-12q0 8 8 8M12 4q-8 0-8 8M-4 12q0-8-8-8"/></g>`,
+ music:`<path d="M30 70V46l18-4v22" fill="none" ${sw(4)}/><circle cx="25" cy="70" r="6" fill="${INK}"/><circle cx="43" cy="66" r="6" fill="${INK}"/><path d="M168 46v20" ${sw(4)}/><circle cx="163" cy="66" r="6" fill="${INK}"/><path d="M168 46q8 2 10 10" fill="none" ${sw(4)}/>`,
+ zzz:`<text x="146" y="58" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="22" fill="#7a6aff">Z</text><text x="166" y="38" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="16" fill="#7a6aff">z</text>`,
+ flowerfx:`<g fill="#FFB5C8"><circle cx="28" cy="160" r="6"/><circle cx="36" cy="150" r="6"/><circle cx="20" cy="150" r="6"/></g><circle cx="28" cy="153" r="4" fill="#FFD84D"/>`
+};
+const ORDER={face:Object.keys(FACES),eyes:Object.keys(EYES),mouth:Object.keys(MOUTHS),cheek:Object.keys(CHEEKS),acc:Object.keys(ACCS),fx:Object.keys(FX)};
+
+/* ---------- text ---------- */
+const T={
+ko:{title:'내 캐릭터 <b>이모티콘</b> 만들기',sub:'골라서 꾸미고, 한 마디 넣고, 저장!',rand:'🎲 랜덤',save:'💾 사진으로 저장',reset:'처음부터',
+ tabs:{face:'얼굴',color:'색깔',eyes:'눈',mouth:'입',deco:'꾸미기',fx:'효과',bg:'배경',say:'한 마디'},
+ cheek:'볼',acc:'모자·소품 (여러 개 가능)',fx:'효과 (여러 개 가능)',faceC:'얼굴 색',bgL:'배경',sayL:'이모티콘에 넣을 한 마디 (12자까지)',sayPh:'예: 고마워!',
+ sayHint:'추천: 고마워! · 최고야 · 졸려… · 헉! · 사랑해 · 화이팅',galT:'내가 만든 이모티콘',galE:'아직 없어요. 저장하면 여기에 모여요.',saved:'저장했어요! 사진첩이나 다운로드 폴더를 확인해요',
+ note:'만든 그림은 이 기기에만 저장되고 어디에도 올라가지 않아요. · 캐릭터 그림은 모두 MI3 PLAY 오리지널이에요.',alt:'내가 만든 캐릭터 이모티콘 미리보기',
+ none:'없음',open:'크게 보기'},
+en:{title:'Make your own <b>emoji</b> character',sub:'Pick, decorate, add a word, save!',rand:'🎲 Random',save:'💾 Save image',reset:'Start over',
+ tabs:{face:'Face',color:'Color',eyes:'Eyes',mouth:'Mouth',deco:'Decor',fx:'Effects',bg:'Background',say:'Words'},
+ cheek:'Cheeks',acc:'Hats & items (pick many)',fx:'Effects (pick many)',faceC:'Face color',bgL:'Background',sayL:'A short word for your emoji (up to 12)',sayPh:'e.g. Thanks!',
+ sayHint:'Try: Thanks! · Yay · Sleepy… · Oops! · Love you · Go go',galT:'My emojis',galE:'Nothing yet. Saved emojis appear here.',saved:'Saved! Check your photos or downloads',
+ note:'Your art stays on this device and is never uploaded. · All characters are MI3 PLAY originals.',alt:'Preview of my emoji character',none:'None',open:'Open'},
+zh:{title:'制作我的<b>表情包</b>角色',sub:'挑选、装饰、写一句话、保存！',rand:'🎲 随机',save:'💾 保存图片',reset:'重新开始',
+ tabs:{face:'脸型',color:'颜色',eyes:'眼睛',mouth:'嘴巴',deco:'装饰',fx:'特效',bg:'背景',say:'一句话'},
+ cheek:'脸颊',acc:'帽子·配饰（可多选）',fx:'特效（可多选）',faceC:'脸的颜色',bgL:'背景',sayL:'表情包上的一句话（最多12字）',sayPh:'例：谢谢！',
+ sayHint:'推荐：谢谢！· 最棒 · 好困… · 啊！· 爱你 · 加油',galT:'我做的表情包',galE:'还没有。保存后会出现在这里。',saved:'已保存！请查看相册或下载文件夹',
+ note:'作品只保存在这台设备上，不会上传。· 所有角色均为 MI3 PLAY 原创。',alt:'我的表情包角色预览',none:'无',open:'放大'},
+es:{title:'Crea tu personaje <b>emoji</b>',sub:'Elige, decora, añade una palabra y guarda',rand:'🎲 Al azar',save:'💾 Guardar imagen',reset:'Empezar de nuevo',
+ tabs:{face:'Cara',color:'Color',eyes:'Ojos',mouth:'Boca',deco:'Adornos',fx:'Efectos',bg:'Fondo',say:'Frase'},
+ cheek:'Mejillas',acc:'Sombreros y objetos (varios)',fx:'Efectos (varios)',faceC:'Color de cara',bgL:'Fondo',sayL:'Una palabra para tu emoji (máx. 12)',sayPh:'p. ej. ¡Gracias!',
+ sayHint:'Ideas: ¡Gracias! · ¡Bien! · Sueño… · ¡Ups! · Te quiero · ¡Ánimo!',galT:'Mis emojis',galE:'Aún no hay. Los guardados aparecen aquí.',saved:'¡Guardado! Revisa fotos o descargas',
+ note:'Tu dibujo se queda en este dispositivo y no se sube. · Todos los personajes son originales de MI3 PLAY.',alt:'Vista previa de mi emoji',none:'Nada',open:'Abrir'}
+};
+const LANGS=[['ko','한국어'],['en','EN'],['zh','中文'],['es','ES']];
+let lang='ko';try{const s=localStorage.getItem('cdt-lang');if(T[s])lang=s}catch(e){}
+
+/* ---------- state ---------- */
+const DEF={face:'cat',color:'#FFD84D',eyes:'shiny',mouth:'cat',cheek:'pink',acc:[],fx:[],bg:'#FFE8EF',say:''};
+let st=JSON.parse(JSON.stringify(DEF));
+try{const s=JSON.parse(localStorage.getItem('mi3-emoji-now')||'null');if(s&&FACES[s.face])st=Object.assign({},DEF,s)}catch(e){}
+let tab='face';
+
+function bgSvg(b){
+ if(b==='none')return'';
+ if(b==='grad')return`<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD1DC"/><stop offset="1" stop-color="#C9E4FF"/></linearGradient></defs><rect width="200" height="200" rx="24" fill="url(#g)"/>`;
+ if(b==='dots')return`<defs><pattern id="d" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#FFF4C2"/><circle cx="10" cy="10" r="3.5" fill="#FFB5C8"/></pattern></defs><rect width="200" height="200" rx="24" fill="url(#d)"/>`;
+ return`<rect width="200" height="200" rx="24" fill="${b}"/>`;
+}
+function svgOf(s,withBg=true){
+ const hats=['crown','beanie','halo','sprout','ribbon','flower','headphone'];
+ const acc=s.acc||[];
+ const front=acc.filter(a=>!hats.includes(a)), top=acc.filter(a=>hats.includes(a));
+ // headphone sits behind? draw after face so it overlaps sides
+ return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="480" height="480">${withBg?bgSvg(s.bg):''}<g transform="${s.say&&withBg?'translate(17 -4) scale(.83)':''}"><g transform="translate(0 6)">${FACES[s.face](s.color)}${CHEEKS[s.cheek]}${EYES[s.eyes]}${MOUTHS[s.mouth]}${front.map(a=>ACCS[a]).join('')}${top.map(a=>ACCS[a]).join('')}</g>${(s.fx||[]).map(f=>FX[f]).join('')}</g></svg>`;
+}
+function mini(s){return svgOf(s,false).replace('width="480" height="480"','').replace('viewBox="0 0 200 200"','viewBox="16 12 168 168"')}
+
+/* ---------- render to canvas ---------- */
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+let rid=0;
+function drawText(c,text,W){
+ if(!text)return;
+ const size=W*0.15;
+ c.font=`${size}px Jua, "Gothic A1", sans-serif`;c.textAlign='center';c.textBaseline='alphabetic';
+ let fs=size;while(c.measureText(text).width>W*0.9&&fs>W*0.07){fs-=2;c.font=`${fs}px Jua, "Gothic A1", sans-serif`}
+ const y=W*0.95;c.lineJoin='round';c.lineWidth=fs*0.28;c.strokeStyle=INK;c.strokeText(text,W/2,y);
+ c.fillStyle='#fff';c.fillText(text,W/2,y);
+}
+function paint(target,s,W){
+ return new Promise(res=>{
+  const img=new Image();
+  img.onload=()=>{const c=target.getContext('2d');c.clearRect(0,0,W,W);c.drawImage(img,0,0,W,W);drawText(c,s.say,W);res()};
+  img.onerror=()=>res();
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svgOf(s));
+ });
+}
+async function render(){const my=++rid;await paint(cv,st,480);if(my!==rid)return;try{localStorage.setItem('mi3-emoji-now',JSON.stringify(st))}catch(e){}}
+
+/* ---------- UI ---------- */
+function t(){return T[lang]}
+function optGrid(key,list,multi){
+ return`<div class="grid">${list.map(v=>{const on=multi?st[key].includes(v):st[key]===v;
+  const s=Object.assign({},st,{[key]:multi?(on?st[key]:[...st[key],v]):v});
+  return`<button type="button" class="opt" data-k="${key}" data-v="${v}" data-m="${multi?1:0}" aria-pressed="${on}" aria-label="${key} ${v}">${mini(s)}</button>`}).join('')}</div>`;
+}
+function swatches(key,list){
+ return`<div class="grid" style="grid-template-columns:repeat(5,1fr)">${list.map(v=>{
+  const bg=v==='none'?'repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 0 0/12px 12px':v==='grad'?'linear-gradient(135deg,#FFD1DC,#C9E4FF)':v==='dots'?'radial-gradient(#FFB5C8 3px,#FFF4C2 3.5px) 0 0/12px 12px':v;
+  return`<button type="button" class="sw" data-k="${key}" data-v="${v}" data-m="0" aria-pressed="${st[key]===v}" aria-label="${v==='none'?t().none:v}" style="background:${bg}"></button>`}).join('')}</div>`;
+}
+function drawPanel(){
+ const L=t(),p=document.getElementById('panel');
+ if(tab==='face')p.innerHTML=optGrid('face',ORDER.face);
+ else if(tab==='color')p.innerHTML=`<div class="lbl">${L.faceC}</div>`+swatches('color',COLORS);
+ else if(tab==='eyes')p.innerHTML=optGrid('eyes',ORDER.eyes);
+ else if(tab==='mouth')p.innerHTML=optGrid('mouth',ORDER.mouth);
+ else if(tab==='deco')p.innerHTML=`<div class="lbl">${L.acc}</div>`+optGrid('acc',ORDER.acc,true)+`<div class="lbl">${L.cheek}</div>`+optGrid('cheek',ORDER.cheek);
+ else if(tab==='fx')p.innerHTML=`<div class="lbl">${L.fx}</div>`+optGrid('fx',ORDER.fx,true);
+ else if(tab==='bg')p.innerHTML=`<div class="lbl">${L.bgL}</div>`+swatches('bg',BGS);
+ else if(tab==='say'){p.innerHTML=`<label class="lbl" for="say" style="display:block">${L.sayL}</label><input class="txt" id="say" maxlength="12" autocomplete="off" placeholder="${L.sayPh}"><p class="hint">${L.sayHint}</p>`;
+  const i=document.getElementById('say');i.value=st.say;i.addEventListener('input',()=>{st.say=i.value.slice(0,12);render()})}
+}
+function drawTabs(){
+ const L=t();document.getElementById('tabs').innerHTML=Object.keys(L.tabs).map(k=>`<button type="button" class="tab" role="tab" data-t="${k}" aria-selected="${k===tab}">${L.tabs[k]}</button>`).join('');
+}
+function drawAll(){
+ const L=t();document.documentElement.lang=lang;
+ document.getElementById('title').innerHTML=L.title;
+ ['sub','rand','save','reset','galT','note'].forEach(k=>document.getElementById(k).textContent=L[k]);
+ cv.setAttribute('aria-label',L.alt);
+ document.getElementById('langs').innerHTML=LANGS.map(([k,n])=>`<button type="button" data-l="${k}" aria-pressed="${k===lang}">${n}</button>`).join('');
+ drawTabs();drawPanel();drawGal();
+}
+document.getElementById('langs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.l;try{localStorage.setItem('cdt-lang',lang)}catch(x){}drawAll()});
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;tab=b.dataset.t;drawTabs();drawPanel()});
+document.getElementById('panel').addEventListener('click',e=>{
+ const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k,v=b.dataset.v;
+ if(b.dataset.m==='1'){const a=st[k];st[k]=a.includes(v)?a.filter(x=>x!==v):[...a,v]}else st[k]=v;
+ drawPanel();render();
+});
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+document.getElementById('rand').addEventListener('click',()=>{
+ st.face=pick(ORDER.face);st.color=pick(COLORS);st.eyes=pick(ORDER.eyes);st.mouth=pick(ORDER.mouth);st.cheek=pick(ORDER.cheek);
+ st.acc=Math.random()<.7?[pick(ORDER.acc)]:[];st.fx=Math.random()<.6?[pick(ORDER.fx)]:[];st.bg=pick(BGS);
+ drawPanel();render();
+});
+document.getElementById('reset').addEventListener('click',()=>{st=JSON.parse(JSON.stringify(DEF));tab='face';drawTabs();drawPanel();render()});
+
+/* ---------- save + gallery ---------- */
+const GK='mi3-emoji-gallery';
+function getGal(){try{return JSON.parse(localStorage.getItem(GK)||'[]')}catch(e){return[]}}
+function drawGal(){
+ const g=getGal(),el=document.getElementById('gal');
+ el.innerHTML=g.length?g.map((d,i)=>`<img src="${d}" alt="${t().galT} ${i+1}" data-i="${i}">`).join(''):`<p class="empty">${t().galE}</p>`;
+}
+function toast(m){const e=document.getElementById('toast');e.textContent=m;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)}
+document.getElementById('save').addEventListener('click',async()=>{
+ await render();
+ cv.toBlob(b=>{
+  const url=URL.createObjectURL(b),a=document.createElement('a');
+  a.href=url;a.download='mi3-emoji-'+Date.now()+'.png';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),4000);
+ },'image/png');
+ const sm=document.createElement('canvas');sm.width=sm.height=160;await paint(sm,st,160);
+ const g=getGal();g.unshift(sm.toDataURL('image/png'));try{localStorage.setItem(GK,JSON.stringify(g.slice(0,12)))}catch(e){}
+ drawGal();toast(t().saved);
+});
+document.getElementById('gal').addEventListener('click',e=>{const i=e.target.closest('img');if(!i)return;const w=window.open();if(w){w.document.write(`<title>emoji</title><body style="margin:0;display:grid;place-items:center;min-height:100vh;background:#FFF6EC"><img src="${i.src}" style="width:min(90vw,480px);image-rendering:auto">`)}});
+
+drawAll();
+(document.fonts&&document.fonts.load?document.fonts.load('40px Jua'):Promise.resolve()).then(render,render);
+</script>
+<style>.mi3back{position:fixed;left:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:999;background:#161212;color:#fff;font:800 14px "Gothic A1",system-ui,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}</style>
+<style id="mi3back-top">body{padding-bottom:76px!important}.mi3back{position:fixed!important;top:auto!important;bottom:max(12px,env(safe-area-inset-bottom))!important;left:10px!important;z-index:9999!important;background:#FF4D6D!important;color:#fff!important;border:2px solid #fff!important;font:800 15px "Gothic A1",system-ui,sans-serif!important;padding:9px 16px!important;border-radius:999px!important;box-shadow:0 4px 14px rgba(0,0,0,.35)!important;min-height:44px!important;display:inline-flex!important;align-items:center!important;text-decoration:none!important}.mi3back:active{transform:scale(.96)}</style>
+</body>
+</html>
