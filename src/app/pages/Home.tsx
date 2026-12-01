@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { ProjectCard } from '../components/ProjectCard';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router';
+import { HeroLineArt } from '../components/HeroLineArt';
 
 const projects = [
   {
@@ -72,31 +73,30 @@ export const Home = () => {
       >
         <h1 className="sr-only">Emotional designer in the age of AI</h1>
         <div aria-hidden="true" className="hero-rows mt-6 md:mt-10 mb-12 md:mb-16">
-          {/* 1줄: EMOTIONAL + 세이지 바(미야·베이비스타) */}
+          {/* 1줄: EMOTIONAL + 세이지 바(꽃병·선글라스) */}
           <div className="hero-row">
             <motion.span variants={revealVariants} className="hero-word text-[#4BA164]">EMOTIONAL</motion.span>
             <motion.div variants={barIn} className="hero-bar bg-[#D9E1B0] justify-around">
-              <img src="/works/hero/c-miya-main.webp" alt="" className="hero-obj h-[138%]" />
-              <img src="/works/hero/c-babystar-cushion.webp" alt="" className="hero-obj h-[118%]" />
+              <HeroLineArt name="glasses" className="h-[62%] self-center" delay={0.4} />
+              <HeroLineArt name="vase" className="h-[140%]" delay={0.6} />
             </motion.div>
           </div>
-          {/* 2줄: DESIGNER + 블루 바(모루·모디) */}
+          {/* 2줄: DESIGNER + 블루 바(책·머그) */}
           <div className="hero-row">
             <motion.span variants={revealVariants} className="hero-word text-black">DESIGNER</motion.span>
             <motion.div variants={barIn} className="hero-bar bg-[#BDD4E6] justify-around">
-              <img src="/works/hero/c-moru-main.webp" alt="" className="hero-obj h-[140%]" />
-              <img src="/works/hero/c-modi-main.webp" alt="" className="hero-obj h-[112%]" />
+              <HeroLineArt name="books" className="h-[112%]" delay={0.8} />
+              <HeroLineArt name="mug" className="h-[128%]" delay={1.0} />
             </motion.div>
           </div>
-          {/* 3줄: × AI + 핑크 바(에코백·폰케이스) + 버터 바(머그) */}
+          {/* 3줄: × AI + 핑크 바(가방) + 버터 바(램프) */}
           <div className="hero-row">
             <motion.span variants={revealVariants} className="hero-word text-black">× AI.</motion.span>
-            <motion.div variants={barIn} className="hero-bar bg-[#F5D4CD] justify-around">
-              <img src="/works/hero/c-babystar-ecobag.webp" alt="" className="hero-obj h-[128%]" />
-              <img src="/works/hero/c-moru-phonecase.webp" alt="" className="hero-obj hero-hide-m h-[112%]" />
+            <motion.div variants={barIn} className="hero-bar bg-[#F5D4CD] justify-center">
+              <HeroLineArt name="bag" className="h-[128%]" delay={1.2} />
             </motion.div>
             <motion.div variants={barIn} className="hero-bar bg-[#F6E4B4] justify-center">
-              <img src="/works/hero/c-babystar-mug.webp" alt="" className="hero-obj h-[104%]" />
+              <HeroLineArt name="lamp" className="h-[124%]" delay={1.4} />
             </motion.div>
           </div>
         </div>
