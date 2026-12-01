@@ -38,6 +38,15 @@ const Card = ({ p, index }: { p: Motion100Item; index: number }) => (
 );
 
 export const Motion100 = () => {
+  // 원문 보러 가기 버튼은 주인 모드(?owner=1 로 한 번 열면 이 기기에 기억)에서만 보여요
+  const [isOwner] = useState(() => {
+    try {
+      const q = new URLSearchParams(window.location.search).get("owner");
+      if (q === "1") localStorage.setItem("mi3lee-owner", "1");
+      if (q === "0") localStorage.removeItem("mi3lee-owner");
+      return localStorage.getItem("mi3lee-owner") === "1";
+    } catch { return false; }
+  });
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
@@ -63,14 +72,14 @@ export const Motion100 = () => {
             <p className="text-base md:text-lg text-zinc-500 leading-relaxed break-keep">
               「클로드 모션그래픽 한글 프롬프트 100」에서 21개를 골라 프롬프트대로 직접 만들어 본 결과예요. [이름] 칸은 포트폴리오에 있는 작업 이름으로 채웠어요.
             </p>
-            <a
+            {isOwner && <a
               href={MOTION100_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-5 inline-flex items-center gap-2 px-5 py-3 border-2 border-black text-sm font-bold hover:bg-black hover:text-white transition-colors"
             >
               원문 보러 가기 · {MOTION100_CREDIT} <ArrowUpRight size={16} />
-            </a>
+            </a>}
           </div>
         </div>
       </div>
