@@ -71,30 +71,32 @@ export const Home = () => {
         className="mb-40"
       >
         <h1 className="sr-only">Emotional designer in the age of AI</h1>
-        <div aria-hidden="true" className="hero-rows mb-12 md:mb-16">
-          {/* 1줄: EMOTIONAL + 세이지 바(휴대폰·화분) */}
+        <div aria-hidden="true" className="hero-rows mt-6 md:mt-10 mb-12 md:mb-16">
+          {/* 1줄: EMOTIONAL + 세이지 바(미야·베이비스타) */}
           <div className="hero-row">
             <motion.span variants={revealVariants} className="hero-word text-[#4BA164]">EMOTIONAL</motion.span>
             <motion.div variants={barIn} className="hero-bar bg-[#D9E1B0] justify-around">
-              <img src="/works/hero/phone.webp" alt="" className="hero-obj h-[128%]" />
-              <img src="/works/hero/plant.webp" alt="" className="hero-obj h-[132%]" />
+              <img src="/works/hero/c-miya-main.webp" alt="" className="hero-obj h-[138%]" />
+              <img src="/works/hero/c-babystar-cushion.webp" alt="" className="hero-obj h-[118%]" />
             </motion.div>
           </div>
-          {/* 2줄: DESIGNER + 블루 바(책) */}
+          {/* 2줄: DESIGNER + 블루 바(모루·모디) */}
           <div className="hero-row">
             <motion.span variants={revealVariants} className="hero-word text-black">DESIGNER</motion.span>
-            <motion.div variants={barIn} className="hero-bar bg-[#BDD4E6] justify-center">
-              <img src="/works/hero/book.webp" alt="" className="hero-obj h-[122%]" />
+            <motion.div variants={barIn} className="hero-bar bg-[#BDD4E6] justify-around">
+              <img src="/works/hero/c-moru-main.webp" alt="" className="hero-obj h-[140%]" />
+              <img src="/works/hero/c-modi-main.webp" alt="" className="hero-obj h-[112%]" />
             </motion.div>
           </div>
-          {/* 3줄: × AI + 핑크 바(머그) + 버터 바(구) */}
+          {/* 3줄: × AI + 핑크 바(에코백·폰케이스) + 버터 바(머그) */}
           <div className="hero-row">
             <motion.span variants={revealVariants} className="hero-word text-black">× AI.</motion.span>
-            <motion.div variants={barIn} className="hero-bar bg-[#F5D4CD] justify-center">
-              <img src="/works/hero/mug.webp" alt="" className="hero-obj h-[96%]" />
+            <motion.div variants={barIn} className="hero-bar bg-[#F5D4CD] justify-around">
+              <img src="/works/hero/c-babystar-ecobag.webp" alt="" className="hero-obj h-[128%]" />
+              <img src="/works/hero/c-moru-phonecase.webp" alt="" className="hero-obj hero-hide-m h-[112%]" />
             </motion.div>
             <motion.div variants={barIn} className="hero-bar bg-[#F6E4B4] justify-center">
-              <img src="/works/hero/ball.webp" alt="" className="hero-obj h-[82%]" />
+              <img src="/works/hero/c-babystar-mug.webp" alt="" className="hero-obj h-[104%]" />
             </motion.div>
           </div>
         </div>
