@@ -3,7 +3,7 @@ import { motion } from "motion/react";
 import { Link } from "react-router";
 import { ArrowLeft, Check, Copy } from "lucide-react";
 import { MotionCanvas } from "../components/motion/MotionCanvas";
-import { motion100, Motion100Item } from "../data/motion100";
+import { Motion100Item } from "../data/motion100";
 import { categories } from "../data/projects";
 
 // 클로드 모션그래픽 한글 프롬프트 100 중 10개를 직접 만든 결과
@@ -61,8 +61,15 @@ const Card = ({ p, index }: { p: Motion100Item; index: number }) => {
 };
 
 export const Motion100 = () => {
+  const [items, setItems] = useState<Motion100Item[] | null>(null);
+  const [fail, setFail] = useState(false);
   useEffect(() => {
     window.scrollTo(0, 0);
+    // 원문 프롬프트는 비밀번호로 잠긴 /private 폴더에서만 불러와요
+    fetch("/private/motion100.json", { credentials: "same-origin", cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((d) => setItems(Array.isArray(d.items) ? d.items : []))
+      .catch(() => setFail(true));
   }, []);
   return (
     <motion.div
@@ -71,6 +78,7 @@ export const Motion100 = () => {
       transition={{ duration: 0.6 }}
       className="pt-28 pb-20 px-6 md:px-12 max-w-7xl mx-auto text-black"
     >
+      <div className="mb-4 inline-block text-[11px] font-semibold text-white bg-black px-2.5 py-1">나만 보기 · 비공개</div><br />
       <Link to="/motion-prompt" className="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-gray-500 hover:text-[#05D920] transition-colors mb-6">
         <ArrowLeft size={12} /> Motion Prompt
       </Link>
@@ -104,7 +112,9 @@ export const Motion100 = () => {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-12 items-start">
-        {[...motion100].sort((a, b) => parseInt(a.no.slice(1)) - parseInt(b.no.slice(1))).map((p, i) => (
+        {fail && <p className="col-span-full text-zinc-500">비공개 페이지예요. 관리 비밀번호로 열어 주세요.</p>}
+        {!items && !fail && <p className="col-span-full text-zinc-400">불러오는 중…</p>}
+        {[...(items || [])].sort((a, b) => parseInt(a.no.slice(1)) - parseInt(b.no.slice(1))).map((p, i) => (
           <Card key={p.id} p={p} index={i} />
         ))}
       </div>
