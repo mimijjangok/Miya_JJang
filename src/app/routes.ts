@@ -1,5 +1,4 @@
-import React from "react";
-import { createBrowserRouter, Navigate } from "react-router";
+import { createBrowserRouter } from "react-router";
 import { Root } from "./pages/Root";
 import { Home } from "./pages/Home";
 import { About } from "./pages/About";
@@ -28,8 +27,7 @@ export const router = createBrowserRouter([
       { path: "experience-value", Component: ExperienceValue },
       { path: "contact", Component: Contact },
       { path: "motion-prompt", Component: MotionPrompt },
-      { path: "private/motion-100", Component: Motion100 },
-      { path: "motion-100", element: React.createElement(Navigate, { to: "/", replace: true }) },
+      { path: "motion-100", Component: Motion100 },
       { path: "inquiry", Component: Inquiry },
       { path: "tools", Component: Tools },
     ],
