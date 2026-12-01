@@ -25,5 +25,7 @@
   .hero-rows{gap:10px}
   .hero-row{flex-wrap:wrap;height:auto;row-gap:8px;column-gap:8px}
   .hero-word{width:100%;font-size:15vw;line-height:.82}
-  .hero-bar{height:22vw;flex-basis:40%}
+  .hero-bar{height:24vw;flex-basis:40%}
+  .hero-obj{height:104% !important}
+  .hero-hide-m{display:none}
 }
