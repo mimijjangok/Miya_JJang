@@ -1,6 +1,5 @@
 // 빌더 조쉬 「클로드 모션그래픽 한글 프롬프트 100」에서 고른 10개를 직접 만들어 본 결과
 // 원문 프롬프트는 싣지 않고, 출처 페이지로 연결해요.
-export const MOTION100_URL = "https://tuemarz.notion.site/100-401137c926d5812fa1e8c56de870617b";
 export const MOTION100_CREDIT = "빌더 조쉬 · 클로드 모션그래픽 한글 프롬프트 100";
 
 export interface Motion100Item {
