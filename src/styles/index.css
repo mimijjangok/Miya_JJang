@@ -13,3 +13,17 @@
 }
 .img-protect { -webkit-touch-callout: none; }
 @media print { .img-protect img { visibility: hidden !important; } }
+
+/* 메인 히어로: 글자 + 파스텔 바 위 오브제 */
+.hero-rows{display:flex;flex-direction:column;gap:clamp(12px,2.1vw,30px)}
+.hero-row{display:flex;align-items:stretch;gap:clamp(8px,1.5vw,22px);height:clamp(28px,7.4vw,108px)}
+.hero-word{flex:0 0 auto;display:flex;align-items:center;font-weight:900;letter-spacing:-.055em;line-height:.8;white-space:nowrap;font-size:clamp(38px,10.2vw,148px);margin-top:.02em}
+.hero-bar{flex:1 1 0;min-width:0;display:flex;align-items:flex-end;padding:0 4%}
+.hero-row .hero-bar + .hero-bar{flex-grow:.8}
+.hero-obj{display:block;width:auto;max-width:none;pointer-events:none;user-select:none}
+@media (max-width:767px){
+  .hero-rows{gap:10px}
+  .hero-row{flex-wrap:wrap;height:auto;row-gap:8px;column-gap:8px}
+  .hero-word{width:100%;font-size:15vw;line-height:.82}
+  .hero-bar{height:22vw;flex-basis:40%}
+}
