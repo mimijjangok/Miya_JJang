@@ -47,6 +47,11 @@ const staggerContainer = {
   }
 };
 
+const barIn = {
+  hidden: { opacity: 0, x: 40 },
+  show: { opacity: 1, x: 0, transition: { duration: 1, ease: [0.16, 1, 0.3, 1] } }
+};
+
 const lineReveal = {
   hidden: { scaleX: 0 },
   show: { 
@@ -65,19 +70,33 @@ export const Home = () => {
         variants={staggerContainer}
         className="mb-40"
       >
-        <div className="overflow-hidden">
-          <motion.p variants={revealVariants} className="text-[#05D920] font-semibold mb-6 tracking-[0.3em] border-l-2 border-[#05D920] pl-4 uppercase text-xs">
-           UI/UX · BRAND · AI DESIGN
-          </motion.p>
-        </div>
-        
-        <div className="overflow-hidden">
-          <motion.h1 variants={revealVariants} className="text-7xl md:text-[10rem] font-black tracking-tighter leading-[0.9] mb-12 text-black">
-            <span className="text-[#05D920]">EMOTIONAL</span><br />
-            DESIGNER<br />
-            IN THE AGE<br />
-            OF AI.
-          </motion.h1>
+        <h1 className="sr-only">Emotional designer in the age of AI</h1>
+        <div aria-hidden="true" className="hero-rows mb-12 md:mb-16">
+          {/* 1줄: EMOTIONAL + 세이지 바(휴대폰·화분) */}
+          <div className="hero-row">
+            <motion.span variants={revealVariants} className="hero-word text-[#4BA164]">EMOTIONAL</motion.span>
+            <motion.div variants={barIn} className="hero-bar bg-[#D9E1B0] justify-around">
+              <img src="/works/hero/phone.webp" alt="" className="hero-obj h-[128%]" />
+              <img src="/works/hero/plant.webp" alt="" className="hero-obj h-[132%]" />
+            </motion.div>
+          </div>
+          {/* 2줄: DESIGNER + 블루 바(책) */}
+          <div className="hero-row">
+            <motion.span variants={revealVariants} className="hero-word text-black">DESIGNER</motion.span>
+            <motion.div variants={barIn} className="hero-bar bg-[#BDD4E6] justify-center">
+              <img src="/works/hero/book.webp" alt="" className="hero-obj h-[122%]" />
+            </motion.div>
+          </div>
+          {/* 3줄: × AI + 핑크 바(머그) + 버터 바(구) */}
+          <div className="hero-row">
+            <motion.span variants={revealVariants} className="hero-word text-black">× AI.</motion.span>
+            <motion.div variants={barIn} className="hero-bar bg-[#F5D4CD] justify-center">
+              <img src="/works/hero/mug.webp" alt="" className="hero-obj h-[96%]" />
+            </motion.div>
+            <motion.div variants={barIn} className="hero-bar bg-[#F6E4B4] justify-center">
+              <img src="/works/hero/ball.webp" alt="" className="hero-obj h-[82%]" />
+            </motion.div>
+          </div>
         </div>
 
         <motion.div variants={revealVariants} className="flex flex-col md:flex-row md:items-end justify-between gap-12">
