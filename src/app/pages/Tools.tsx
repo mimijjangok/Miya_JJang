@@ -40,7 +40,7 @@ export const Tools = () => {
             TOOLS
           </h1>
           <p className="text-base md:text-lg text-zinc-500 max-w-md leading-relaxed break-keep">
-            릴스와 목업을 직접 만들 때 쓰려고 만든 도구들이에요. 누구나 무료로, 설치 없이 브라우저에서 바로 쓸 수 있어요.
+            릴스와 목업을 직접 만들 때 쓰려고 만든 도구들이에요. 설치 없이 브라우저에서 바로 쓸 수 있어요. ReelsLab은 초대받은 분만 사용할 수 있어요.
           </p>
         </div>
       </div>

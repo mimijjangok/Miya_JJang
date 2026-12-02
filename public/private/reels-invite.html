@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ReelsLab 초대 링크 만들기</title><meta name="robots" content="noindex">
+<style>body{margin:0;background:#F4F4F2;color:#111;font-family:Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif}
+main{max-width:440px;margin:0 auto;padding:40px 22px}h1{font-size:22px;letter-spacing:-.02em;margin:0 0 6px}p{color:#666;font-size:14px;line-height:1.6;margin:0 0 24px}
+label{display:block;font-size:13px;font-weight:700;margin:16px 0 6px}input,select{width:100%;box-sizing:border-box;padding:13px 14px;font-size:16px;border:1px solid #ccc;border-radius:12px;background:#fff}
+button{width:100%;margin-top:22px;padding:15px;border:0;border-radius:999px;background:#111;color:#fff;font-size:15px;font-weight:700}
+#out{display:none;margin-top:26px;padding:18px;background:#fff;border-radius:14px;border:1px solid #ddd}#link{font-size:13px;word-break:break-all;color:#333;margin:8px 0 14px}
+#out button{margin-top:0;background:#05D920;color:#111}small{color:#888;font-size:12px}</style></head><body><main>
+<h1>ReelsLab 초대 링크 만들기</h1>
+<p>링크를 받은 사람만 ReelsLab을 쓸 수 있어요. 한 번 열면 그 휴대폰·브라우저에서는 기간 동안 계속 열려요.</p>
+<form id="f"><label for="note">받는 사람 (메모용)</label><input id="note" maxlength="40" placeholder="예: 수강생 김OO">
+<label for="days">사용 기간</label><select id="days"><option value="7">7일</option><option value="30" selected>30일</option><option value="90">90일</option><option value="365">1년</option></select>
+<button type="submit">초대 링크 만들기</button></form>
+<div id="out" role="status"><b id="who"></b><div id="link"></div><button type="button" id="copy">링크 복사</button><br><small id="exp"></small></div>
+</main><script>
+var f=document.getElementById('f'),out=document.getElementById('out'),link=document.getElementById('link');
+f.addEventListener('submit',async function(e){e.preventDefault();var r=await fetch('/private/reels-invite',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({note:document.getElementById('note').value,days:document.getElementById('days').value})});var j=await r.json();if(!r.ok){alert(j.error||'만들지 못했어요');return}
+document.getElementById('who').textContent=(j.note||'초대 링크')+' · '+j.days+'일';link.textContent=j.url;document.getElementById('exp').textContent=new Date(j.exp*1000).toLocaleDateString('ko-KR')+'까지 사용할 수 있어요';out.style.display='block';document.getElementById('copy').textContent='링크 복사'});
+document.getElementById('copy').addEventListener('click',async function(){try{await navigator.clipboard.writeText(link.textContent);this.textContent='복사했어요'}catch(e){var s=getSelection(),g=document.createRange();g.selectNodeContents(link);s.removeAllRanges();s.addRange(g)}});
+</script></body></html>
