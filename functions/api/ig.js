@@ -30,6 +30,20 @@ async function graph(url, init) {
   return { ok: r.ok && !d.error, d };
 }
 
+// 같은 IP의 반복 시도를 잠시 막아요 (Cloudflare 데이터센터별 캐시에 횟수 저장)
+const RL = 'https://rate-limit.internal/';
+async function rlGet(request, name) {
+  const ip = request.headers.get('cf-connecting-ip') || 'unknown';
+  const key = new Request(RL + name + '/' + encodeURIComponent(ip));
+  let n = 0;
+  try { const r = await caches.default.match(key); if (r) n = parseInt(await r.text(), 10) || 0; } catch {}
+  return { key, n };
+}
+async function rlAdd(rl, sec) {
+  try { await caches.default.put(rl.key, new Response(String(rl.n + 1), { headers: { 'cache-control': 'max-age=' + sec } })); } catch {}
+}
+const slow = () => new Promise((r) => setTimeout(r, 600));
+
 export async function onRequestGet({ request, env }) {
   const u = new URL(request.url), step = u.searchParams.get('step');
   if (step === 'video') {
@@ -43,7 +57,9 @@ export async function onRequestGet({ request, env }) {
     return json({ ready: !!(env.IG_TOKEN && env.IG_USER_ID && env.ADMIN_PASSWORD && env.ORDER_KV) });
   }
   if (step === 'status') {
-    if (!same(request.headers.get('x-password') || '', env.ADMIN_PASSWORD || '\0')) return json({ error: 'wrong_password' }, 401);
+    const rl = await rlGet(request, 'admin');
+    if (rl.n >= 10) return json({ error: 'too_many' }, 429);
+    if (!same(request.headers.get('x-password') || '', env.ADMIN_PASSWORD || '\0')) { await rlAdd(rl, 900); await slow(); return json({ error: 'wrong_password' }, 401); }
     const id = u.searchParams.get('id') || '';
     if (!ID.test(id)) return json({ error: 'bad_request' }, 400);
     const c = cfg(env);
@@ -55,7 +71,9 @@ export async function onRequestGet({ request, env }) {
 
 export async function onRequestPost({ request, env }) {
   if (!env.IG_TOKEN || !env.IG_USER_ID || !env.ADMIN_PASSWORD || !env.ORDER_KV) return json({ error: 'not_configured' }, 503);
-  if (!same(request.headers.get('x-password') || '', env.ADMIN_PASSWORD)) return json({ error: 'wrong_password' }, 401);
+  const rl = await rlGet(request, 'admin');
+  if (rl.n >= 10) return json({ error: 'too_many' }, 429);
+  if (!same(request.headers.get('x-password') || '', env.ADMIN_PASSWORD)) { await rlAdd(rl, 900); await slow(); return json({ error: 'wrong_password' }, 401); }
   const u = new URL(request.url), step = u.searchParams.get('step'), c = cfg(env);
 
   if (step === 'upload') {

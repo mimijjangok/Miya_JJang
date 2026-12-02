@@ -62,14 +62,31 @@ const json = (obj, status = 200) =>
     headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' },
   });
 
+// 같은 IP의 반복 시도를 잠시 막아요 (Cloudflare 데이터센터별 캐시에 횟수 저장)
+const RL = 'https://rate-limit.internal/';
+async function rlGet(request, name) {
+  const ip = request.headers.get('cf-connecting-ip') || 'unknown';
+  const key = new Request(RL + name + '/' + encodeURIComponent(ip));
+  let n = 0;
+  try { const r = await caches.default.match(key); if (r) n = parseInt(await r.text(), 10) || 0; } catch {}
+  return { key, n };
+}
+async function rlAdd(rl, sec) {
+  try { await caches.default.put(rl.key, new Response(String(rl.n + 1), { headers: { 'cache-control': 'max-age=' + sec } })); } catch {}
+}
+const slow = () => new Promise((r) => setTimeout(r, 600));
+
 export async function onRequestPost({ request, env }) {
   let body = {};
   try { body = await request.json(); } catch { body = {}; }
   const d = normalize(body || {});
   if (d.hp) return json({ ok: true }); // 스팸봇(허니팟)은 조용히 성공 처리
   if (!valid(d)) return json({ ok: false, error: 'invalid' }, 400);
+  const rl = await rlGet(request, 'contact');
+  if (rl.n >= 5) return json({ ok: false, error: 'too_many' }, 429); // 같은 IP 10분에 5건까지
   try {
     await sendEmail(d, env);
+    await rlAdd(rl, 600);
     return json({ ok: true });
   } catch (e) {
     console.error('[email]', e.message);
