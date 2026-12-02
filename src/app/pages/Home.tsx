@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { ProjectCard } from '../components/ProjectCard';
+import { LineArtCard } from '../components/LineArtCard';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router';
 import { HeroLineArt } from '../components/HeroLineArt';
@@ -9,17 +9,20 @@ const projects = [
   {
     title: "Brand Identity System",
     category: "기업브랜딩 CIBI",
-    image: "https://images.unsplash.com/photo-1586830746542-19b25c53497f"
+    figure: "brand",
+    label: "브랜드 키트 선 그림: 명함, 배지, 노트, 도장 중 마우스를 올린 것이 들려요"
   },
   {
     title: "Web Platform Design",
     category: "웹 홈페이지",
-    image: "https://images.unsplash.com/photo-1761792654327-b32d0be2a96b"
+    figure: "web",
+    label: "노트북 선 그림: 마우스를 올리면 화면의 페이지·카드·버튼 층이 떠올라요"
   },
   {
     title: "Mobile User Experience",
     category: "앱 디자인 UIUX",
-    image: "https://images.unsplash.com/photo-1622212993957-6d4631a0ba8b"
+    figure: "mobile",
+    label: "폰 거치대 선 그림: 마우스를 올린 폰이 일어서고 옆 폰들이 비켜요"
   }
 ];
 
@@ -221,10 +224,11 @@ export const Home = () => {
               whileHover={{ y: -10 }}
               className="transition-transform duration-500"
             >
-              <ProjectCard 
+              <LineArtCard
                 title={project.title}
                 category={project.category}
-                image={project.image}
+                figure={project.figure}
+                label={project.label}
                 index={idx}
               />
             </motion.div>
