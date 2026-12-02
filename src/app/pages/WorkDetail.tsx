@@ -10,6 +10,14 @@ import { GoestBrandSheet } from "../components/GoestBrandSheet";
 // 3단계: 작업 상세 페이지 (/works/:cat/:item)
 // GDWEB 선정작 페이지처럼: 위 제목·주소 / 왼쪽 큰 작업 이미지 / 오른쪽 고정 정보 패널
 export const WorkDetail = () => {
+  const isOwner = (() => {
+    try {
+      const q = new URLSearchParams(window.location.search).get("owner");
+      if (q === "1") localStorage.setItem("mi3lee-owner", "1");
+      if (q === "0") localStorage.removeItem("mi3lee-owner");
+      return localStorage.getItem("mi3lee-owner") === "1";
+    } catch { return false; }
+  })();
   const { cat, item } = useParams();
   const category = getCategory(cat);
   const work = getWork(cat, item);
@@ -359,6 +367,19 @@ export const WorkDetail = () => {
               >
                 <MessageCircle size={16} /> 캐릭터 문의
               </Link>
+            )}
+            {work.slug === "reels-maker" && isOwner && (
+              <div>
+                <a
+                  href="/private/reels-invite"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 w-full bg-black text-white border border-black py-4 text-sm md:text-[15px] font-bold tracking-[0.2em] hover:bg-[#05D920] hover:text-black transition-colors"
+                >
+                  초대 링크 만들기 <ArrowUpRight size={16} />
+                </a>
+                <p className="text-[11px] text-gray-500 text-center mt-2">관리자에게만 보여요 · 관리 비밀번호로 열려요</p>
+              </div>
             )}
             {work.cta && (
               <div>
