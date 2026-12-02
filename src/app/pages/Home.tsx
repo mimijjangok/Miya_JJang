@@ -181,6 +181,15 @@ export const Home = () => {
           >
             "가장 고도화된 기술은 보이지 않는 디자인 속에 숨어있습니다."
           </motion.p>
+          {/* Hairline 선 그림: 마우스를 올리면 스와치가 펼쳐짐 (엔진: github.com/lucasmarkes/hairline, MIT) */}
+          <div className="w-full max-w-[520px] aspect-[400/330]">
+            <iframe
+              src="/hairline/swatch.html"
+              title="컬러 스와치북 선 그림: 마우스를 올린 칩이 들리고 나머지가 펼쳐져요"
+              loading="lazy"
+              className="w-full h-full border-0 bg-transparent"
+            />
+          </div>
         </motion.div>
       </motion.section>
 
