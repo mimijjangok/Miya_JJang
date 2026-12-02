@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>타로미야 · 오늘의 타로</title>
+<style>
+:root{--bg:#FFF8EE;--ink:#1A1A1A;--pink:#FF4D6D;--lav:#C8B6FF}
+*{box-sizing:border-box;margin:0}
+body{background:#efe6da;font-family:"Pretendard","Noto Sans KR","Noto Sans CJK KR",system-ui,sans-serif;color:var(--ink);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.phone{width:390px;height:844px;background:var(--bg);border:10px solid var(--ink);border-radius:52px;position:relative;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.18)}
+.phone:before{content:"";position:absolute;inset:0;background:linear-gradient(#f1e6d6 1px,transparent 1px) 0 0/100% 28px;opacity:.6;pointer-events:none}
+.phone:after{content:"";position:absolute;left:34px;top:0;bottom:0;width:1.5px;background:var(--pink);opacity:.3;pointer-events:none}
+.scr{position:relative;height:100%;display:flex;flex-direction:column;padding:54px 20px 0 46px}
+.hd{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:2px;font-weight:600}
+.hd b{color:var(--pink)}
+h1{font-family:Gaegu,"Noto Serif KR","Noto Serif CJK KR",serif;font-weight:900;font-size:34px;margin-top:14px;position:relative;display:inline-block}
+h1:after{content:"";position:absolute;left:-6px;right:-6px;bottom:4px;height:12px;background:var(--lav);opacity:.5;z-index:-1;transform:rotate(-1deg)}
+.miya{display:flex;gap:10px;align-items:flex-end;margin-top:12px}
+.miya svg{flex:none}
+.say{background:#fff;border:2px solid var(--ink);border-radius:18px 18px 18px 4px;padding:10px 14px;font-size:14px;line-height:1.5;word-break:keep-all}
+.say b{color:var(--pink)}
+.fan{position:relative;height:236px;margin-top:4px;z-index:2}
+.c{position:absolute;bottom:34px;left:50%;width:94px;height:150px;margin-left:-47px;perspective:800px;cursor:pointer;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.c .in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+.c.open .in{transform:rotateY(180deg)}
+.f,.b{position:absolute;inset:0;border:2.5px solid var(--ink);border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.b{background:var(--ink);box-shadow:5px 5px 0 var(--pink);display:flex;align-items:center;justify-content:center}
+.b:before{content:"";position:absolute;inset:8px;border:1.5px solid var(--pink);border-radius:9px}
+.b span{color:var(--pink);font-size:40px}
+.b i{position:absolute;bottom:14px;font-style:normal;font-size:8px;letter-spacing:3px;color:var(--lav);font-weight:700}
+.f{background:#fff;transform:rotateY(180deg);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:8px 4px;box-shadow:5px 5px 0 var(--pink)}
+.f .n{font-family:"Noto Serif KR","Noto Serif CJK KR",serif;font-weight:900;font-size:13px}
+.f .nm{font-size:11px;font-weight:700;border-top:1.5px solid var(--ink);width:100%;text-align:center;padding-top:4px}
+.tag{position:absolute;top:-30px;left:50%;transform:translateX(-50%);background:var(--pink);color:#fff;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;white-space:nowrap}
+.c:hover:not(.open){transform:var(--t) translateY(-10px)!important}
+.res{flex:1;background:#fff;border:2px solid var(--ink);border-radius:22px 22px 0 0;margin:0 -20px 0 -26px;padding:18px 22px 90px;overflow:auto;transition:transform .5s;transform:translateY(0)}
+.res .ph{color:#999;font-size:14px;text-align:center;margin-top:16px;line-height:1.7}
+.row{display:flex;gap:12px;padding:12px 0;border-bottom:1.5px dashed #e3d6c4;animation:up .5s both}
+.row:last-child{border:0}
+.row .k{flex:none;width:56px}
+.row .k em{display:inline-block;font-style:normal;background:var(--pink);color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:12px}
+.row .k s{display:block;text-decoration:none;color:var(--pink);font-size:10px;letter-spacing:1px;margin-top:4px}
+.row p{font-size:14px;line-height:1.55;word-break:keep-all}
+.row p b{display:block;font-size:12px;color:#888;font-weight:600;margin-bottom:2px}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}
+.qt{margin-top:14px;background:var(--bg);border:2px solid var(--ink);border-radius:18px;box-shadow:4px 4px 0 var(--pink);padding:16px;text-align:center;animation:up .6s both}.qt em{font-style:normal;color:var(--pink);font-size:11px;font-weight:700;letter-spacing:2px}.qt div{font-family:Gaegu,'Noto Serif KR','Noto Serif CJK KR',serif;font-weight:900;font-size:24px;line-height:1.35;margin-top:6px}.qt small{display:block;font-size:11px;color:#888;margin-top:6px}
+.btn{display:block;width:100%;margin-top:14px;border:2px solid var(--ink);background:var(--pink);color:#fff;font-weight:700;font-size:15px;padding:12px;border-radius:14px;box-shadow:3px 3px 0 var(--ink);cursor:pointer;font-family:inherit}
+.btn.ghost{background:#fff;color:var(--ink)}
+.tab{position:absolute;left:0;right:0;bottom:0;height:74px;background:var(--bg);border-top:2px solid var(--ink);display:flex;justify-content:space-around;align-items:center;padding-bottom:10px;z-index:3}
+.tab div{font-size:11px;font-weight:600;text-align:center;color:#999}
+.tab div span{display:block;font-size:20px;margin-bottom:2px;filter:grayscale(1);opacity:.6}
+.tab .on{color:var(--pink)}.tab .on span{filter:none;opacity:1}
+.stk{position:absolute;font-size:22px;pointer-events:none}
+.res:after{content:'재미로 보는 타로예요';display:block;text-align:center;font-size:10px;color:#aaa;margin-top:14px}.x{position:absolute;bottom:80px;left:0;right:0;text-align:center;font-size:10px;color:#aaa;z-index:2}
+
+.res{overflow-y:auto;min-height:0;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--pink) transparent;padding-bottom:110px}
+.res::-webkit-scrollbar{width:4px}.res::-webkit-scrollbar-thumb{background:var(--pink);border-radius:4px}
+.more{position:absolute;left:0;right:0;bottom:74px;height:56px;background:linear-gradient(rgba(255,255,255,0),#fff 70%);z-index:2;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font-size:11px;font-weight:700;color:var(--pink);pointer-events:none;opacity:0;transition:opacity .3s}
+.more.on{opacity:1}
+.tab{padding-bottom:calc(10px + env(safe-area-inset-bottom));height:calc(74px + env(safe-area-inset-bottom))}
+@media (max-width:500px){
+ body{padding:0;background:var(--bg);display:block}
+ .phone{width:100%;height:100vh;height:100dvh;border:0;border-radius:0;box-shadow:none}
+ .scr{padding-top:calc(20px + env(safe-area-inset-top))}
+ .more{bottom:calc(74px + env(safe-area-inset-bottom))}
+}
+.phone.done .fan{height:150px;transition:height .5s}.phone.done .c{width:70px;height:112px;margin-left:-35px;bottom:24px}.phone.done .f .n{font-size:10px}.phone.done .f svg{width:44px}.phone.done .f .nm{font-size:9px}
+.res{position:relative}
+</style><meta name="description" content="고양이 점술사 미야가 뽑아주는 오늘의 타로 · 총운·금전운·일운·관계운 4장과 오늘의 한마디">
+<meta property="og:type" content="website"><meta property="og:site_name" content="MI3 PLAY">
+<meta property="og:title" content="타로미야 · 오늘의 타로">
+<meta property="og:description" content="카드 4장 뒤집고 오늘의 한마디 받기 · 재미로 보는 타로">
+<meta property="og:url" content="https://mi3lee.pages.dev/taromiya/today/">
+<meta property="og:image" content="https://mi3lee.pages.dev/taromiya/today/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/taromiya/icon.png"><link rel="apple-touch-icon" href="/taromiya/icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&display=swap" rel="stylesheet">
+</head><body>
+<div class="phone"><div class="scr">
+  <div class="hd"><a href="/play/" style="color:inherit;text-decoration:none">← MI3 PLAY</a><span id="dt"></span></div>
+  <h1>오늘의 타로</h1>
+  <div class="stk" style="right:24px;top:96px;transform:rotate(14deg)">✨</div>
+  <div class="miya">
+    <svg width="64" viewBox="0 0 200 200"><path d="M100 18 L132 70 L68 70 Z" fill="#1A1A1A"/><circle cx="100" cy="22" r="7" fill="#FF4D6D"/><ellipse cx="100" cy="72" rx="58" ry="8" fill="#1A1A1A"/><path d="M52 92 L60 66 L78 84 Z M148 92 L140 66 L122 84 Z" fill="#1A1A1A"/><ellipse cx="100" cy="120" rx="54" ry="48" fill="#1A1A1A"/><ellipse cx="80" cy="116" rx="9" ry="12" fill="#FFF8EE"/><ellipse cx="120" cy="116" rx="9" ry="12" fill="#FFF8EE"/><circle cx="82" cy="119" r="5" fill="#1A1A1A"/><circle cx="122" cy="119" r="5" fill="#1A1A1A"/><path d="M94 136 L106 136 L100 143 Z" fill="#FF4D6D"/><path d="M58 160 Q100 200 142 160 L150 196 H50 Z" fill="#1A1A1A"/></svg>
+    <div class="say" id="say">미미야, 카드 <b>4장</b> 중에 마음 가는 것부터 눌러 봐!</div>
+  </div>
+  <div class="fan" id="fan"></div>
+  <div class="res" id="res"><div class="ph">카드를 뒤집으면<br>미야가 여기에 풀이를 적어 줄게 🐾</div></div>
+  
+  <div class="more" id="more">아래로 스크롤 ↓</div><div class="tab"><div><span>📔</span>홈</div><div class="on"><span>🃏</span>오늘의 타로</div><div><span>💞</span>궁합방</div><div><span>🐱</span>마이</div></div>
+</div></div>
+<script>
+const SL=["총운","금전운","일운","관계운"];
+const ICON={
+w:(n)=>`<g>${Array.from({length:n},(_,i)=>{const x=(i-(n-1)/2)*16;return `<rect x="${x-3}" y="-40" width="6" height="80" rx="3" fill="#C9864B" stroke="#1A1A1A" stroke-width="2"/><path d="M${x+3} -20 q10 -4 13 -13 q-11 2 -13 10z" fill="#7BB37E" stroke="#1A1A1A" stroke-width="1.5"/>`}).join("")}</g>`,
+p:()=>`<circle r="32" fill="#FFD36B" stroke="#1A1A1A" stroke-width="3"/><path d="M0 -24 L14 19 L-22 -7 L22 -7 L-14 19 Z" fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linejoin="round"/>`,
+c:()=>`<path d="M-26 -30 H26 Q26 6 0 10 Q-26 6 -26 -30Z" fill="#FFD36B" stroke="#1A1A1A" stroke-width="3"/><rect x="-4" y="9" width="8" height="20" fill="#FFD36B" stroke="#1A1A1A" stroke-width="2.5"/><rect x="-20" y="28" width="40" height="8" rx="3" fill="#FFD36B" stroke="#1A1A1A" stroke-width="2.5"/><circle cy="-12" r="5" fill="#FF4D6D"/>`,
+s:()=>`<path d="M0 -42 L6 20 L-6 20Z" fill="#dfe6ee" stroke="#1A1A1A" stroke-width="2.5"/><rect x="-18" y="18" width="36" height="7" rx="3" fill="#C8B6FF" stroke="#1A1A1A" stroke-width="2"/><rect x="-4" y="25" width="8" height="16" fill="#1A1A1A"/>`,
+star:()=>`<path d="M0 -36 l10 22 l24 3 l-18 16 l5 24 l-21 -12 l-21 12 l5 -24 l-18 -16 l24 -3z" fill="#FFD36B" stroke="#1A1A1A" stroke-width="3"/>`,
+sun:()=>`${Array.from({length:12},(_,i)=>`<line x1="0" y1="-26" x2="0" y2="-40" stroke="#FF4D6D" stroke-width="4" stroke-linecap="round" transform="rotate(${i*30})"/>`).join("")}<circle r="22" fill="#FFD36B" stroke="#1A1A1A" stroke-width="3"/>`,
+moon:()=>`<path d="M10 -34 A34 34 0 1 0 10 34 A26 26 0 1 1 10 -34Z" fill="#C8B6FF" stroke="#1A1A1A" stroke-width="3"/>`,
+crown:()=>`<path d="M-30 6 L-24 -22 L-10 -6 L0 -30 L10 -6 L24 -22 L30 6Z" fill="#FF4D6D" stroke="#1A1A1A" stroke-width="3" stroke-linejoin="round"/><circle r="16" cy="24" fill="#FFD36B" stroke="#1A1A1A" stroke-width="3"/>`
+};
+// [표기, 이름, 그림, 총운/금전/일/관계별 한 줄, 별점]
+const DECK=[
+["IV","완드 4",()=>ICON.w(4),"흩어진 일들이 드디어 자리 잡는 날이야. 어제 해 둔 게 오늘 빛나!",4],
+["QUEEN","펜타클 퀸",()=>ICON.crown(),"오늘은 깎아주지 마! 네 가치는 네가 지키는 거야.",5],
+["ACE","완드 에이스",()=>ICON.w(1),"다 하려고 하지 말고 딱 하나만 불붙여. 그게 성공이야!",3],
+["PAGE","컵 페이지",()=>ICON.c(),"오랜만에 연락 오는 사람이 반가운 소식 들고 올지도?",4],
+["XVII","별",()=>ICON.star(),"조금 지쳤어도 괜찮아. 오늘은 희망 쪽으로 한 발짝!",5],
+["XIX","태양",()=>ICON.sun(),"뭘 해도 밝게 풀리는 날! 웃는 얼굴이 행운 부적이야.",5],
+["XVIII","달",()=>ICON.moon(),"애매한 건 오늘 결정하지 마. 하루만 더 지켜보자.",2],
+["ACE","펜타클 에이스",()=>ICON.p(),"작지만 확실한 기회가 들어와. 놓치지 말고 잡아!",4],
+["II","컵 2",()=>`<g transform="translate(-16 0) scale(.7)">${ICON.c()}</g><g transform="translate(16 0) scale(.7)">${ICON.c()}</g>`,"마음이 통하는 사람이랑 대화가 술술 풀리는 날이야.",4],
+["III","소드 3",()=>`<g transform="rotate(-25)">${ICON.s()}</g><g>${ICON.s()}</g><g transform="rotate(25)">${ICON.s()}</g>`,"말 한마디에 서운할 수 있어. 오늘은 한 번 더 부드럽게!",2],
+["VIII","펜타클 8",()=>ICON.p(),"꾸준히 하던 게 실력이 되는 날. 묵묵히 계속하자.",3],
+["KNIGHT","컵 기사",()=>ICON.c(),"설레는 제안이 올 수 있어. 마음 가는 대로 가 봐!",4]];
+const more=document.getElementById("more");const fan=document.getElementById("fan"),res=document.getElementById("res"),say=document.getElementById("say");
+const d=new Date();document.getElementById("dt").textContent=`${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,"0")}.${String(d.getDate()).padStart(2,"0")}`;
+let draw=[],opened=0;
+function deal(seed){
+  const idx=[...DECK.keys()];let s=seed;
+  for(let i=idx.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]];}
+  draw=idx.slice(0,4);opened=0;document.querySelector('.phone').classList.remove('done');fan.innerHTML="";
+  res.innerHTML='<div class="ph">카드를 뒤집으면<br>미야가 여기에 풀이를 적어 줄게 🐾</div>';
+  say.innerHTML='미미야, 카드 <b>4장</b> 중에 마음 가는 것부터 눌러 봐!';
+  draw.forEach((k,i)=>{
+    const [n,nm,ic]=DECK[k];const rot=(i-1.5)*14, x=(i-1.5)*58, y=Math.abs(i-1.5)*12;
+    const el=document.createElement("div");el.className="c";const t=`translate(${x}px,${y}px) rotate(${rot}deg)`;
+    el.style.transform=t;el.style.setProperty("--t",t);
+    el.innerHTML=`<div class="in"><div class="b"><span>★</span><i>TAROMIYA</i></div><div class="f"><div class="n">${n}</div><svg viewBox="-50 -50 100 100" width="64">${ic()}</svg><div class="nm">${nm}</div></div></div>`;
+    el.onclick=()=>flip(el,i);fan.appendChild(el);
+  });
+}
+function flip(el,i){
+  if(el.classList.contains("open"))return;
+  el.classList.add("open");el.insertAdjacentHTML("beforeend",`<div class="tag">${SL[opened]}</div>`);
+  const [n,nm,,txt,st]=DECK[draw[i]];
+  if(opened===0)res.innerHTML="";
+  res.insertAdjacentHTML("beforeend",`<div class="row"><div class="k"><em>${SL[opened]}</em><s>${"★".repeat(st)}${"☆".repeat(5-st)}</s></div><p><b>${nm}</b>${txt}</p></div>`);
+  opened++;
+  const lines=["오, 좋은 카드야! 다음 것도 눌러 봐 ✨","재밌는데? 두 장 남았어!","마지막 한 장만 남았어 🐾",""];
+  if(opened<4)say.innerHTML=lines[opened-1];
+  else{document.querySelector('.phone').classList.add('done');say.innerHTML='다 뒤집었네! 마지막으로 <b>오늘의 한마디</b> 줄게 💜';
+    res.insertAdjacentHTML("beforeend",`<div class="qt"><em>오늘의 한마디</em><div>“오늘의 나는<br>할인 안 해.”</div><small>점술사 미야가 보냄 🐾</small></div><button class="btn" onclick="say.innerHTML='저장 완료! (시안용 버튼이에요) 📔'">오늘의 타로 다이어리에 저장</button><button class="btn ghost" onclick="deal(Date.now()%233280)">다시 섞기</button>`);}
+}
+function hint(){more.classList.toggle('on',res.scrollHeight-res.scrollTop-res.clientHeight>40)}
+res.addEventListener('scroll',hint);
+new MutationObserver(()=>{setTimeout(()=>{const el=res.querySelector('.qt')||res.lastElementChild;res.scrollTo({top:Math.max(0,el.offsetTop-12),behavior:'smooth'});setTimeout(hint,600)},60)}).observe(res,{childList:true});
+deal(d.getFullYear()*1000+d.getMonth()*40+d.getDate());
+</script>
+</body></html>
