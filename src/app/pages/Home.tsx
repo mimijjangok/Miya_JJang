@@ -4,25 +4,35 @@ import { LineArtCard } from '../components/LineArtCard';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router';
 import { HeroLineArt } from '../components/HeroLineArt';
+import { works } from '../data/projects';
 
 const projects = [
   {
     title: "Brand Identity System",
     category: "기업브랜딩 CIBI",
     figure: "brand",
+    desc: "로고·CI부터 가이드라인까지, 브랜드를 하나의 언어로 정리합니다.",
+    to: "/works/brand-identity",
+    count: works.filter((w) => w.category === "brand-identity").length,
     label: "브랜드 키트 선 그림: 명함, 배지, 노트, 도장 중 마우스를 올린 것이 들려요"
   },
   {
     title: "Web Platform Design",
-    category: "웹 홈페이지",
+    category: "웹 · 앱 UIUX",
     figure: "web",
+    desc: "정보 구조와 화면 설계로 쓰기 쉬운 웹과 앱 경험을 만듭니다.",
+    to: "/works/web-platform",
+    count: works.filter((w) => w.category === "web-platform").length,
     label: "노트북 선 그림: 마우스를 올리면 화면의 페이지·카드·버튼 층이 떠올라요"
   },
   {
-    title: "Mobile User Experience",
-    category: "앱 디자인 UIUX",
-    figure: "mobile",
-    label: "폰 거치대 선 그림: 마우스를 올린 폰이 일어서고 옆 폰들이 비켜요"
+    title: "Character Design",
+    category: "캐릭터",
+    figure: "character",
+    desc: "MODUVA 캐릭터 가족을 기획하고 굿즈와 웹까지 이어지게 디자인합니다.",
+    to: "/works/character",
+    count: works.filter((w) => w.category === "character").length,
+    label: "캐릭터 아크릴 스탠드 선 그림: 마우스를 올린 캐릭터가 폴짝 뛰어올라요"
   }
 ];
 
@@ -221,14 +231,16 @@ export const Home = () => {
             <motion.div 
               key={idx} 
               variants={revealVariants}
-              whileHover={{ y: -10 }}
-              className="transition-transform duration-500"
+              className="h-full"
             >
               <LineArtCard
                 title={project.title}
                 category={project.category}
                 figure={project.figure}
                 label={project.label}
+                desc={project.desc}
+                count={project.count}
+                to={project.to}
                 index={idx}
               />
             </motion.div>

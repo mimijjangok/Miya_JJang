@@ -30,9 +30,10 @@ interface Props {
   name: string;
   label: string;
   className?: string;
+  autoplay?: boolean; // 화면에 들어오면 보이지 않는 손이 그림을 한 바퀴씩 훑어요 (실제 손이 오면 비켜 줌)
 }
 
-export const HairlineFigure = ({ name, label, className }: Props) => {
+export const HairlineFigure = ({ name, label, className, autoplay }: Props) => {
   const stageRef = useRef<HTMLDivElement>(null);
   const readRef = useRef<HTMLSpanElement>(null);
 
@@ -40,6 +41,8 @@ export const HairlineFigure = ({ name, label, className }: Props) => {
     let handle: { destroy: () => void } | null = null;
     let svg: Element | null = null;
     let gone = false;
+    let io: IntersectionObserver | null = null;
+    let playing: { stop: () => void } | null = null;
     window.__hlFigures ??= {};
     window.hairline ??= (figure: any) => { window.__hlFigures![figure.name] = figure; };
 
@@ -57,14 +60,23 @@ export const HairlineFigure = ({ name, label, className }: Props) => {
         get textContent() { return readRef.current?.textContent ?? ''; },
       };
       handle = fig.mount({ stage, svg, read }, fig.range[1]);
+      if (autoplay && 'IntersectionObserver' in window) {
+        io = new IntersectionObserver(([e]) => {
+          if (e.isIntersecting && !playing) playing = HL.tour(stage, fig.tour || HL.LAP);
+          else if (!e.isIntersecting && playing) { playing.stop(); playing = null; }
+        }, { threshold: 0.5 });
+        io.observe(stage);
+      }
     })();
 
     return () => {
       gone = true;
+      io?.disconnect();
+      playing?.stop();
       handle?.destroy();
       svg?.remove();
     };
-  }, [name]);
+  }, [name, autoplay]);
 
   return (
     <div className={`relative ${className ?? ''}`}>
