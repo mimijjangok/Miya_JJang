@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ReelsLab · 무료로 만드는 숏폼 릴스</title>
-<meta name="description" content="사진과 텍스트로 9:16 릴스 영상을 쉽게 제작하세요. 템플릿 7종, 무료 음악 13곡, 1080×1920 고화질 다운로드.">
+<meta name="description" content="사진과 텍스트로 9:16 릴스 영상을 쉽게 제작하세요. 템플릿 11종, 무료 음악 13곡, 1080×1920 고화질 다운로드.">
 <meta property="og:title" content="ReelsLab · 무료로 만드는 숏폼 릴스">
 <meta property="og:description" content="사진과 텍스트로 9:16 릴스 영상을 쉽게 제작하세요.">
 <meta property="og:url" content="https://mi3lee.pages.dev/reels-maker/">
@@ -201,7 +201,7 @@ footer a{color:var(--ink);font-weight:600}
 </div>
 <div class="wrap"><div class="feats">
  <div class="feat"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>무료 사용<small>가입 없이 바로</small></div>
- <div class="feat"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18M17 3v18M3 8h4M3 16h4M17 8h4M17 16h4"/></svg>다양한 템플릿<small>7종 · 음악 13곡</small></div>
+ <div class="feat"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18M17 3v18M3 8h4M3 16h4M17 8h4M17 16h4"/></svg>다양한 템플릿<small>11종 · 음악 13곡</small></div>
  <div class="feat"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>9:16 최적화<small>인스타 가림 영역 표시</small></div>
  <div class="feat"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>고화질 다운로드<small>1080×1920 MP4</small></div>
 </div></div></section>
@@ -214,7 +214,7 @@ footer a{color:var(--ink);font-weight:600}
 <section class="sec" id="guide"><div class="wrap">
  <div class="sec-h"><h2>이렇게 만들어요</h2></div>
  <div class="steps">
-  <div class="step"><b>템플릿 고르기</b><p>명대사, 오늘의 추천, 추천 음악, 추천 책, TOP 3, 무드, 케미 중에서 골라요.</p></div>
+  <div class="step"><b>템플릿 고르기</b><p>명대사, 오늘의 추천, 추천 음악·책, TOP 3, 비포·애프터, 꿀팁, 질문 답변, 하루 기록 등 11종에서 골라요.</p></div>
   <div class="step"><b>사진과 글 바꾸기</b><p>내 사진을 넣고 문구를 고친 뒤, 음악을 고르거나 내 음악을 올려요.</p></div>
   <div class="step"><b>내보내기</b><p>8~9초 영상을 MP4로 저장하고 휴대폰 사진 앱으로 바로 공유해요.</p></div>
  </div>
@@ -503,6 +503,80 @@ const TPL=[
   c.fillStyle='#7A6A5A';c.font=`500 34px "IBM Plex Sans KR",sans-serif`;c.fillText(F.author,110+tw+18,1462);
   c.fillStyle='#C9553F';c.font=`500 32px "IBM Plex Sans KR",sans-serif`;c.fillText(F.tags,110,1516);c.globalAlpha=1;
   c.fillStyle=`rgba(241,233,218,${prog(t,7.5,8)})`;c.fillRect(0,0,W,H);
+ }},
+{id:'ba',name:{ko:'비포 · 애프터',en:'Before / After'},dur:8,photos:2,
+ fields:[{k:'title',lab:{ko:'제목',en:'Title'},def:{ko:'셀프 인테리어 7일',en:'7-day room makeover'},max:20},
+  {k:'b',lab:{ko:'전 라벨',en:'Before label'},def:{ko:'BEFORE',en:'BEFORE'},max:10},
+  {k:'a',lab:{ko:'후 라벨',en:'After label'},def:{ko:'AFTER',en:'AFTER'},max:10}],
+ draw(c,t,P,F){
+  cover(c,P[0],0,0,W,H,1.04+.03*(t/8));
+  const k=inout(prog(t,2.2,4)),x=W*k;
+  if(k>0){c.save();c.beginPath();c.rect(0,0,x,H);c.clip();cover(c,P[1],0,0,W,H,1.06-.03*(t/8));c.restore()}
+  if(k>0&&k<1){c.fillStyle='#fff';c.fillRect(x-4,0,8,H);c.beginPath();c.arc(x,H/2,44,0,7);c.fill();
+   c.fillStyle='#FF6B5B';c.beginPath();c.moveTo(x-20,H/2);c.lineTo(x-6,H/2-14);c.lineTo(x-6,H/2+14);c.fill();c.beginPath();c.moveTo(x+20,H/2);c.lineTo(x+6,H/2-14);c.lineTo(x+6,H/2+14);c.fill()}
+  const g=c.createLinearGradient(0,0,0,520);g.addColorStop(0,'rgba(0,0,0,.5)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,W,520);
+  c.textAlign='center';c.textBaseline='alphabetic';c.globalAlpha=ease(prog(t,.2,.9));c.fillStyle='#fff';c.font=`900 84px "IBM Plex Sans KR",sans-serif`;c.fillText(F.title,W/2,300);c.globalAlpha=1;
+  const chip=(txt,cx,col,al)=>{if(al<=0)return;c.globalAlpha=al;c.font=`700 40px "IBM Plex Sans KR",sans-serif`;const tw=c.measureText(txt).width;c.fillStyle=col;rr(c,cx-tw/2-34,1500,tw+68,78,39);c.fill();c.fillStyle='#fff';c.fillText(txt,cx,1553);c.globalAlpha=1};
+  chip(F.b,W*.27,'rgba(20,20,20,.78)',ease(prog(t,.6,1.2))*(1-prog(t,3.4,4)));
+  chip(F.a,W*.73,'#FF6B5B',ease(prog(t,3.6,4.3)));
+  if(t>4.4){c.globalAlpha=ease(prog(t,4.6,5.4));chip(F.b,W*.27,'rgba(20,20,20,.78)',1);c.globalAlpha=1}
+ }},
+{id:'tips',name:{ko:'꿀팁 3가지',en:'3 tips'},dur:9,photos:1,
+ fields:[{k:'title',lab:{ko:'제목',en:'Title'},def:{ko:'릴스 조회수 올리는 법',en:'How to grow your reels'},max:18},
+  {k:'a',lab:{ko:'팁 1',en:'Tip 1'},def:{ko:'첫 1초에 결론부터',en:'Lead with the payoff'},max:20},
+  {k:'b',lab:{ko:'팁 2',en:'Tip 2'},def:{ko:'자막은 크고 짧게',en:'Big, short captions'},max:20},
+  {k:'c',lab:{ko:'팁 3',en:'Tip 3'},def:{ko:'끝에 저장 유도 한 줄',en:'End with a save prompt'},max:20},
+  {k:'tag',lab:{ko:'맨 위 작은 글',en:'Small top label'},def:{ko:'저장해 두세요',en:'Save this'},max:12}],
+ draw(c,t,P,F){
+  cover(c,P[0],0,0,W,H,1.1+.04*(t/9));c.fillStyle='rgba(15,15,20,.42)';c.fillRect(0,0,W,H);
+  c.textAlign='left';c.textBaseline='alphabetic';
+  c.globalAlpha=ease(prog(t,0,.6));c.font=`700 36px "IBM Plex Sans KR",sans-serif`;const lw=c.measureText(F.tag).width;c.fillStyle='#FF6B5B';rr(c,90,250,lw+56,64,32);c.fill();c.fillStyle='#fff';c.fillText(F.tag,118,295);
+  c.font=`900 96px "IBM Plex Sans KR",sans-serif`;wrap(c,F.title,900).slice(0,2).forEach((l,i)=>c.fillText(l,90,440+i*112));c.globalAlpha=1;
+  const items=[F.a,F.b,F.c];
+  items.forEach((it,i)=>{const s=1.4+i*1.6,a=ease(prog(t,s,s+.6));if(a<=0)return;const y=780+i*230;
+   c.globalAlpha=a;c.fillStyle='#fff';rr(c,90-(1-a)*60,y,900,190,32);c.fill();
+   c.fillStyle='#FF6B5B';c.beginPath();c.arc(185-(1-a)*60,y+95,48,0,7);c.fill();
+   const ck=prog(t,s+.4,s+.9);c.strokeStyle='#fff';c.lineWidth=10;c.lineCap='round';c.lineJoin='round';c.beginPath();
+   const x0=165-(1-a)*60,y0=y+97;c.moveTo(x0,y0);if(ck<.4)c.lineTo(x0+16*ck/.4,y0+16*ck/.4);else{c.lineTo(x0+16,y0+16);c.lineTo(x0+16+26*(ck-.4)/.6,y0+16-36*(ck-.4)/.6)}c.stroke();
+   c.fillStyle='#1A1A1A';c.font=`800 56px "IBM Plex Sans KR",sans-serif`;c.fillText(wrap(c,it,640)[0],270-(1-a)*60,y+114);c.globalAlpha=1});
+  c.fillStyle=`rgba(0,0,0,${prog(t,8.5,9)})`;c.fillRect(0,0,W,H);
+ }},
+{id:'qa',name:{ko:'질문 답변',en:'Q & A'},dur:8,photos:1,
+ fields:[{k:'q',lab:{ko:'받은 질문',en:'Question'},def:{ko:'디자인 독학, 어디서부터 시작해요?',en:'Where do I start learning design?'},max:40,area:1},
+  {k:'a',lab:{ko:'내 답',en:'Answer'},def:{ko:'좋아하는 화면 하나를\n그대로 따라 그려 보세요.',en:'Pick one screen you love\nand copy it pixel by pixel.'},max:70,area:1},
+  {k:'who',lab:{ko:'질문 제목',en:'Sticker title'},def:{ko:'무엇이든 물어보세요',en:'Ask me anything'},max:14}],
+ draw(c,t,P,F){
+  cover(c,P[0],0,0,W,H,1.08+.04*(t/8));c.fillStyle='rgba(0,0,0,.3)';c.fillRect(0,0,W,H);
+  const a=prog(t,.2,.9),sc=a<1?.7+.3*ease(a)+Math.sin(a*Math.PI)*.06:1;
+  c.save();c.translate(W/2,560);c.scale(sc,sc);c.globalAlpha=clamp(a*2);
+  c.font=`700 52px "IBM Plex Sans KR",sans-serif`;const ql=wrap(c,F.q,700).slice(0,3),bh=150+ql.length*72;
+  c.shadowColor='rgba(0,0,0,.25)';c.shadowBlur=40;c.fillStyle='#fff';rr(c,-420,-bh/2,840,bh,44);c.fill();c.shadowBlur=0;
+  c.fillStyle='#FF6B5B';rr(c,-420,-bh/2,840,104,44);c.fill();c.fillRect(-420,-bh/2+60,840,44);
+  c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';c.font=`700 40px "IBM Plex Sans KR",sans-serif`;c.fillText(F.who,0,-bh/2+54);
+  c.fillStyle='#1A1A1A';c.font=`700 52px "IBM Plex Sans KR",sans-serif`;ql.forEach((l,i)=>c.fillText(l,0,-bh/2+150+i*72));c.restore();c.globalAlpha=1;
+  c.textAlign='left';c.textBaseline='alphabetic';c.font=`800 64px "IBM Plex Sans KR",sans-serif`;
+  const lines=wrap(c,F.a,880).slice(0,4);let shown=Math.floor(prog(t,1.8,4.8)*F.a.replace(/\n/g,'').length);
+  if(t>1.6){c.globalAlpha=ease(prog(t,1.4,1.8));c.fillStyle='#FF6B5B';c.font=`900 120px "IBM Plex Sans KR",sans-serif`;c.fillText('A.',90,1040);c.globalAlpha=1}
+  c.font=`800 64px "IBM Plex Sans KR",sans-serif`;c.fillStyle='#fff';c.shadowColor='rgba(0,0,0,.5)';c.shadowBlur=16;
+  lines.forEach((ln,i)=>{const s=ln.slice(0,Math.max(0,shown));shown-=ln.length;c.fillText(s,90,1170+i*92)});c.shadowBlur=0;
+ }},
+{id:'vlog',name:{ko:'하루 기록',en:'Day vlog'},dur:9,photos:3,
+ fields:[{k:'date',lab:{ko:'날짜',en:'Date'},def:{ko:'2026.12.02',en:'2026.12.02'},max:12},
+  {k:'t1',lab:{ko:'첫 장면',en:'Scene 1'},def:{ko:'AM 08:30 · 모닝 커피',en:'08:30 · morning coffee'},max:22},
+  {k:'t2',lab:{ko:'두 번째 장면',en:'Scene 2'},def:{ko:'PM 01:00 · 작업 시간',en:'13:00 · work time'},max:22},
+  {k:'t3',lab:{ko:'세 번째 장면',en:'Scene 3'},def:{ko:'PM 07:20 · 산책',en:'19:20 · evening walk'},max:22}],
+ draw(c,t,P,F){
+  const seg=Math.min(2,Math.floor(t/3)),lt=t-seg*3,caps=[F.t1,F.t2,F.t3];
+  c.fillStyle='#F6F1E9';c.fillRect(0,0,W,H);
+  const k=ease(prog(lt,0,.5)),rot=[-.035,.03,-.02][seg];
+  c.save();c.translate(W/2,860+(1-k)*60);c.rotate(rot*k);c.shadowColor='rgba(60,40,20,.25)';c.shadowBlur=40;c.shadowOffsetY=16;
+  c.fillStyle='#fff';c.fillRect(-430,-560,860,1180);c.shadowColor='transparent';cover(c,P[seg],-390,-520,780,980,1.04+.03*(lt/3));
+  c.fillStyle='#2A2420';c.textAlign='center';c.textBaseline='alphabetic';c.font=`600 46px "Gowun Batang",serif`;c.globalAlpha=ease(prog(lt,.4,1));c.fillText(caps[seg],0,560);c.restore();c.globalAlpha=1;
+  if(lt<.12&&seg>0){c.fillStyle=`rgba(255,255,255,${1-lt/.12})`;c.fillRect(0,0,W,H)}
+  c.textAlign='left';c.fillStyle='#FF6B5B';c.font=`700 40px "IBM Plex Sans KR",sans-serif`;c.fillText('DAY LOG',90,190);
+  c.fillStyle='#2A2420';c.font=`800 64px "IBM Plex Sans KR",sans-serif`;c.fillText(F.date,90,262);
+  for(let i=0;i<3;i++){c.fillStyle=i<=seg?'#FF6B5B':'rgba(42,36,32,.18)';rr(c,90+i*92,1640,76,10,5);c.fill()}
+  c.fillStyle=`rgba(246,241,233,${prog(t,8.5,9)})`;c.fillRect(0,0,W,H);
  }}
 ];
 
@@ -718,7 +792,7 @@ requestAnimationFrame(frame);
  function showPane(p){rail.querySelectorAll('.rbtn').forEach(b=>b.setAttribute('aria-selected',b.dataset.p===p));document.querySelectorAll('.pane').forEach(x=>x.hidden=x.dataset.pane!==p)}
  rail.addEventListener('click',e=>{const b=e.target.closest('.rbtn');if(b)showPane(b.dataset.p)});
  // landing gallery = real templates
- const DESC={quote:{ko:'명장면 대사를 한 글자씩',en:'Type out a famous line'},pick:{ko:'작품 추천 카드',en:'Recommendation card'},top3:{ko:'3→2→1 카운트다운',en:'3-2-1 countdown'},mood:{ko:'필름 질감 · 세로 글',en:'Film grain mood'},duo:{ko:'두 사람 화면 분할',en:'Split-screen duo'},song:{ko:'앨범 · LP · 재생 바',en:'Album, vinyl and player'},book:{ko:'책 표지 · 책 속 한 문장',en:'Cover and a favourite line'}};
+ const DESC={quote:{ko:'명장면 대사를 한 글자씩',en:'Type out a famous line'},pick:{ko:'작품 추천 카드',en:'Recommendation card'},top3:{ko:'3→2→1 카운트다운',en:'3-2-1 countdown'},mood:{ko:'필름 질감 · 세로 글',en:'Film grain mood'},duo:{ko:'두 사람 화면 분할',en:'Split-screen duo'},song:{ko:'앨범 · LP · 재생 바',en:'Album, vinyl and player'},book:{ko:'책 표지 · 책 속 한 문장',en:'Cover and a favourite line'},ba:{ko:'밀어서 보는 전후 비교',en:'Swipe before vs after'},tips:{ko:'체크되는 꿀팁 리스트',en:'Checklist of tips'},qa:{ko:'질문 스티커 · 답 타이핑',en:'Question sticker and answer'},vlog:{ko:'폴라로이드 하루 기록',en:'Polaroid day log'}};
  function drawGal(){$('gal').innerHTML=TPL.map((t,i)=>`<button type="button" class="gcard" data-i="${i}"><img src="img/${t.id}.jpg" alt="${t.name[lang]} 템플릿 예시" loading="lazy"><b>${t.name[lang]}</b><span>${DESC[t.id][lang]}</span></button>`).join('')}
  $('gal').addEventListener('click',e=>{const b=e.target.closest('.gcard');if(!b)return;tplI=+b.dataset.i;t0=performance.now();persist();drawTpls();drawPhotos();drawFields();showPane('tpl');$('editor').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
  // timeline
