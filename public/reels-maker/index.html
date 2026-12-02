@@ -586,11 +586,7 @@ try{const s=JSON.parse(localStorage.getItem('mi3-reels')||'null');if(s){tplI=s.t
 const tpl=()=>TPL[tplI];
 function F(){const o={};for(const f of tpl().fields){const v=(vals[tpl().id]||{})[f.k];o[f.k]=(v===undefined?f.def[lang]:v)||''}return o}
 /* 템플릿별 예시 사진 (Adobe Stock 무료 라이선스) — 사용자가 사진을 올리면 그걸로 바뀜 */
-<<<<<<< Updated upstream
-const DEMO_SRC={ba:['img/skin/ba-before.jpg','img/skin/ba-after.jpg'],tips:['img/skin/tips.jpg'],qa:['img/skin/qa.jpg'],vlog:['img/skin/vlog-1.jpg','img/skin/vlog-2.jpg','img/skin/vlog-3.jpg']};
-=======
 const DEMO_SRC={quote:['img/skin/quote.jpg'],pick:['img/skin/pick.jpg'],top3:['img/skin/top3-1.jpg','img/skin/top3-2.jpg','img/skin/top3-3.jpg'],mood:['img/skin/mood-1.jpg','img/skin/mood-2.jpg'],duo:['img/skin/duo-1.jpg','img/skin/duo-2.jpg'],song:['img/skin/song.jpg'],book:['img/skin/book.jpg'],ba:['img/skin/ba-before.jpg','img/skin/ba-after.jpg'],tips:['img/skin/tips.jpg'],qa:['img/skin/qa.jpg'],vlog:['img/skin/vlog-1.jpg','img/skin/vlog-2.jpg','img/skin/vlog-3.jpg']};
->>>>>>> Stashed changes
 const DEMO={};for(const k in DEMO_SRC)DEMO[k]=DEMO_SRC[k].map(src=>{const im=new Image();im.decoding='async';im.onload=()=>{im._ok=1;try{drawTpls()}catch(e){}};im.src=src;return im});
 function P(n){const out=[],d=DEMO[tpl().id]||[];for(let i=0;i<n;i++){const dm=d[i]&&d[i]._ok?d[i]:null;out.push(photos[i]||dm||SCENES[(i+tplI)%4])}return out}
 function persist(){try{localStorage.setItem('mi3-reels',JSON.stringify({tplI,vals,music}))}catch(e){}}
