@@ -413,15 +413,7 @@ export const works: Work[] = [
     images: [
       { src: "/works/ai/reels-maker-templates.jpg", alt: "ReelsLab 편집 화면 · 왼쪽 메뉴, 9:16 미리보기, 템플릿 설정, 타임라인과 내보내기" },
     ],
-    extras: [
-      {
-        title: "APP ICON",
-        desc: "붉은 낙관 안에 9:16 세로 프레임과 재생 표시를 넣은 아이콘",
-        cols: 3,
-        square: "contain",
-        images: [{ src: "/works/ai/reels-maker-icon.png", alt: "릴스 장면 만들기 아이콘", caption: "512px" }],
-      },
-    ],
+    extras: [],
   },
   {
     slug: "mockup-studio",
