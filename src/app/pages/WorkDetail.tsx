@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import { motion } from "motion/react";
 import { Link, Navigate, useParams } from "react-router";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Download, MessageCircle } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, MessageCircle } from "lucide-react";
 import { getCategory, getWork, getWorksByCategory } from "../data/projects";
 import { WorkThumb } from "../components/WorkThumb";
 import { CopyrightNotice } from "../components/CopyrightNotice";
@@ -400,14 +400,6 @@ export const WorkDetail = () => {
             >
               <ArrowLeft size={16} /> 목록으로
             </Link>
-            <a
-              href="/portfolio.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 w-full py-3 text-xs font-semibold uppercase tracking-[0.2em] text-gray-500 hover:text-black transition-colors"
-            >
-              <Download size={14} /> Portfolio PDF
-            </a>
           </div>
         </aside>
       </div>

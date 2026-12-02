@@ -84,6 +84,7 @@ export const About = () => {
             </div>
 
             <div className="flex flex-col items-start md:items-end gap-3">
+              <div className="flex flex-wrap gap-3 md:justify-end">
               <a 
                 href="/resume.pdf"
                 download="Resume_2027_MI3_Lee.pdf"
@@ -93,6 +94,16 @@ export const About = () => {
               >
                 Download Resume <Download size={14} />
               </a>
+              <a
+                href="/portfolio.pdf"
+                download="Portfolio_2027_MI3_Lee.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-3 px-8 py-4 border-2 border-black text-black hover:bg-black hover:text-white transition-all font-black uppercase text-xs tracking-widest"
+              >
+                Download Portfolio <Download size={14} />
+              </a>
+              </div>
               <p className="text-[10px] font-bold text-black/30 tracking-[0.2em] uppercase">Last Update: Feb 2026</p>
             </div>
           </div>

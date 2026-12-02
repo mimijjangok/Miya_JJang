@@ -1,6 +1,5 @@
 import React from "react";
 import { motion } from "motion/react";
-import { Download } from "lucide-react";
 import { ProjectCard } from "../components/ProjectCard";
 import { categories } from "../data/projects";
 
@@ -27,37 +26,6 @@ export const Works = () => {
           </p>
         </div>
 
-        <div className="flex items-center gap-6 mb-1">
-  {/* 이력서 다운로드 링크 */}
- <a
-    href="/resume.pdf"
-    download="Resume_2027_MI3_Lee.pdf"
-    target="_blank"
-    rel="noopener noreferrer"
-    className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em]"
-  >
-    <Download
-      size={12}
-      className="group-hover:translate-y-0.5 transition-transform"
-    />
-    Download Resume
-  </a>
-
-  {/* 포트폴리오 다운로드 링크 */}
-  <a
-    href="/portfolio.pdf"
-    download="Portfolio_2027_MI3_Lee.pdf"
-    target="_blank"
-    rel="noopener noreferrer"
-    className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em]"
-  >
-    <Download
-      size={12}
-      className="group-hover:translate-y-0.5 transition-transform"
-    />
-    Download Portfolio
-  </a>
-</div>
       </motion.div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12">
