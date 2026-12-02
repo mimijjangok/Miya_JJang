@@ -382,7 +382,6 @@ export const works: Work[] = [
     desc: "사진 몇 장과 글만 바꾸면 음악까지 들어간 9:16 릴스 영상을 만드는 웹 도구",
     thumb: "/works/ai/reels-maker-main.jpg",
     icon: "/works/ai/reels-maker-icon.png",
-    cta: { label: "ReelsLab 사용 문의", url: "https://mi3lee.pages.dev/contact", note: "초대받은 분만 사용할 수 있어요 · 사용을 원하시면 문의를 남겨 주세요" },
     info: {
       client: "자체 프로젝트 · 인스타그램 팬 계정용",
       year: "2026",

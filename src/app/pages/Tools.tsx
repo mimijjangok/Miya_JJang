@@ -4,8 +4,8 @@ import { Link } from "react-router";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { works } from "../data/projects";
 
-// 직접 만든 크리에이터 도구 모음 (릴스 콘티 보드 · 릴스 장면 만들기 · 3D 목업 스튜디오)
-const TOOL_SLUGS = ["reels-storyboard", "reels-maker", "mockup-studio"];
+// 직접 만든 크리에이터 도구 모음 (릴스 콘티 보드 · 3D 목업 스튜디오)
+const TOOL_SLUGS = ["reels-storyboard", "mockup-studio"];
 
 export const Tools = () => {
   useEffect(() => {
@@ -40,7 +40,7 @@ export const Tools = () => {
             TOOLS
           </h1>
           <p className="text-base md:text-lg text-zinc-500 max-w-md leading-relaxed break-keep">
-            릴스와 목업을 직접 만들 때 쓰려고 만든 도구들이에요. 설치 없이 브라우저에서 바로 쓸 수 있어요. ReelsLab은 초대받은 분만 사용할 수 있어요.
+            릴스와 목업을 직접 만들 때 쓰려고 만든 도구들이에요. 설치 없이 브라우저에서 바로 쓸 수 있어요.
           </p>
         </div>
       </div>
