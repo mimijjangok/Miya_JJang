@@ -254,7 +254,7 @@ export const Home = () => {
         whileInView="show"
         viewport={{ once: true, margin: "-100px" }}
         variants={staggerContainer}
-        className="mb-52 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-1 border-t border-black pt-20"
+        className="mb-52 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 border-t border-black pt-20"
       >
         {[
           { num: "01", title: "UXUI Design", desc: "단순히 예쁜 것을 넘어 사용자의 심리와 AI 데이터를 분석하여 최적화된 동선을 설계합니다." },
@@ -262,7 +262,7 @@ export const Home = () => {
           { num: "03", title: "AI Tech", desc: "최신 생성형 AI와 자동화 기술을 디자인 공정에 도입하여 압도적인 효율과 퀄리티를 구현합니다." },
           { num: "04", title: "Integration", desc: "온·오프라인을 넘나드는 심리스한 경험을 통해 브랜드의 정체성을 일상 곳곳에 각인시킵니다." }
         ].map((item, idx) => (
-          <motion.div key={idx} variants={revealVariants} className="p-8 hover:bg-black hover:text-white transition-colors duration-500 group">
+          <motion.div key={idx} variants={revealVariants} className="p-8 border border-black/15 hover:border-black hover:bg-black hover:text-white transition-colors duration-500 group">
             <span className="text-[12px] font-black tracking-[0.3em] uppercase block mb-8 group-hover:text-white transition-colors text-[#05d920]">{item.num} / Focus</span>
             <div className="space-y-6">
               <h3 className="text-2xl font-black uppercase tracking-tighter leading-none">{item.title}</h3>
