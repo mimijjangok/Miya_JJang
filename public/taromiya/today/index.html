@@ -64,6 +64,30 @@ h1:after{content:"";position:absolute;left:-6px;right:-6px;bottom:4px;height:12p
 }
 .phone.done .fan{height:150px;transition:height .5s}.phone.done .c{width:70px;height:112px;margin-left:-35px;bottom:24px}.phone.done .f .n{font-size:10px}.phone.done .f svg{width:44px}.phone.done .f .nm{font-size:9px}
 .res{position:relative}
+
+#intro{position:absolute;inset:0;z-index:10;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 28px;transition:opacity .5s,transform .5s}
+#intro:before{content:"";position:absolute;inset:0;background:linear-gradient(#f1e6d6 1px,transparent 1px) 0 0/100% 28px;opacity:.6;pointer-events:none}
+#intro.out{opacity:0;transform:scale(1.04);pointer-events:none}
+#intro>*{position:relative}
+#intro .dt{font-size:12px;letter-spacing:3px;font-weight:700}
+#intro .lg{font-family:Gaegu,"Noto Serif KR","Noto Serif CJK KR",serif;font-weight:900;font-size:56px;line-height:1;margin-top:14px}
+#intro .lg b{color:var(--pink)}
+#intro .sub{font-size:15px;line-height:1.6;margin-top:12px;word-break:keep-all}
+#intro .deck{position:relative;width:240px;height:190px;margin:26px 0 4px}
+#intro .deck i{position:absolute;left:50%;top:10px;width:96px;height:150px;margin-left:-48px;background:var(--ink);border:2.5px solid var(--ink);border-radius:14px;box-shadow:5px 5px 0 var(--pink);animation:fl 3s ease-in-out infinite}
+#intro .deck i:after{content:"★";position:absolute;inset:7px;border:1.5px solid var(--pink);border-radius:9px;color:var(--pink);font-size:34px;display:flex;align-items:center;justify-content:center;font-style:normal}
+#intro .deck i:nth-child(1){transform:translateX(-62px) rotate(-14deg);--r:-14deg;--x:-62px}
+#intro .deck i:nth-child(2){--r:0deg;--x:0px;animation-delay:.3s}
+#intro .deck i:nth-child(3){transform:translateX(62px) rotate(14deg);--r:14deg;--x:62px;animation-delay:.6s}
+@keyframes fl{0%,100%{transform:translateX(var(--x)) rotate(var(--r)) translateY(0)}50%{transform:translateX(var(--x)) rotate(var(--r)) translateY(-10px)}}
+#intro .cat{margin-top:-30px}
+#intro .btn{max-width:300px}
+#intro small{display:block;margin-top:14px;font-size:11px;color:#999}
+.c.mid{transition:transform .35s ease}
+.shuf .c{animation:sh .32s ease-in-out infinite alternate}
+.shuf .c:nth-child(odd){animation-direction:alternate-reverse}
+@keyframes sh{from{transform:translate(-34px,0) rotate(-8deg)}to{transform:translate(34px,-6px) rotate(8deg)}}
+.busy .c{pointer-events:none}
 </style><meta name="description" content="고양이 점술사 미야가 뽑아주는 오늘의 타로 · 총운·금전운·일운·관계운 4장과 오늘의 한마디">
 <meta property="og:type" content="website"><meta property="og:site_name" content="MI3 PLAY">
 <meta property="og:title" content="타로미야 · 오늘의 타로">
@@ -75,12 +99,21 @@ h1:after{content:"";position:absolute;left:-6px;right:-6px;bottom:4px;height:12p
 <link rel="icon" href="/taromiya/icon.png"><link rel="apple-touch-icon" href="/taromiya/icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&display=swap" rel="stylesheet">
 </head><body>
-<div class="phone"><div class="scr">
+<div class="phone"><div id="intro">
+  <a href="/play/" style="position:absolute;top:calc(18px + env(safe-area-inset-top));left:20px;font-size:12px;font-weight:700;letter-spacing:2px;color:inherit;text-decoration:none">← MI3 PLAY</a><div class="dt" id="idt"></div>
+  <div class="lg">타로<b>미야</b></div>
+  <div class="sub">고양이 점술사 미야가<br>오늘의 카드 4장과 <b style="color:var(--pink)">오늘의 한마디</b>를 뽑아 줄게</div>
+  <div class="deck"><i></i><i></i><i></i></div>
+  <svg class="cat" width="110" viewBox="0 0 200 200"><use href="#miya"/></svg>
+  <button class="btn" id="go">오늘의 타로 보러 가기</button>
+  <small>재미로 보는 타로예요</small>
+</div>
+<div class="scr">
   <div class="hd"><a href="/play/" style="color:inherit;text-decoration:none">← MI3 PLAY</a><span id="dt"></span></div>
   <h1>오늘의 타로</h1>
   <div class="stk" style="right:24px;top:96px;transform:rotate(14deg)">✨</div>
   <div class="miya">
-    <svg width="64" viewBox="0 0 200 200"><path d="M100 18 L132 70 L68 70 Z" fill="#1A1A1A"/><circle cx="100" cy="22" r="7" fill="#FF4D6D"/><ellipse cx="100" cy="72" rx="58" ry="8" fill="#1A1A1A"/><path d="M52 92 L60 66 L78 84 Z M148 92 L140 66 L122 84 Z" fill="#1A1A1A"/><ellipse cx="100" cy="120" rx="54" ry="48" fill="#1A1A1A"/><ellipse cx="80" cy="116" rx="9" ry="12" fill="#FFF8EE"/><ellipse cx="120" cy="116" rx="9" ry="12" fill="#FFF8EE"/><circle cx="82" cy="119" r="5" fill="#1A1A1A"/><circle cx="122" cy="119" r="5" fill="#1A1A1A"/><path d="M94 136 L106 136 L100 143 Z" fill="#FF4D6D"/><path d="M58 160 Q100 200 142 160 L150 196 H50 Z" fill="#1A1A1A"/></svg>
+    <svg width="64" viewBox="0 0 200 200"><g id="miya"><path d="M100 18 L132 70 L68 70 Z" fill="#1A1A1A"/><circle cx="100" cy="22" r="7" fill="#FF4D6D"/><ellipse cx="100" cy="72" rx="58" ry="8" fill="#1A1A1A"/><path d="M52 92 L60 66 L78 84 Z M148 92 L140 66 L122 84 Z" fill="#1A1A1A"/><ellipse cx="100" cy="120" rx="54" ry="48" fill="#1A1A1A"/><ellipse cx="80" cy="116" rx="9" ry="12" fill="#FFF8EE"/><ellipse cx="120" cy="116" rx="9" ry="12" fill="#FFF8EE"/><circle cx="82" cy="119" r="5" fill="#1A1A1A"/><circle cx="122" cy="119" r="5" fill="#1A1A1A"/><path d="M94 136 L106 136 L100 143 Z" fill="#FF4D6D"/><path d="M58 160 Q100 200 142 160 L150 196 H50 Z" fill="#1A1A1A"/></g></svg>
     <div class="say" id="say">미미야, 카드 <b>4장</b> 중에 마음 가는 것부터 눌러 봐!</div>
   </div>
   <div class="fan" id="fan"></div>
@@ -121,12 +154,12 @@ function deal(seed){
   const idx=[...DECK.keys()];let s=seed;
   for(let i=idx.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]];}
   draw=idx.slice(0,4);opened=0;document.querySelector('.phone').classList.remove('done');fan.innerHTML="";
-  res.innerHTML='<div class="ph">카드를 뒤집으면<br>미야가 여기에 풀이를 적어 줄게 🐾</div>';
+  res.innerHTML='<div class="ph">카드를 뒤집으면<br>미야가 여기에 풀이를 적어 줄게 🐾</div><button class="btn ghost" onclick="shuffle()">🔀 카드 섞기</button>';
   say.innerHTML='미미야, 카드 <b>4장</b> 중에 마음 가는 것부터 눌러 봐!';
   draw.forEach((k,i)=>{
     const [n,nm,ic]=DECK[k];const rot=(i-1.5)*14, x=(i-1.5)*58, y=Math.abs(i-1.5)*12;
     const el=document.createElement("div");el.className="c";const t=`translate(${x}px,${y}px) rotate(${rot}deg)`;
-    el.style.transform=t;el.style.setProperty("--t",t);
+    el.style.transform='translate(0,0)';el.style.setProperty("--t",t);requestAnimationFrame(()=>requestAnimationFrame(()=>{el.style.transform=t}));
     el.innerHTML=`<div class="in"><div class="b"><span>★</span><i>TAROMIYA</i></div><div class="f"><div class="n">${n}</div><svg viewBox="-50 -50 100 100" width="64">${ic()}</svg><div class="nm">${nm}</div></div></div>`;
     el.onclick=()=>flip(el,i);fan.appendChild(el);
   });
@@ -141,11 +174,21 @@ function flip(el,i){
   const lines=["오, 좋은 카드야! 다음 것도 눌러 봐 ✨","재밌는데? 두 장 남았어!","마지막 한 장만 남았어 🐾",""];
   if(opened<4)say.innerHTML=lines[opened-1];
   else{document.querySelector('.phone').classList.add('done');say.innerHTML='다 뒤집었네! 마지막으로 <b>오늘의 한마디</b> 줄게 💜';
-    res.insertAdjacentHTML("beforeend",`<div class="qt"><em>오늘의 한마디</em><div>“오늘의 나는<br>할인 안 해.”</div><small>점술사 미야가 보냄 🐾</small></div><button class="btn" onclick="say.innerHTML='저장 완료! (시안용 버튼이에요) 📔'">오늘의 타로 다이어리에 저장</button><button class="btn ghost" onclick="deal(Date.now()%233280)">다시 섞기</button>`);}
+    res.insertAdjacentHTML("beforeend",`<div class="qt"><em>오늘의 한마디</em><div>“오늘의 나는<br>할인 안 해.”</div><small>점술사 미야가 보냄 🐾</small></div><button class="btn" onclick="say.innerHTML='저장 완료! (시안용 버튼이에요) 📔'">오늘의 타로 다이어리에 저장</button><button class="btn ghost" onclick="shuffle()">다시 섞기</button>`);}
 }
 function hint(){more.classList.toggle('on',res.scrollHeight-res.scrollTop-res.clientHeight>40)}
 res.addEventListener('scroll',hint);
 new MutationObserver(()=>{setTimeout(()=>{const el=res.querySelector('.qt')||res.lastElementChild;res.scrollTo({top:Math.max(0,el.offsetTop-12),behavior:'smooth'});setTimeout(hint,600)},60)}).observe(res,{childList:true});
 deal(d.getFullYear()*1000+d.getMonth()*40+d.getDate());
+
+function shuffle(){
+  const ph=document.querySelector('.phone');ph.classList.add('busy');
+  fan.querySelectorAll('.c').forEach(c=>{c.classList.remove('open');c.style.transform='translate(0,0)';const t=c.querySelector('.tag');if(t)t.remove()});
+  say.innerHTML='섞는 중… 🔀 눈 감고 오늘 고민 하나 떠올려 봐';
+  setTimeout(()=>fan.classList.add('shuf'),350);
+  setTimeout(()=>{fan.classList.remove('shuf');deal(Math.floor(Math.random()*233280));say.innerHTML='다 섞었어! 마음 가는 카드부터 눌러 봐 ✨';setTimeout(()=>ph.classList.remove('busy'),500)},1700);
+}
+const idt=document.getElementById('idt');idt.textContent=document.getElementById('dt').textContent;
+document.getElementById('go').onclick=()=>document.getElementById('intro').classList.add('out');
 </script>
 </body></html>
