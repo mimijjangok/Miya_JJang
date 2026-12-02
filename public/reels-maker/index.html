@@ -585,7 +585,10 @@ let tplI=0,photos=[null,null,null,null],vals={},music='calm';
 try{const s=JSON.parse(localStorage.getItem('mi3-reels')||'null');if(s){tplI=s.tplI||0;vals=s.vals||{};music=s.music||'calm';if(music==='mine')music='calm'}}catch(e){}
 const tpl=()=>TPL[tplI];
 function F(){const o={};for(const f of tpl().fields){const v=(vals[tpl().id]||{})[f.k];o[f.k]=(v===undefined?f.def[lang]:v)||''}return o}
-function P(n){const out=[];for(let i=0;i<n;i++)out.push(photos[i]||SCENES[(i+tplI)%4]);return out}
+/* 템플릿별 예시 사진 (Adobe Stock 무료 라이선스) — 사용자가 사진을 올리면 그걸로 바뀜 */
+const DEMO_SRC={ba:['img/skin/ba-before.jpg','img/skin/ba-after.jpg'],tips:['img/skin/tips.jpg'],qa:['img/skin/qa.jpg'],vlog:['img/skin/vlog-1.jpg','img/skin/vlog-2.jpg','img/skin/vlog-3.jpg']};
+const DEMO={};for(const k in DEMO_SRC)DEMO[k]=DEMO_SRC[k].map(src=>{const im=new Image();im.decoding='async';im.onload=()=>{im._ok=1;try{drawTpls()}catch(e){}};im.src=src;return im});
+function P(n){const out=[],d=DEMO[tpl().id]||[];for(let i=0;i<n;i++){const dm=d[i]&&d[i]._ok?d[i]:null;out.push(photos[i]||dm||SCENES[(i+tplI)%4])}return out}
 function persist(){try{localStorage.setItem('mi3-reels',JSON.stringify({tplI,vals,music}))}catch(e){}}
 
 /* ================= preview loop ================= */
