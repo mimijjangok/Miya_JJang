@@ -62,7 +62,19 @@ export async function onRequest({ request, env, next }) {
     });
   }
 
-  if (!(await readInvite(key, cookieOf(request)))) return locked(403, 'ReelsLab은 지금 초대 링크로만 열 수 있어요.');
+  const tok = cookieOf(request);
+  const inv = await readInvite(key, tok);
+  if (!inv) return locked(403, 'ReelsLab은 지금 초대 링크로만 열 수 있어요.');
+
+  // 사용 횟수 제한: 화면(HTML)을 열 때마다 1번씩 세요. 그림·스크립트 같은 파일은 세지 않아요.
+  const isPage = request.method === 'GET' && (request.headers.get('sec-fetch-dest') === 'document' || (request.headers.get('accept') || '').includes('text/html'));
+  if (inv.u && isPage && env.ORDER_KV) {
+    const k = 'reels-use:' + tok.split('.')[1];
+    const used = parseInt((await env.ORDER_KV.get(k)) || '0', 10) || 0;
+    if (used >= inv.u) return locked(403, `이 초대 링크의 사용 횟수(${inv.u}번)를 다 썼어요.`);
+    const ttl = Math.max(60, inv.e - Math.floor(Date.now() / 1000)) + 86400;
+    await env.ORDER_KV.put(k, String(used + 1), { expirationTtl: ttl });
+  }
   const res = await next();
   const out = new Response(res.body, res);
   out.headers.set('cache-control', 'private, no-store');
