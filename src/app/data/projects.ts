@@ -407,6 +407,9 @@ export const works: Work[] = [
     ],
     copyright: "© MI3___LEE · 자체 프로젝트\n템플릿 그림·음악·코드는 Claude와 협업해 직접 만들었습니다. 배우 사진이나 드라마 장면은 들어 있지 않습니다.",
     hero: { src: "/works/ai/reels-maker-main.jpg", alt: "ReelsLab 메인 화면 · 무료로 만드는 숏폼 릴스" },
+    videos: [
+      { title: "PROMO REELS", desc: "인스타그램 홍보 릴스 · 21초 · 9:16 · 실제 템플릿 화면으로 구성, 배경음악 자체 제작", src: "/works/ai/reels-maker-promo.mp4", poster: "/works/ai/reels-maker-promo-poster.jpg" },
+    ],
     images: [
       { src: "/works/ai/reels-maker-templates.jpg", alt: "ReelsLab 편집 화면 · 왼쪽 메뉴, 9:16 미리보기, 템플릿 설정, 타임라인과 내보내기" },
     ],
