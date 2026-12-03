@@ -3,6 +3,7 @@ import { Outlet } from 'react-router';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
 import { ViewportIndicator } from '../components/ViewportIndicator';
+import { MobileBack } from '../components/MobileBack';
 import { motion, AnimatePresence } from 'motion/react';
 
 export const Root = () => {
@@ -38,6 +39,7 @@ export const Root = () => {
         </AnimatePresence>
       </main>
       <Footer />
+      <MobileBack />
     </div>
   );
 };
