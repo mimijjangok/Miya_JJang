@@ -2,6 +2,7 @@ import React from "react";
 import { motion } from "motion/react";
 import { ProjectCard } from "../components/ProjectCard";
 import { categories } from "../data/projects";
+import { Fan3D } from "../components/Fan3D";
 
 // 작업 목록은 data/projects.ts 한 곳에서 관리
 const allProjects = categories;
@@ -27,6 +28,8 @@ export const Works = () => {
         </div>
 
       </motion.div>
+
+      <Fan3D />
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12">
         {allProjects.map((project, idx) => (
