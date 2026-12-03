@@ -30,10 +30,10 @@ export const FloatingCards = ({ items, label = "Made by MI3___LEE", topLabel = "
       .fcards .space{position:absolute;inset:0;transform-style:preserve-3d}
       .fcards .fc{position:absolute;left:var(--x);top:var(--y);width:var(--w);animation:fcDepth var(--dur) linear var(--dl) infinite;will-change:transform,opacity}
       .fcards .fc:hover,.fcards .fc:focus-visible{animation-play-state:paused}
-      .fcards .in{display:flex;flex-direction:column;gap:6px;padding:7px;background:#0e1116;border:1px solid rgba(255,255,255,.09);box-shadow:0 18px 40px rgba(0,0,0,.55);transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .3s}
+      .fcards .in{display:flex;flex-direction:column;gap:6px;padding:7px;border-radius:12px;background:#0e1116;border:1px solid rgba(255,255,255,.09);box-shadow:0 18px 40px rgba(0,0,0,.55);transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .3s}
       .fcards .fc:hover .in,.fcards .fc:focus-visible .in{transform:translateY(-10px) scale(1.07);border-color:#05D920}
       .fcards .top{font-size:8px;letter-spacing:.18em;color:rgba(255,255,255,.35);text-align:center}
-      .fcards .img{height:var(--ih);overflow:hidden;background:#000}
+      .fcards .img{height:var(--ih);overflow:hidden;border-radius:7px;background:#000}
       .fcards .img img{width:100%;height:100%;object-fit:cover;display:block}
       .fcards .meta{display:flex;justify-content:space-between;font-size:10px;color:rgba(255,255,255,.75)}
       .fcards .meta b{font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fcards .meta span{flex-shrink:0;margin-left:4px;color:#05D920}
