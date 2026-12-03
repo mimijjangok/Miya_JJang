@@ -13,15 +13,15 @@ const TOOLS: Tool[] = [
 ];
 
 export const FloatingTools = () => (
-  <section className="ftools relative mb-16 rounded-[28px] bg-[#05070b] overflow-hidden" aria-label="도구 모아 보기">
+  <section className="ftools relative mb-16 bg-[#05070b] overflow-hidden" aria-label="도구 모아 보기">
     <style>{`
       .ftools{height:640px}
       .ftools .fc{position:absolute;left:var(--x);top:var(--y);width:170px;animation:ftFloat var(--dur) ease-in-out var(--dl) infinite alternate;z-index:1}
       .ftools .fc:hover,.ftools .fc:focus-visible{z-index:5}
-      .ftools .in{display:flex;flex-direction:column;gap:6px;height:226px;padding:7px;border-radius:10px;background:#0e1116;border:1px solid rgba(255,255,255,.09);box-shadow:0 18px 40px rgba(0,0,0,.55);transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .3s}
+      .ftools .in{display:flex;flex-direction:column;gap:6px;height:226px;padding:7px;border-radius:0;background:#0e1116;border:1px solid rgba(255,255,255,.09);box-shadow:0 18px 40px rgba(0,0,0,.55);transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .3s}
       .ftools .fc:hover .in,.ftools .fc:focus-visible .in{transform:translateY(-10px) scale(1.07);border-color:#05D920}
       .ftools .top{font-size:8px;letter-spacing:.18em;color:rgba(255,255,255,.35);text-align:center}
-      .ftools .img{flex:1;border-radius:6px;overflow:hidden;background:#000}
+      .ftools .img{flex:1;border-radius:0;overflow:hidden;background:#000}
       .ftools .img img{width:100%;height:100%;object-fit:cover;display:block}
       .ftools .meta{display:flex;justify-content:space-between;font-size:10px;color:rgba(255,255,255,.75)}
       .ftools .meta b{font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ftools .meta span{flex-shrink:0;margin-left:4px}.ftools .meta span{color:#05D920}
