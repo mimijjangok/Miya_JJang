@@ -3,6 +3,7 @@ import { motion } from "motion/react";
 import { Link } from "react-router";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { works } from "../data/projects";
+import { FloatingTools } from "../components/FloatingTools";
 
 // 직접 만든 크리에이터 도구 모음 (릴스 콘티 보드 · 3D 목업 스튜디오)
 const TOOL_SLUGS = ["reels-storyboard", "mockup-studio"];
@@ -44,6 +45,8 @@ export const Tools = () => {
           </p>
         </div>
       </div>
+
+      <FloatingTools />
 
       <div className="flex flex-col gap-16 md:gap-20">
         {tools.map((t, i) => (
