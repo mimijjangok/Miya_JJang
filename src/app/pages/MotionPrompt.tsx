@@ -5,6 +5,15 @@ import { ArrowLeft, Check, Copy } from "lucide-react";
 import { MotionCanvas } from "../components/motion/MotionCanvas";
 import { motionPrep, motionPrompts } from "../data/motionPrompts";
 import { categories } from "../data/projects";
+import { FloatingCards, type FloatItem } from "../components/FloatingCards";
+
+// 맨 위 떠 있는 카드: 모션 12종 대표 장면 (누르면 아래 해당 프롬프트로 이동)
+const POS: [number, number][] = [[4,10],[30,13],[56,9],[82,12],[15,41],[40,44],[64,40],[87,43],[4,71],[30,74],[56,70],[80,73]];
+const MPOS: [number, number][] = [[3,3],[36,6],[69,2],[3,28],[36,30],[69,27],[3,52],[36,55],[69,51],[3,76],[36,79],[69,75]];
+const motionCards: FloatItem[] = motionPrompts.slice(0, 12).map((p, i) => ({
+  name: p.title, tag: p.no.replace("No.", ""), img: `/works/motion/m${String(i + 1).padStart(2, "0")}.jpg`,
+  href: `#m-${p.no.replace("No.", "")}`, d: POS[i], m: MPOS[i],
+}));
 
 // 클로드 모션 프롬프트 12종: 프롬프트대로 만든 모션을 위에서 재생, 아래에 아주 작은 보기·복사
 const PromptCard = ({ p, index }: { p: (typeof motionPrompts)[number]; index: number }) => {
@@ -27,7 +36,8 @@ const PromptCard = ({ p, index }: { p: (typeof motionPrompts)[number]; index: nu
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.6, delay: (index % 3) * 0.06 }}
-      className="group flex flex-col"
+      id={`m-${p.no.replace("No.", "")}`}
+      className="group flex flex-col scroll-mt-28"
     >
       <div className="relative">
         <MotionCanvas id={p.no} />
@@ -119,6 +129,8 @@ export const MotionPrompt = () => {
           모션 100
         </Link>
       </div>
+
+      <FloatingCards items={motionCards} ariaLabel="모션 12종 미리 보기" topLabel="MOTION PROMPT" label="Claude Motion Prompt · 12" h={[700, 640]} w={[150, 100]} imgH={[112, 75]} />
 
       {/* 준비물 */}
       <div className="mb-16">
