@@ -156,8 +156,8 @@ export const WorkList = () => {
         </Link>
       </div>
 
-      {/* 이 분류 작업 썸네일 3D 부채꼴 갤러리 */}
-      {!editing && <Fan3D source={list} light />}
+      {/* 이 분류 작업 썸네일 3D 부채꼴 갤러리 (제안문서 분류는 제외) */}
+      {!editing && category.slug !== "strategic-documentation" && <Fan3D source={list} light />}
 
       {/* 무료 템플릿 코너 */}
       {templates.length > 0 && (
