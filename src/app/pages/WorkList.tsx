@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { Fan3D } from "../components/Fan3D";
 import { motion } from "motion/react";
 import { Link, Navigate, useParams } from "react-router";
 import { ArrowLeft, ArrowRight, Download, Eye, EyeOff, GripVertical } from "lucide-react";
@@ -154,6 +155,9 @@ export const WorkList = () => {
           모션 100
         </Link>
       </div>
+
+      {/* 이 분류 작업 썸네일 3D 부채꼴 갤러리 */}
+      {!editing && <Fan3D source={list} light />}
 
       {/* 무료 템플릿 코너 */}
       {templates.length > 0 && (
