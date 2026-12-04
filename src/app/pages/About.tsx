@@ -48,6 +48,10 @@ export const About = () => {
                 <li>2017 웹어워드 금융 부문 대상 · KB국민은행</li>
                 <li>NH투자증권 나무증권 앱 UXUI·운영 리더</li>
                 <li>신한금융투자 웹/앱 운영 PL</li>
+                <li>롯데시네마 롯데월드타워 디자인 PL</li>
+                <li>LG유플러스 디자인 PL</li>
+                <li>POSCO DX UIUX PL</li>
+                <li>eBay UIUX 디자인 PL</li>
                 <li>하나은행 · 농협 · 삼성SDS · 현대카드 등 금융·공공·대기업 UIUX</li>
               </ul>
             </div>
