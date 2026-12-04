@@ -4,15 +4,15 @@ const clients = [
 ];
 
 export const ClientMarquee = () => (
-  <section aria-label="함께한 클라이언트" className="client-strip mb-40 border-y border-black py-8 overflow-hidden">
+  <section aria-label="함께한 클라이언트" className="client-strip mb-40 border-y border-black py-4 overflow-hidden">
     <p className="sr-only">{clients.join(", ")}</p>
     <div className="client-flow flex w-max" aria-hidden="true">
       {[0, 1].map((k) => (
         <ul key={k} className="flex shrink-0 items-center">
           {clients.map((c) => (
-            <li key={c} className="flex items-center text-black text-2xl md:text-4xl font-black tracking-tighter whitespace-nowrap">
-              <span className="px-8 md:px-12">{c}</span>
-              <span className="w-2 h-2 rounded-full bg-[#05D920]" />
+            <li key={c} className="flex items-center text-black/35 text-xs md:text-sm font-bold tracking-tight whitespace-nowrap">
+              <span className="px-5 md:px-7">{c}</span>
+              <span className="w-1 h-1 rounded-full bg-[#05D920]/60" />
             </li>
           ))}
         </ul>
