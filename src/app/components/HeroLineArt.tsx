@@ -8,9 +8,9 @@ const ARTS: Record<string, Art> = {
   vase: {
     vb: [100, 132],
     blobs: [
-      { cx: 54, cy: 104, r: 21, c: "#8CC09B" },
-      { cx: 31, cy: 33, r: 12, c: "#F2A99F" },
-      { cx: 73, cy: 22, r: 11, c: "#F4C24F" },
+      { cx: 54, cy: 104, r: 21, c: "#38FA70" },
+      { cx: 31, cy: 33, r: 12, c: "#FA4F38" },
+      { cx: 73, cy: 22, r: 11, c: "#FABF38" },
     ],
     d: [
       "M40 130 C30 120 28 104 37 94 C41 89 43 85 43 79 L57 79 C57 85 59 89 63 94 C72 104 70 120 60 130 Z",
@@ -26,8 +26,8 @@ const ARTS: Record<string, Art> = {
   glasses: {
     vb: [124, 52],
     blobs: [
-      { cx: 36, cy: 30, r: 17, c: "#9BC2E6" },
-      { cx: 92, cy: 26, r: 16, c: "#F2A99F" },
+      { cx: 36, cy: 30, r: 17, c: "#389DFA" },
+      { cx: 92, cy: 26, r: 16, c: "#FA4F38" },
     ],
     d: [
       "M6 14 C30 10 94 10 118 14",
@@ -38,7 +38,7 @@ const ARTS: Record<string, Art> = {
   },
   mug: {
     vb: [110, 112],
-    blobs: [{ cx: 44, cy: 74, r: 25, c: "#E9A28F" }],
+    blobs: [{ cx: 44, cy: 74, r: 25, c: "#FA6138" }],
     d: [
       "M18 42 L18 94 C18 104 26 108 34 108 L62 108 C70 108 78 104 78 94 L78 42 Z",
       "M78 54 C98 54 98 86 78 86",
@@ -50,8 +50,8 @@ const ARTS: Record<string, Art> = {
   books: {
     vb: [128, 100],
     blobs: [
-      { cx: 40, cy: 84, r: 18, c: "#F4C24F" },
-      { cx: 86, cy: 60, r: 16, c: "#8CC09B" },
+      { cx: 40, cy: 84, r: 18, c: "#FABF38" },
+      { cx: 86, cy: 60, r: 16, c: "#38FA70" },
     ],
     d: [
       "M8 98 L118 98 L118 78 L8 78 Z",
@@ -64,7 +64,7 @@ const ARTS: Record<string, Art> = {
   },
   bag: {
     vb: [112, 112],
-    blobs: [{ cx: 62, cy: 76, r: 27, c: "#E98B6D" }],
+    blobs: [{ cx: 62, cy: 76, r: 27, c: "#FA6738" }],
     d: [
       "M14 52 L98 52 L92 108 L20 108 Z",
       "M14 52 C32 78 80 78 98 52",
@@ -74,7 +74,7 @@ const ARTS: Record<string, Art> = {
   },
   lamp: {
     vb: [92, 140],
-    blobs: [{ cx: 50, cy: 38, r: 25, c: "#F4C24F" }],
+    blobs: [{ cx: 50, cy: 38, r: 25, c: "#FABF38" }],
     d: [
       "M22 58 L70 58 L60 14 L32 14 Z",
       "M46 58 L46 126",

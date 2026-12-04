@@ -5,6 +5,7 @@ import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router';
 import { HeroLineArt } from '../components/HeroLineArt';
 import { works } from '../data/projects';
+import { ClientMarquee } from '../components/ClientMarquee';
 
 const projects = [
   {
@@ -88,8 +89,8 @@ export const Home = () => {
         <div aria-hidden="true" className="hero-rows mt-6 md:mt-10 mb-12 md:mb-16">
           {/* 1줄: EMOTIONAL + 세이지 바(꽃병·선글라스) */}
           <div className="hero-row">
-            <motion.span variants={revealVariants} className="hero-word text-[#4BA164]">EMOTIONAL</motion.span>
-            <motion.div variants={barIn} className="hero-bar bg-[#D9E1B0] justify-around">
+            <motion.span variants={revealVariants} className="hero-word text-[#06DB44]">EMOTIONAL</motion.span>
+            <motion.div variants={barIn} className="hero-bar bg-[#EDFC9C] justify-around">
               <HeroLineArt name="glasses" className="h-[62%] self-center" delay={0.4} />
               <HeroLineArt name="vase" className="h-[140%]" delay={0.6} />
             </motion.div>
@@ -97,7 +98,7 @@ export const Home = () => {
           {/* 2줄: DESIGNER + 블루 바(책·머그) */}
           <div className="hero-row">
             <motion.span variants={revealVariants} className="hero-word text-black">DESIGNER</motion.span>
-            <motion.div variants={barIn} className="hero-bar bg-[#BDD4E6] justify-around">
+            <motion.div variants={barIn} className="hero-bar bg-[#9CD2FC] justify-around">
               <HeroLineArt name="books" className="h-[112%]" delay={0.8} />
               <HeroLineArt name="mug" className="h-[128%]" delay={1.0} />
             </motion.div>
@@ -105,10 +106,10 @@ export const Home = () => {
           {/* 3줄: × AI + 핑크 바(가방) + 버터 바(램프) */}
           <div className="hero-row">
             <motion.span variants={revealVariants} className="hero-word text-black">× AI.</motion.span>
-            <motion.div variants={barIn} className="hero-bar bg-[#F5D4CD] justify-center">
+            <motion.div variants={barIn} className="hero-bar bg-[#FCAD9C] justify-center">
               <HeroLineArt name="bag" className="h-[128%]" delay={1.2} />
             </motion.div>
-            <motion.div variants={barIn} className="hero-bar bg-[#F6E4B4] justify-center">
+            <motion.div variants={barIn} className="hero-bar bg-[#FCE29C] justify-center">
               <HeroLineArt name="lamp" className="h-[124%]" delay={1.4} />
             </motion.div>
           </div>
@@ -158,7 +159,7 @@ export const Home = () => {
         whileInView="show"
         viewport={{ once: true, margin: "-100px" }}
         variants={staggerContainer}
-        className="mb-52 grid grid-cols-1 md:grid-cols-2 gap-24 items-center"
+        className="mb-20 grid grid-cols-1 md:grid-cols-2 gap-24 items-center"
       >
         <motion.div variants={revealVariants} className="relative p-12 border border-black/5">
           <motion.div variants={lineReveal} className="absolute top-0 left-0 w-32 h-[2px] bg-black origin-left" />
@@ -205,6 +206,8 @@ export const Home = () => {
           </div>
         </motion.div>
       </motion.section>
+
+      <ClientMarquee />
 
       {/* Featured Works Grid */}
       <motion.section 
