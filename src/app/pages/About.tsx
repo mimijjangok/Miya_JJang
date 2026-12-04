@@ -41,10 +41,9 @@ export const About = () => {
             </p>
           </div>
 
-          {/* 이력: 왼쪽 흰 바탕 / 오른쪽 연회색 바탕, 반반 */}
-          <div className="grid grid-cols-1 md:grid-cols-2 border-t border-black/10">
-            <div className="py-10 md:py-14 md:pr-14 divide-y divide-black/10">
-              <div className="pb-10">
+          {/* 이력: 왼쪽 흰 바탕 / 오른쪽 연회색 바탕, 반반 · 위아래 구분선 높이를 좌우 같게 */}
+          <div className="grid grid-cols-1 md:grid-cols-2 border-y-2 border-black">
+            <div className="pt-10 md:pt-14 pb-10 md:pr-14 order-1">
               <h3 className="text-black font-bold mb-5 uppercase text-xs tracking-[0.2em]">Experience</h3>
               <ul className="space-y-3 text-black text-sm font-medium">
                 <li>2017 웹어워드 금융 부문 대상 · KB국민은행</li>
@@ -56,20 +55,8 @@ export const About = () => {
                 <li>eBay UIUX 디자인 PL</li>
                 <li>하나은행 · 농협 · 삼성SDS · 현대카드 등 금융·공공·대기업 UIUX</li>
               </ul>
-              </div>
-              <div className="pt-10">
-              <h3 className="text-black font-bold mb-5 uppercase text-xs tracking-[0.2em]">Education</h3>
-              <ul className="space-y-3 text-black text-sm font-medium">
-                <li>Claude 과정 수료</li>
-                <li>
-                  챗GPT가 바꾸는 비즈니스 미래 수료
-                  <span className="block text-xs text-black/50 font-normal mt-0.5">한국이러닝교육원 · 2025.04.01</span>
-                </li>
-              </ul>
-              </div>
             </div>
-            <div className="bg-[#F3F3F1] px-8 py-10 md:p-14 divide-y divide-black/10">
-              <div className="pb-10">
+            <div className="bg-[#F3F3F1] px-8 md:px-14 pt-10 md:pt-14 pb-10 order-3 md:order-2">
               <h3 className="text-[#05D920] font-bold mb-5 uppercase text-xs tracking-[0.2em]">Tool Stack</h3>
               <div className="grid grid-cols-2 gap-6">
                 <div>
@@ -93,8 +80,21 @@ export const About = () => {
                   </ul>
                 </div>
               </div>
+            </div>
+            <div className="md:pr-14 pb-10 md:pb-14 order-2 md:order-3">
+              <div className="border-t border-black/10 pt-10">
+              <h3 className="text-black font-bold mb-5 uppercase text-xs tracking-[0.2em]">Education</h3>
+              <ul className="space-y-3 text-black text-sm font-medium">
+                <li>Claude 과정 수료</li>
+                <li>
+                  챗GPT가 바꾸는 비즈니스 미래 수료
+                  <span className="block text-xs text-black/50 font-normal mt-0.5">한국이러닝교육원 · 2025.04.01</span>
+                </li>
+              </ul>
               </div>
-              <div className="pt-10">
+            </div>
+            <div className="bg-[#F3F3F1] px-8 md:px-14 pb-10 md:pb-14 order-4">
+              <div className="border-t border-black/10 pt-10">
               <h3 className="text-[#05D920] font-bold mb-5 uppercase text-xs tracking-[0.2em]">Certifications</h3>
               <ul className="space-y-3 text-black text-sm font-medium">
                 <li>
@@ -108,7 +108,8 @@ export const About = () => {
               </div>
             </div>
           </div>
-          <div className="pt-12 border-t border-black/10 flex flex-col md:flex-row md:items-center justify-between gap-8">
+
+          <div className="pt-4 flex flex-col md:flex-row md:items-center justify-between gap-8">
             <div>
               <h3 className="text-black font-bold mb-6 uppercase text-xs tracking-[0.2em]">Contact & Social</h3>
               <div className="flex gap-8">
