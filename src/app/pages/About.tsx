@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Mail, Instagram, Linkedin, Github, Download } from 'lucide-react';
+import { Mail, Instagram, Linkedin, Github, Download, PenTool, Brush, MousePointerClick, Ruler, Gem, LayoutTemplate, Sparkles, MessageSquare, Code2, Palette } from 'lucide-react';
 
 export const About = () => {
   return (
@@ -55,19 +55,19 @@ export const About = () => {
               <h3 className="text-black font-bold mb-4 uppercase text-xs tracking-[0.2em]">Tool Stack</h3>
               <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-gray-400 mb-2">Design</div>
               <ul className="space-y-3 text-black text-sm font-medium mb-6">
-                <li>Figma</li>
-                <li>Photoshop · Illustrator</li>
-                <li>ProtoPie</li>
-                <li>Zeplin</li>
-                <li>Sketch</li>
-                <li>Adobe XD</li>
+                <li className="flex items-center gap-2.5"><PenTool size={16} strokeWidth={1.75} className="shrink-0 text-black/70" aria-hidden="true" />Figma</li>
+                <li className="flex items-center gap-2.5"><Brush size={16} strokeWidth={1.75} className="shrink-0 text-black/70" aria-hidden="true" />Photoshop · Illustrator</li>
+                <li className="flex items-center gap-2.5"><MousePointerClick size={16} strokeWidth={1.75} className="shrink-0 text-black/70" aria-hidden="true" />ProtoPie</li>
+                <li className="flex items-center gap-2.5"><Ruler size={16} strokeWidth={1.75} className="shrink-0 text-black/70" aria-hidden="true" />Zeplin</li>
+                <li className="flex items-center gap-2.5"><Gem size={16} strokeWidth={1.75} className="shrink-0 text-black/70" aria-hidden="true" />Sketch</li>
+                <li className="flex items-center gap-2.5"><LayoutTemplate size={16} strokeWidth={1.75} className="shrink-0 text-black/70" aria-hidden="true" />Adobe XD</li>
               </ul>
               <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#05D920] mb-2">AI</div>
               <ul className="space-y-3 text-black text-sm font-medium">
-                <li>Claude · Claude Code</li>
-                <li>ChatGPT</li>
-                <li>Cursor (AI Code Editor)</li>
-                <li>Midjourney</li>
+                <li className="flex items-center gap-2.5"><Sparkles size={16} strokeWidth={1.75} className="shrink-0 text-black/70" aria-hidden="true" />Claude · Claude Code</li>
+                <li className="flex items-center gap-2.5"><MessageSquare size={16} strokeWidth={1.75} className="shrink-0 text-black/70" aria-hidden="true" />ChatGPT</li>
+                <li className="flex items-center gap-2.5"><Code2 size={16} strokeWidth={1.75} className="shrink-0 text-black/70" aria-hidden="true" />Cursor (AI Code Editor)</li>
+                <li className="flex items-center gap-2.5"><Palette size={16} strokeWidth={1.75} className="shrink-0 text-black/70" aria-hidden="true" />Midjourney</li>
               </ul>
             </div>
           </div>
