@@ -118,10 +118,26 @@ export const ArchiveCanvas = () => {
   const round = { background: "#fff", color: C.ink, boxShadow: "0 2px 10px rgba(0,0,0,.08)" } as React.CSSProperties;
 
   return (
-    <section
+    <section className="archive-wrap mb-16 px-6 py-8 md:px-14 md:py-12" style={{ background: C.bg }} aria-label="Mi3lee Gallery">
+      {/* 제목 + 분류 필터: 캔버스 위 별도 줄 */}
+      <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-5 mb-6 md:mb-8" style={{ color: C.ink }}>
+        <div>
+          <h2 className="text-3xl md:text-5xl leading-none font-medium tracking-tight">Mi3lee Gallery</h2>
+          <p className="text-xs md:text-sm mt-3 opacity-60">@mi3___lee · 끌어서 둘러보세요</p>
+        </div>
+        <div className="flex gap-2 overflow-x-auto no-scrollbar -mx-1 px-1">
+          {[{ slug: "all", category: "All" }, ...categories].map((c) => (
+            <button key={c.slug} onClick={() => { setCat(c.slug); call("__focus", c.slug as any); }} className="shrink-0 px-4 py-2 rounded-full border text-[13px] font-medium transition-colors" style={pill(cat === c.slug)}>
+              {c.category}
+            </button>
+          ))}
+        </div>
+      </div>
+
+    <div
       ref={box}
-      className="archive-canvas relative mb-16 overflow-hidden select-none h-[560px] md:h-[720px]"
-      style={{ background: C.bg, cursor: "grab", touchAction: "none" }}
+      className="archive-canvas relative overflow-hidden select-none h-[480px] md:h-[620px]"
+      style={{ background: C.bg, cursor: "grab", touchAction: "none", boxShadow: "inset 0 0 0 1px rgba(36,34,31,.08)" }}
       aria-label="작업 캔버스: 끌어서 둘러보고, 썸네일을 누르면 작업으로 이동해요"
     >
       <div ref={world} className="absolute left-0 top-0 origin-top-left" style={{ width: WW, height: WH }}>
@@ -146,29 +162,15 @@ export const ArchiveCanvas = () => {
         ))}
       </div>
 
-      {/* 제목 */}
-      <div className="absolute left-6 top-5 md:left-14 md:top-10 pointer-events-none" style={{ color: C.ink }}>
-        <div className="text-3xl md:text-5xl leading-none font-black tracking-tighter">Mi3lee Gallery</div>
-        <div className="text-xs md:text-sm mt-2 opacity-60">@mi3___lee · 끌어서 둘러보세요</div>
-      </div>
-
-      {/* 분류 필터 */}
-      <div data-ui className="absolute left-6 right-6 md:left-auto md:right-14 top-[92px] md:top-10 flex gap-2 overflow-x-auto no-scrollbar">
-        {[{ slug: "all", category: "All" }, ...categories].map((c) => (
-          <button key={c.slug} onClick={() => { setCat(c.slug); call("__focus", c.slug as any); }} className="shrink-0 px-4 py-2 rounded-full border text-[13px] font-semibold transition-colors" style={pill(cat === c.slug)}>
-            {c.category}
-          </button>
-        ))}
-      </div>
-
       {/* 좌우 이동 · 확대 축소 */}
-      <button data-ui aria-label="왼쪽으로" onClick={() => call("__pan", 600)} className="absolute left-6 md:left-14 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full grid place-items-center text-lg" style={round}>←</button>
-      <button data-ui aria-label="오른쪽으로" onClick={() => call("__pan", -600)} className="absolute right-6 md:right-14 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full grid place-items-center text-lg" style={round}>→</button>
-      <div data-ui className="absolute right-6 bottom-5 md:right-14 md:bottom-10 flex items-center gap-5 text-xl" style={{ color: C.ink }}>
+      <button data-ui aria-label="왼쪽으로" onClick={() => call("__pan", 600)} className="absolute left-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full grid place-items-center text-lg" style={round}>←</button>
+      <button data-ui aria-label="오른쪽으로" onClick={() => call("__pan", -600)} className="absolute right-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full grid place-items-center text-lg" style={round}>→</button>
+      <div data-ui className="absolute right-4 bottom-4 flex items-center gap-4 text-lg px-4 py-1.5 rounded-full" style={round}>
         <button aria-label="축소" onClick={() => call("__zoom", 0.8)}>−</button>
         <button aria-label="처음 위치로" onClick={() => call("__reset")} className="text-base">⊙</button>
         <button aria-label="확대" onClick={() => call("__zoom", 1.25)}>+</button>
       </div>
+    </div>
       <style>{`.archive-canvas .ac-card:hover{box-shadow:0 14px 34px rgba(36,34,31,.18)!important;outline:2px solid ${C.ink}}.no-scrollbar::-webkit-scrollbar{display:none}.no-scrollbar{scrollbar-width:none}`}</style>
     </section>
   );
