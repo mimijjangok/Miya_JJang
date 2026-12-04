@@ -120,6 +120,7 @@ h2{font-size:26px;font-weight:800;letter-spacing:-.02em;margin:0}
 .slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .slot .x{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(31,31,31,.8);color:#fff;cursor:pointer;z-index:2}
 .fields{display:grid;gap:14px}
+.endbox{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}.endtog{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;cursor:pointer}.endtog input{width:18px;height:18px;accent-color:var(--ink)}.endtog small{font-weight:400;color:var(--sub)}#endFields{margin-top:14px}.endcov{display:flex;gap:6px;flex-wrap:wrap}
 .f label{display:flex;justify-content:space-between;font-weight:600;font-size:14px;margin-bottom:6px}
 .f label small{font-weight:400;color:var(--sub)}
 .f input,.f textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:11px 12px;font-size:16px;resize:vertical}
@@ -239,7 +240,16 @@ footer a{color:var(--ink);font-weight:600}
    <div class="pane" data-pane="tpl"><div class="ph"><h3 id="h_tpl"></h3><span class="ratio">9:16 · 릴스</span></div><p class="help">고르면 미리보기가 바로 바뀌어요.</p><div class="tpls" id="tpls"></div></div>
    <div class="pane" data-pane="media" hidden><div class="ph"><h3 id="h_ph"></h3></div><p class="help" id="help_ph"></p><div class="photos" id="photos"></div>
     <input type="file" id="file" accept="image/*" class="sr" aria-hidden="true" tabindex="-1"></div>
-   <div class="pane" data-pane="text" hidden><div class="ph"><h3 id="h_tx"></h3></div><p class="help">글자 수에 맞춰 자동으로 줄이 바뀌어요.</p><div id="fontbox"></div><div class="fields" id="fields"></div></div>
+   <div class="pane" data-pane="text" hidden><div class="ph"><h3 id="h_tx"></h3></div><p class="help">글자 수에 맞춰 자동으로 줄이 바뀌어요.</p><div id="fontbox"></div><div class="fields" id="fields"></div>
+    <div class="endbox"><label class="endtog"><input type="checkbox" id="endOn"><span>마지막에 책 엔딩 넣기</span><small>+4초</small></label>
+     <div class="fields" id="endFields" hidden>
+      <div class="f"><label for="e_title">책 제목<small>16자까지</small></label><input id="e_title" data-e="title" maxlength="16"></div>
+      <div class="f"><label for="e_l1">첫째 줄<small>18자까지</small></label><input id="e_l1" data-e="l1" maxlength="18"></div>
+      <div class="f"><label for="e_l2">둘째 줄<small>18자까지</small></label><input id="e_l2" data-e="l2" maxlength="18"></div>
+      <div class="f"><label for="e_sub">아래 안내 문구<small>24자까지</small></label><input id="e_sub" data-e="sub" maxlength="24"></div>
+      <div class="f"><label>책 표지<small>없으면 제목으로 자동 표지</small></label><div class="endcov"><button type="button" class="chip" id="e_covBtn">표지 이미지 올리기</button><button type="button" class="chip" id="e_covDel" hidden>자동 표지로</button></div>
+       <input type="file" id="e_cov" accept="image/*" class="sr" aria-hidden="true" tabindex="-1"></div>
+     </div></div></div>
    <div class="pane" data-pane="music" hidden><div class="ph"><h3 id="h_mu"></h3></div><p class="help">음악을 누르면 바로 들려요. 한 번 더 누르면 멈춰요.</p><div id="musicWrap"></div>
     <input type="file" id="aud" accept="audio/*" class="sr" aria-hidden="true" tabindex="-1"></div>
    <div class="pane" data-pane="works" hidden><div class="ph"><h3>내 작업</h3></div><p class="help">작업 보관을 누른 편집 내용이 이 브라우저에 모여요. 영상 파일은 ‘영상 만들기 · 폰에 저장’으로 받아요.</p><div class="works" id="works"></div></div>
@@ -583,7 +593,36 @@ const TPL=[
 /* ================= state ================= */
 let tplI=0,photos=[null,null,null,null],vals={},music='calm';
 try{const s=JSON.parse(localStorage.getItem('mi3-reels')||'null');if(s){tplI=s.tplI||0;vals=s.vals||{};music=s.music||'calm';if(music==='mine')music='calm'}}catch(e){}
-const tpl=()=>TPL[tplI];
+let endOn=false,endV={title:'어른의 문장',l1:'이런 문장들을 모아',l2:'한 권의 책으로 엮고 있어요',sub:'출간 예정 · 팔로우하고 먼저 받아보세요'},endCover=null;
+try{const e=JSON.parse(localStorage.getItem('mi3-reels-end')||'null');if(e){endOn=!!e.on;Object.assign(endV,e.v||{})}}catch(e){}
+const END_D=4,_tw=new Map();
+const tpl=()=>{const b=TPL[tplI];if(!endOn)return b;let o=_tw.get(b);if(!o){o=Object.assign(Object.create(b),{dur:b.dur+END_D,draw(c,t,P0,F0){if(t<b.dur){b.draw(c,t,P0,F0);return}const u=t-b.dur;if(u<.5){c.save();b.draw(c,b.dur-.001,P0,F0);c.restore()}c.save();c.globalAlpha=ease(prog(u,0,.5));drawEnd(c,u);c.restore()}});_tw.set(b,o)}return o};
+function persistEnd(){try{localStorage.setItem('mi3-reels-end',JSON.stringify({on:endOn,v:endV}))}catch(e){}}
+let _cov=null,_covKey='';
+function defCover(){const key=endV.title;if(_cov&&_covKey===key)return _cov;const c=document.createElement('canvas');c.width=1000;c.height=1440;const x=c.getContext('2d');
+ x.fillStyle='#2F3A35';x.fillRect(0,0,1000,1440);x.strokeStyle='#C9A96A';x.lineWidth=3;x.strokeRect(60,60,880,1320);
+ x.textAlign='center';x.textBaseline='middle';x.fillStyle='#F1E9DA';x.font=`900 140px ${SERIF}`;
+ const ws=wrap(x,key.replace(/\s+/,'\n'),760).slice(0,3);const y0=640-(ws.length-1)*90;ws.forEach((w,i)=>x.fillText(w,500,y0+i*180));
+ x.fillStyle='#C9A96A';x.fillRect(450,y0+(ws.length-1)*180+130,100,4);
+ _cov=c;_covKey=key;return c}
+function drawEnd(c,t){
+ c.fillStyle='#F1E9DA';c.fillRect(0,0,W,H);
+ c.fillStyle='rgba(120,90,60,.06)';for(let i=0;i<24;i++)c.fillRect(0,i*80+((t*6)%80),W,1);
+ const k=ease(prog(t,.2,1.3)),bw=520,bh=749,bx=(W-bw)/2,by=230+(1-k)*160;
+ c.save();c.globalAlpha*=k;c.translate(bx+bw/2,by+bh/2);c.rotate(-.04+.02*ease(prog(t,0,4)));
+ c.shadowColor='rgba(70,45,20,.35)';c.shadowBlur=50;c.shadowOffsetX=18;c.shadowOffsetY=30;c.fillStyle='#fff';c.fillRect(-bw/2,-bh/2,bw+14,bh);c.shadowColor='transparent';
+ c.fillStyle='#FBF7EF';c.fillRect(bw/2,-bh/2+6,14,bh-12);
+ cover(c,endCover||defCover(),-bw/2,-bh/2,bw,bh,1);
+ const sp=c.createLinearGradient(-bw/2,0,-bw/2+40,0);sp.addColorStop(0,'rgba(0,0,0,.35)');sp.addColorStop(.4,'rgba(255,255,255,.18)');sp.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=sp;c.fillRect(-bw/2,-bh/2,40,bh);
+ c.restore();
+ const a0=c.globalAlpha;c.textAlign='center';c.textBaseline='alphabetic';
+ c.globalAlpha=a0*ease(prog(t,1.2,1.9));c.fillStyle='#5A4C40';c.font=`600 46px ${SERIF}`;
+ if(endV.l1)c.fillText(endV.l1,W/2,1200);if(endV.l2)c.fillText(endV.l2,W/2,1272);
+ c.globalAlpha=a0*ease(prog(t,2,2.7));c.fillStyle='#2A2420';c.fillRect(W/2-28,1340,56,3);
+ c.font=`900 64px ${SERIF}`;c.fillText(`『${endV.title}』`,W/2,1440);
+ if(endV.sub){c.fillStyle='#C9553F';c.font=`600 38px "IBM Plex Sans KR",sans-serif`;c.fillText(endV.sub,W/2,1510)}
+ c.globalAlpha=a0;c.textAlign='left';
+}
 function F(){const o={};for(const f of tpl().fields){const v=(vals[tpl().id]||{})[f.k];o[f.k]=(v===undefined?f.def[lang]:v)||''}return o}
 /* 템플릿별 예시 사진 (Adobe Stock 무료 라이선스) — 사용자가 사진을 올리면 그걸로 바뀜 */
 const DEMO_SRC={quote:['img/skin/quote.jpg'],pick:['img/skin/pick.jpg'],top3:['img/skin/top3-1.jpg','img/skin/top3-2.jpg','img/skin/top3-3.jpg'],mood:['img/skin/mood-1.jpg','img/skin/mood-2.jpg'],duo:['img/skin/duo-1.jpg','img/skin/duo-2.jpg'],song:['img/skin/song.jpg'],book:['img/skin/book.jpg'],ba:['img/skin/ba-before.jpg','img/skin/ba-after.jpg'],tips:['img/skin/tips.jpg'],qa:['img/skin/qa.jpg'],vlog:['img/skin/vlog-1.jpg','img/skin/vlog-2.jpg','img/skin/vlog-3.jpg']};
@@ -632,6 +671,15 @@ function drawFields(){
  el.innerHTML=tpl().fields.map(f=>`<div class="f"><label for="f_${f.k}">${f.lab[lang]}<small>${f.max}${lang==='ko'?'자까지':' max'}</small></label>${f.area?`<textarea id="f_${f.k}" data-k="${f.k}" rows="3" maxlength="${f.max}"></textarea>`:`<input id="f_${f.k}" data-k="${f.k}" maxlength="${f.max}">`}</div>`).join('');
  el.querySelectorAll('[data-k]').forEach(i=>{i.value=cur[i.dataset.k];i.addEventListener('input',()=>{(vals[tpl().id]=vals[tpl().id]||{})[i.dataset.k]=i.value;persist();clearTimeout(drawFields.t);drawFields.t=setTimeout(drawTpls,400)})});
 }
+(function(){const $e=id=>document.getElementById(id),box=$e('endFields'),on=$e('endOn');
+ const refresh=()=>{t0=performance.now();pausedAt=0;if(window.drawStrip)drawStrip()};
+ on.checked=endOn;box.hidden=!endOn;
+ on.addEventListener('change',()=>{endOn=on.checked;box.hidden=!endOn;persistEnd();refresh()});
+ box.querySelectorAll('[data-e]').forEach(i=>{i.value=endV[i.dataset.e]||'';i.addEventListener('input',()=>{endV[i.dataset.e]=i.value;persistEnd();clearTimeout(i.t);i.t=setTimeout(()=>{if(window.drawStrip)drawStrip()},400)})});
+ const fi=$e('e_cov'),del=$e('e_covDel');$e('e_covBtn').addEventListener('click',()=>fi.click());
+ fi.addEventListener('change',()=>{const f=fi.files&&fi.files[0];fi.value='';if(!f||!/^image\//.test(f.type))return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);endCover=c;del.hidden=false;if(window.drawStrip)drawStrip()};im.src=r.result};r.readAsDataURL(f)});
+ del.addEventListener('click',()=>{endCover=null;del.hidden=true;if(window.drawStrip)drawStrip()});
+})();
 const ORIG=['calm','flutter','night','lofi','piano','musicbox','pop','epic','pizz','bossa','synth','rain'];
 const FILES={gymno:{src:'music/gymnopedie-macleod.mp3',credit:'Music: “Gymnopedie No. 1” Kevin MacLeod (incompetech.com) · Licensed under CC BY 3.0'}};
 let myBuf=null,myName='',myStart=0,myVol=.8;const bufs={};
