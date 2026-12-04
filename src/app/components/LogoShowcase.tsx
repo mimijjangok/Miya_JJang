@@ -24,7 +24,7 @@ export const LogoShowcase = ({ items }: { items: Work[] }) => {
 
   return (
     <section
-      className="logo-show relative mb-16 bg-[#05070b] overflow-hidden select-none"
+      className="logo-show relative mb-16 bg-[#05070b] overflow-hidden select-none pt-20 md:pt-28"
       aria-label="로고 쇼케이스"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
@@ -32,11 +32,11 @@ export const LogoShowcase = ({ items }: { items: Work[] }) => {
       onPointerUp={(e) => { if (sx.current !== null && Math.abs(e.clientX - sx.current) > 40) go(e.clientX < sx.current ? 1 : -1); sx.current = null; }}
     >
       <style>{`
-        .logo-show .stage{position:relative;height:520px;perspective:1600px;transform-style:preserve-3d}
-        .logo-show .lc{position:absolute;left:50%;top:46%;width:min(560px,72vw);aspect-ratio:4/3;border-radius:22px;overflow:hidden;
+        .logo-show .stage{position:relative;height:380px;perspective:1600px;transform-style:preserve-3d}
+        .logo-show .lc{position:absolute;left:50%;top:46%;width:min(400px,64vw);aspect-ratio:4/3;border-radius:22px;overflow:hidden;
           transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .8s,filter .8s;box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08);cursor:pointer;background:#111}
         .logo-show .lc:focus-visible{outline:3px solid #05D920;outline-offset:4px}
-        @media (max-width:640px){.logo-show .stage{height:380px}.logo-show .lc{border-radius:16px}}
+        @media (max-width:640px){.logo-show .stage{height:260px}.logo-show .lc{border-radius:14px}}
         @media (prefers-reduced-motion:reduce){.logo-show .lc{transition:none}}
       `}</style>
       <div className="stage">
@@ -58,7 +58,7 @@ export const LogoShowcase = ({ items }: { items: Work[] }) => {
           );
         })}
       </div>
-      <div className="relative z-20 flex flex-col items-center gap-3 pb-8 -mt-4 px-6 text-center">
+      <div className="relative z-20 flex flex-col items-center gap-3 pb-20 md:pb-28 mt-4 px-6 text-center">
         <div className="text-white text-lg md:text-2xl font-black tracking-tight break-keep">{cur.name}</div>
         <div className="flex items-center gap-4 text-white/60 text-sm">
           <button onClick={() => go(-1)} aria-label="이전 로고" className="w-9 h-9 rounded-full border border-white/25 hover:border-[#05D920] hover:text-[#05D920] transition-colors">←</button>
