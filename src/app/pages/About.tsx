@@ -41,9 +41,11 @@ export const About = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 border-t-2 border-black pt-12">
-            <div className="md:py-10">
-              <h3 className="text-black font-bold mb-4 uppercase text-xs tracking-[0.2em]">Experience</h3>
+          {/* 이력: 왼쪽 흰 바탕 / 오른쪽 연회색 바탕, 반반 */}
+          <div className="grid grid-cols-1 md:grid-cols-2 border-t border-black/10">
+            <div className="py-10 md:py-14 md:pr-14 divide-y divide-black/10">
+              <div className="pb-10">
+              <h3 className="text-black font-bold mb-5 uppercase text-xs tracking-[0.2em]">Experience</h3>
               <ul className="space-y-3 text-black text-sm font-medium">
                 <li>2017 웹어워드 금융 부문 대상 · KB국민은행</li>
                 <li>NH투자증권 나무증권 앱 UXUI·운영 리더</li>
@@ -54,9 +56,21 @@ export const About = () => {
                 <li>eBay UIUX 디자인 PL</li>
                 <li>하나은행 · 농협 · 삼성SDS · 현대카드 등 금융·공공·대기업 UIUX</li>
               </ul>
+              </div>
+              <div className="pt-10">
+              <h3 className="text-black font-bold mb-5 uppercase text-xs tracking-[0.2em]">Education</h3>
+              <ul className="space-y-3 text-black text-sm font-medium">
+                <li>Claude 과정 수료</li>
+                <li>
+                  챗GPT가 바꾸는 비즈니스 미래 수료
+                  <span className="block text-xs text-black/50 font-normal mt-0.5">한국이러닝교육원 · 2025.04.01</span>
+                </li>
+              </ul>
+              </div>
             </div>
-                        <div className="bg-[#F3F3F1] p-8 md:p-10">
-              <h3 className="text-[#05D920] font-bold mb-4 uppercase text-xs tracking-[0.2em]">Tool Stack</h3>
+            <div className="bg-[#F3F3F1] px-8 py-10 md:p-14 divide-y divide-black/10">
+              <div className="pb-10">
+              <h3 className="text-[#05D920] font-bold mb-5 uppercase text-xs tracking-[0.2em]">Tool Stack</h3>
               <div className="grid grid-cols-2 gap-6">
                 <div>
                   <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-black/40 mb-3">Design</div>
@@ -79,22 +93,9 @@ export const About = () => {
                   </ul>
                 </div>
               </div>
-            </div>
-            </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 border-t-2 border-black pt-12">
-            <div className="md:py-10">
-              <h3 className="text-black font-bold mb-4 uppercase text-xs tracking-[0.2em]">Education</h3>
-              <ul className="space-y-3 text-black text-sm font-medium">
-                <li>Claude 과정 수료</li>
-                <li>
-                  챗GPT가 바꾸는 비즈니스 미래 수료
-                  <span className="block text-xs text-black/50 font-normal mt-0.5">한국이러닝교육원 · 2025.04.01</span>
-                </li>
-              </ul>
-            </div>
-            <div className="bg-[#F3F3F1] p-8 md:p-10">
-              <h3 className="text-[#05D920] font-bold mb-4 uppercase text-xs tracking-[0.2em]">Certifications</h3>
+              </div>
+              <div className="pt-10">
+              <h3 className="text-[#05D920] font-bold mb-5 uppercase text-xs tracking-[0.2em]">Certifications</h3>
               <ul className="space-y-3 text-black text-sm font-medium">
                 <li>
                   Adobe ACS (Adobe Certified Specialist)
@@ -104,10 +105,10 @@ export const About = () => {
                 <li>미술심리상담 2급</li>
                 <li>아동미술상담 2급</li>
               </ul>
+              </div>
             </div>
           </div>
-
-          <div className="pt-12 border-t-2 border-black flex flex-col md:flex-row md:items-center justify-between gap-8">
+          <div className="pt-12 border-t border-black/10 flex flex-col md:flex-row md:items-center justify-between gap-8">
             <div>
               <h3 className="text-black font-bold mb-6 uppercase text-xs tracking-[0.2em]">Contact & Social</h3>
               <div className="flex gap-8">
