@@ -72,6 +72,31 @@ export const About = () => {
             </div>
           </div>
 
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 border-t-2 border-black pt-12">
+            <div>
+              <h3 className="text-[#05D920] font-bold mb-4 uppercase text-xs tracking-[0.2em]">Education</h3>
+              <ul className="space-y-3 text-black text-sm font-medium">
+                <li>Claude 과정 수료</li>
+                <li>
+                  챗GPT가 바꾸는 비즈니스 미래 수료
+                  <span className="block text-xs text-black/50 font-normal mt-0.5">한국이러닝교육원 · 2025.04.01</span>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h3 className="text-black font-bold mb-4 uppercase text-xs tracking-[0.2em]">Certifications</h3>
+              <ul className="space-y-3 text-black text-sm font-medium">
+                <li>
+                  Adobe ACS (Adobe Certified Specialist)
+                  <span className="block text-xs text-black/50 font-normal mt-0.5">어도비시스템코리아 · ACS-131-31014</span>
+                </li>
+                <li>방과후교사 1급</li>
+                <li>미술심리상담 2급</li>
+                <li>아동미술상담 2급</li>
+              </ul>
+            </div>
+          </div>
+
           <div className="pt-12 border-t-2 border-black flex flex-col md:flex-row md:items-center justify-between gap-8">
             <div>
               <h3 className="text-black font-bold mb-6 uppercase text-xs tracking-[0.2em]">Contact & Social</h3>
