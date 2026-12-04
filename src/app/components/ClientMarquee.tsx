@@ -4,7 +4,7 @@ const clients = [
 ];
 
 export const ClientMarquee = () => (
-  <section aria-label="함께한 클라이언트" className="client-strip mb-40 border-y border-black py-4 overflow-hidden">
+  <section aria-label="함께한 클라이언트" className="client-strip mb-28 md:mb-40 border-y border-black py-4 overflow-hidden">
     <p className="sr-only">{clients.join(", ")}</p>
     <div className="client-flow flex w-max" aria-hidden="true">
       {[0, 1].map((k) => (
