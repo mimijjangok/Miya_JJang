@@ -83,7 +83,7 @@ export const Home = () => {
         initial="hidden"
         animate="show"
         variants={staggerContainer}
-        className="mb-40"
+        className="mb-28 md:mb-40"
       >
         <h1 className="sr-only">Emotional designer in the age of AI</h1>
         <div aria-hidden="true" className="hero-rows mt-6 md:mt-10 mb-12 md:mb-16">
@@ -159,7 +159,7 @@ export const Home = () => {
         whileInView="show"
         viewport={{ once: true, margin: "-100px" }}
         variants={staggerContainer}
-        className="mb-20 grid grid-cols-1 md:grid-cols-2 gap-24 items-center"
+        className="mb-28 md:mb-40 grid grid-cols-1 md:grid-cols-2 gap-24 items-center"
       >
         <motion.div variants={revealVariants} className="relative p-12 border border-black/5">
           <motion.div variants={lineReveal} className="absolute top-0 left-0 w-32 h-[2px] bg-black origin-left" />
@@ -215,7 +215,7 @@ export const Home = () => {
         whileInView="show"
         viewport={{ once: true, margin: "-100px" }}
         variants={staggerContainer}
-        className="mb-52"
+        className="mb-28 md:mb-40"
       >
         <motion.div variants={revealVariants} className="flex justify-between items-end mb-16 border-b border-black pb-12">
           <div>
@@ -257,7 +257,7 @@ export const Home = () => {
         whileInView="show"
         viewport={{ once: true, margin: "-100px" }}
         variants={staggerContainer}
-        className="mb-52 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 border-t border-black pt-20"
+        className="mb-28 md:mb-40 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 border-t border-black pt-20"
       >
         {[
           { num: "01", title: "UXUI Design", desc: "단순히 예쁜 것을 넘어 사용자의 심리와 AI 데이터를 분석하여 최적화된 동선을 설계합니다." },

@@ -147,13 +147,13 @@ export const ArchiveCanvas = () => {
       </div>
 
       {/* 제목 */}
-      <div className="absolute left-5 top-4 md:left-8 md:top-6 pointer-events-none" style={{ color: C.ink }}>
-        <div className="text-3xl md:text-5xl leading-none" style={{ fontFamily: "Georgia, 'Times New Roman', serif", fontStyle: "italic" }}>Mi3lee Gallery</div>
+      <div className="absolute left-6 top-5 md:left-14 md:top-10 pointer-events-none" style={{ color: C.ink }}>
+        <div className="text-3xl md:text-5xl leading-none font-black tracking-tighter">Mi3lee Gallery</div>
         <div className="text-xs md:text-sm mt-2 opacity-60">@mi3___lee · 끌어서 둘러보세요</div>
       </div>
 
       {/* 분류 필터 */}
-      <div data-ui className="absolute left-5 right-5 md:left-auto md:right-6 top-[92px] md:top-6 flex gap-2 overflow-x-auto no-scrollbar">
+      <div data-ui className="absolute left-6 right-6 md:left-auto md:right-14 top-[92px] md:top-10 flex gap-2 overflow-x-auto no-scrollbar">
         {[{ slug: "all", category: "All" }, ...categories].map((c) => (
           <button key={c.slug} onClick={() => { setCat(c.slug); call("__focus", c.slug as any); }} className="shrink-0 px-4 py-2 rounded-full border text-[13px] font-semibold transition-colors" style={pill(cat === c.slug)}>
             {c.category}
@@ -162,9 +162,9 @@ export const ArchiveCanvas = () => {
       </div>
 
       {/* 좌우 이동 · 확대 축소 */}
-      <button data-ui aria-label="왼쪽으로" onClick={() => call("__pan", 600)} className="absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full grid place-items-center text-lg" style={round}>←</button>
-      <button data-ui aria-label="오른쪽으로" onClick={() => call("__pan", -600)} className="absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full grid place-items-center text-lg" style={round}>→</button>
-      <div data-ui className="absolute right-4 bottom-4 flex items-center gap-5 text-xl" style={{ color: C.ink }}>
+      <button data-ui aria-label="왼쪽으로" onClick={() => call("__pan", 600)} className="absolute left-6 md:left-14 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full grid place-items-center text-lg" style={round}>←</button>
+      <button data-ui aria-label="오른쪽으로" onClick={() => call("__pan", -600)} className="absolute right-6 md:right-14 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full grid place-items-center text-lg" style={round}>→</button>
+      <div data-ui className="absolute right-6 bottom-5 md:right-14 md:bottom-10 flex items-center gap-5 text-xl" style={{ color: C.ink }}>
         <button aria-label="축소" onClick={() => call("__zoom", 0.8)}>−</button>
         <button aria-label="처음 위치로" onClick={() => call("__reset")} className="text-base">⊙</button>
         <button aria-label="확대" onClick={() => call("__zoom", 1.25)}>+</button>
