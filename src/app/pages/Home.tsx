@@ -115,13 +115,13 @@ export const Home = () => {
           </div>
         </div>
 
-        <motion.div variants={revealVariants} className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-24 md:items-end">
+        <motion.div variants={revealVariants} className="flex flex-col md:flex-row md:items-end justify-between gap-12">
           <p className="text-lg md:text-2xl text-zinc-500 max-w-3xl font-normal leading-relaxed break-keep">
             AI 시대, 감성으로 디자인합니다. <br />
             아이디어에서 브랜드까지, 생각을 새로운 가치로 완성합니다.
           </p>
           
-          <div className="flex flex-col gap-4 w-full">
+          <div className="flex flex-col gap-4 shrink-0">
             <Link to="/motion-prompt">
               <motion.button 
                 whileHover={{ scale: 1.05, backgroundColor: '#000000', color: '#ffffff' }}
