@@ -159,9 +159,9 @@ export const Home = () => {
         whileInView="show"
         viewport={{ once: true, margin: "-100px" }}
         variants={staggerContainer}
-        className="mb-28 md:mb-40 grid grid-cols-1 md:grid-cols-2 gap-24 items-center"
+        className="mb-28 md:mb-40 grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-24 items-stretch"
       >
-        <motion.div variants={revealVariants} className="relative p-12 border border-black/5">
+        <motion.div variants={revealVariants} className="relative p-12 border border-black/5 flex flex-col justify-center">
           <motion.div variants={lineReveal} className="absolute top-0 left-0 w-32 h-[2px] bg-black origin-left" />
           <motion.div variants={lineReveal} className="absolute top-0 left-0 w-[2px] h-32 bg-black origin-top" />
           
@@ -183,8 +183,8 @@ export const Home = () => {
           </div>
         </motion.div>
 
-        <motion.div variants={revealVariants} className="space-y-8">
-          <h2 className="text-6xl md:text-[7rem] font-black tracking-tighter uppercase leading-[0.85] text-black">
+        <motion.div variants={revealVariants} className="flex flex-col gap-8">
+          <h2 className="text-6xl md:text-[clamp(3.25rem,6.4vw,5.1rem)] font-black tracking-tighter uppercase leading-[0.85] text-black">
             INTELLIGENT <br />
             <span className="text-[#05D920]">AESTHETICS</span>
           </h2>
