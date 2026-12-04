@@ -54,6 +54,8 @@
   .plate { border: 0; border-radius: 0; }
   .controls, #means, #rules, #name { display: none; }
   #read { top: 6px; right: 6px; color: var(--muted); }
+  /* mi3lee: 상태 글자(rest 등) 화면에서 숨김, 화면읽기용으로만 유지 */
+  #read { position:absolute!important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
 </style>
 </head>
 <body>
