@@ -76,10 +76,10 @@ export const About = () => {
             <div>
               <h3 className="text-black font-bold mb-6 uppercase text-xs tracking-[0.2em]">Contact & Social</h3>
               <div className="flex gap-8">
-                <motion.a whileHover={{ scale: 1.2, color: '#05D920' }} href="#" className="text-black transition-colors"><Mail size={20} /></motion.a>
-                <motion.a whileHover={{ scale: 1.2, color: '#05D920' }} href="#" className="text-black transition-colors"><Instagram size={20} /></motion.a>
-                <motion.a whileHover={{ scale: 1.2, color: '#05D920' }} href="#" className="text-black transition-colors"><Linkedin size={20} /></motion.a>
-                <motion.a whileHover={{ scale: 1.2, color: '#05D920' }} href="#" className="text-black transition-colors"><Github size={20} /></motion.a>
+                <motion.a whileHover={{ scale: 1.2, color: '#05D920' }} href="#" className="relative text-black transition-colors after:absolute after:-inset-3 after:content-['']"><Mail size={20} /></motion.a>
+                <motion.a whileHover={{ scale: 1.2, color: '#05D920' }} href="#" className="relative text-black transition-colors after:absolute after:-inset-3 after:content-['']"><Instagram size={20} /></motion.a>
+                <motion.a whileHover={{ scale: 1.2, color: '#05D920' }} href="#" className="relative text-black transition-colors after:absolute after:-inset-3 after:content-['']"><Linkedin size={20} /></motion.a>
+                <motion.a whileHover={{ scale: 1.2, color: '#05D920' }} href="#" className="relative text-black transition-colors after:absolute after:-inset-3 after:content-['']"><Github size={20} /></motion.a>
               </div>
             </div>
 

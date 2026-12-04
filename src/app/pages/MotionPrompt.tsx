@@ -48,13 +48,13 @@ const PromptCard = ({ p, index }: { p: (typeof motionPrompts)[number]; index: nu
         >
           <button
             onClick={() => setOpen((v) => !v)}
-            className="px-2.5 py-1 rounded-full bg-black/60 backdrop-blur text-white text-[10px] font-semibold hover:bg-black transition-colors"
+            className="relative after:absolute after:-inset-x-1 after:-inset-y-2.5 after:content-[''] px-2.5 py-1 rounded-full bg-black/60 backdrop-blur text-white text-[10px] font-semibold hover:bg-black transition-colors"
           >
             {open ? "접기" : "프롬프트"}
           </button>
           <button
             onClick={copy}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/85 backdrop-blur text-black text-[10px] font-semibold hover:bg-white transition-colors"
+            className="relative after:absolute after:-inset-x-1 after:-inset-y-2.5 after:content-[''] inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/85 backdrop-blur text-black text-[10px] font-semibold hover:bg-white transition-colors"
           >
             {copied ? <Check size={10} /> : <Copy size={10} />}
             {copied ? "복사됨" : "복사"}
