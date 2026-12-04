@@ -9,7 +9,7 @@ const allProjects = categories;
 
 export const Works = () => {
   return (
-    <div className="pt-32 pb-20 px-6 md:px-12 max-w-7xl mx-auto">
+    <div className="pt-28 md:pt-32 pb-20 px-6 md:px-12 max-w-7xl mx-auto">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}

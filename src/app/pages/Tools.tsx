@@ -21,7 +21,7 @@ export const Tools = () => {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6 }}
-      className="pt-28 pb-20 px-6 md:px-12 max-w-7xl mx-auto text-black"
+      className="pt-28 md:pt-32 pb-20 px-6 md:px-12 max-w-7xl mx-auto text-black"
     >
       <Link
         to="/"

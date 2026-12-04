@@ -23,7 +23,8 @@ export const Navbar = () => {
   const { pathname } = useLocation();
   const worksTo = isMobile && categories[0] ? `/works/${categories[0].slug}` : '/works';
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 flex justify-between items-center gap-4 px-5 py-5 md:px-12 md:py-6 bg-white border-b-[1px] border-black/10">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-white border-b-[1px] border-black/10">
+      <div className="max-w-7xl mx-auto flex justify-between items-center gap-4 px-6 py-5 md:px-12 md:py-6">
       <NavLink to="/" className="shrink-0 text-xl md:text-2xl font-black tracking-tighter text-black uppercase">
       MI3<span className="text-[#05D920]">___</span>Lee
       </NavLink>
@@ -37,6 +38,7 @@ export const Navbar = () => {
         <NavLink to="/about" className={({ isActive }) => linkCls(isActive)}>
           ABOUT
         </NavLink>
+      </div>
       </div>
     </nav>
   );

@@ -88,7 +88,7 @@ export const Inquiry = () => {
 
   if (state === "done")
     return (
-      <div className="pt-40 pb-32 px-6 md:px-12 max-w-3xl mx-auto text-black">
+      <div className="pt-28 md:pt-32 pb-32 px-6 md:px-12 max-w-3xl mx-auto text-black">
         <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#05D920] mb-4">Inquiry</div>
         <h1 className="text-4xl md:text-6xl font-black tracking-tighter mb-6">의뢰가 접수됐어요</h1>
         <p className="text-gray-600 mb-10 break-keep">남겨 주신 연락처로 영업일 기준 1~2일 안에 답변드릴게요.</p>
@@ -99,7 +99,7 @@ export const Inquiry = () => {
     );
 
   return (
-    <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="pt-28 pb-24 px-6 md:px-12 max-w-3xl mx-auto text-black">
+    <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="pt-28 md:pt-32 pb-24 px-6 md:px-12 max-w-3xl mx-auto text-black">
       <button onClick={() => window.history.back()} className="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-gray-500 hover:text-[#05D920] transition-colors mb-6">
         <ArrowLeft size={12} /> Back
       </button>

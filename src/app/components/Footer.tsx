@@ -2,8 +2,8 @@ import React from 'react';
 
 export const Footer = () => {
   return (
-    <footer className="py-16 border-t-[1px] border-black/10 px-6 md:px-12 mt-20">
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start gap-10">
+    <footer className="py-16 border-t-[1px] border-black/10 mt-20">
+      <div className="max-w-7xl mx-auto px-6 md:px-12 flex flex-col md:flex-row justify-between items-start gap-10">
         <div className="space-y-4">
           <p className="text-2xl font-black tracking-tighter uppercase">
             MI3<span className="text-[#05D920]">___</span>Lee
