@@ -6,7 +6,7 @@ import { MotionCanvas } from "../components/motion/MotionCanvas";
 import { motion100, Motion100Item, MOTION100_CREDIT } from "../data/motion100";
 import { categories } from "../data/projects";
 
-// 클로드 모션그래픽 한글 프롬프트 100 중 10개를 직접 만든 결과
+// 클로드 모션그래픽 한글 프롬프트 100 중 일부를 직접 만든 결과
 // 원문 링크는 비밀번호를 넣어야 열려요 (확인은 서버 /api/motion-src 에서, 맞으면 이 브라우저에 기억)
 const SRC_KEY = "mi3lee-motion-src";
 const savedSrc = () => { try { return localStorage.getItem(SRC_KEY) || ""; } catch { return ""; } };
