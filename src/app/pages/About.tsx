@@ -41,8 +41,8 @@ export const About = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="bg-[#F3F3F1] p-8 md:p-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 border-t-2 border-black pt-12">
+            <div className="md:py-10">
               <h3 className="text-black font-bold mb-4 uppercase text-xs tracking-[0.2em]">Experience</h3>
               <ul className="space-y-3 text-black text-sm font-medium">
                 <li>2017 웹어워드 금융 부문 대상 · KB국민은행</li>
@@ -80,7 +80,10 @@ export const About = () => {
                 </div>
               </div>
             </div>
-            <div className="bg-[#F3F3F1] p-8 md:p-10">
+            </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 border-t-2 border-black pt-12">
+            <div className="md:py-10">
               <h3 className="text-black font-bold mb-4 uppercase text-xs tracking-[0.2em]">Education</h3>
               <ul className="space-y-3 text-black text-sm font-medium">
                 <li>Claude 과정 수료</li>
@@ -104,7 +107,7 @@ export const About = () => {
             </div>
           </div>
 
-          <div className="pt-8 flex flex-col md:flex-row md:items-center justify-between gap-8">
+          <div className="pt-12 border-t-2 border-black flex flex-col md:flex-row md:items-center justify-between gap-8">
             <div>
               <h3 className="text-black font-bold mb-6 uppercase text-xs tracking-[0.2em]">Contact & Social</h3>
               <div className="flex gap-8">
