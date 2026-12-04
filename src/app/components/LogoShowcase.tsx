@@ -65,9 +65,9 @@ export const LogoShowcase = ({ items }: { items: Work[] }) => {
           <span className="font-mono tabular-nums">{String(i + 1).padStart(2, "0")} / {String(N).padStart(2, "0")}</span>
           <button onClick={() => go(1)} aria-label="다음 로고" className="w-9 h-9 rounded-full border border-white/25 hover:border-[#05D920] hover:text-[#05D920] transition-colors">→</button>
         </div>
-        <div className="flex gap-1.5">
+        <div className="flex">
           {items.map((w, k) => (
-            <button key={w.slug} onClick={() => setI(k)} aria-label={`${w.name}로 이동`} className="h-1.5 rounded-full transition-all" style={{ width: k === i ? 22 : 6, background: k === i ? "#05D920" : "rgba(255,255,255,.25)" }} />
+            <button key={w.slug} onClick={() => setI(k)} aria-label={`${w.name}로 이동`} className="py-3 px-2 -my-3"><span className="block h-1.5 rounded-full transition-all" style={{ width: k === i ? 22 : 6, background: k === i ? "#05D920" : "rgba(255,255,255,.25)" }} /></button>
           ))}
         </div>
       </div>
