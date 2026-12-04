@@ -11,11 +11,13 @@ button{width:100%;margin-top:22px;padding:15px;border:0;border-radius:999px;back
 <form id="f"><label for="note">받는 사람 (메모용)</label><input id="note" maxlength="40" placeholder="예: 수강생 김OO">
 <label for="days">사용 기간</label><select id="days"><option value="7">7일</option><option value="30" selected>30일</option><option value="90">90일</option><option value="365">1년</option></select>
 <label for="uses">사용 횟수</label><select id="uses"><option value="3">3번</option><option value="5" selected>5번</option><option value="10">10번</option><option value="30">30번</option><option value="0">제한 없음</option></select>
+<label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" id="owner" style="width:auto"> 내 전용 링크 (손글씨 명언 등 소유자 템플릿 사용)</label>
+<p style="font-size:13px;color:#777;margin:0 0 12px">남에게 보낼 링크에는 체크하지 마세요.</p>
 <button type="submit">초대 링크 만들기</button></form>
 <div id="out" role="status"><b id="who"></b><div id="link"></div><button type="button" id="copy">링크 복사</button><br><small id="exp"></small></div>
 </main><script>
 var f=document.getElementById('f'),out=document.getElementById('out'),link=document.getElementById('link');
-f.addEventListener('submit',async function(e){e.preventDefault();var r=await fetch('/private/reels-invite',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({note:document.getElementById('note').value,days:document.getElementById('days').value,uses:document.getElementById('uses').value})});var j=await r.json();if(!r.ok){alert(j.error||'만들지 못했어요');return}
-document.getElementById('who').textContent=(j.note||'초대 링크')+' · '+j.days+'일 · '+(j.uses?j.uses+'번':'횟수 제한 없음');link.textContent=j.url;document.getElementById('exp').textContent=new Date(j.exp*1000).toLocaleDateString('ko-KR')+'까지 사용할 수 있어요';out.style.display='block';document.getElementById('copy').textContent='링크 복사'});
+f.addEventListener('submit',async function(e){e.preventDefault();var r=await fetch('/private/reels-invite',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({note:document.getElementById('note').value,days:document.getElementById('days').value,uses:document.getElementById('uses').value,owner:document.getElementById('owner').checked})});var j=await r.json();if(!r.ok){alert(j.error||'만들지 못했어요');return}
+document.getElementById('who').textContent=(j.note||'초대 링크')+' · '+j.days+'일 · '+(j.uses?j.uses+'번':'횟수 제한 없음')+(j.owner?' · 내 전용':'');link.textContent=j.url;document.getElementById('exp').textContent=new Date(j.exp*1000).toLocaleDateString('ko-KR')+'까지 사용할 수 있어요';out.style.display='block';document.getElementById('copy').textContent='링크 복사'});
 document.getElementById('copy').addEventListener('click',async function(){try{await navigator.clipboard.writeText(link.textContent);this.textContent='복사했어요'}catch(e){var s=getSelection(),g=document.createRange();g.selectNodeContents(link);s.removeAllRanges();s.addRange(g)}});
 </script></body></html>

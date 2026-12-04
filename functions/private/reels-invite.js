@@ -10,7 +10,8 @@ export async function onRequestPost({ request, env }) {
   const note = String(body.note || '').trim().slice(0, 40);
   const days = Math.min(365, Math.max(1, parseInt(body.days, 10) || 30));
   const uses = Math.min(999, Math.max(0, parseInt(body.uses ?? 5, 10) || 0));
-  const { token, exp } = await makeInvite(key, note, days, uses);
+  const owner = body.owner === true;
+  const { token, exp } = await makeInvite(key, note, days, uses, owner);
   const origin = new URL(request.url).origin;
-  return json({ url: `${origin}/reels-maker/?invite=${token}`, exp, note, days, uses });
+  return json({ url: `${origin}/reels-maker/?invite=${token}`, exp, note, days, uses, owner });
 }
