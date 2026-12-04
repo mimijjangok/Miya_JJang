@@ -93,7 +93,7 @@ export const Motion100 = () => {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6 }}
-      className="pt-28 pb-20 px-6 md:px-12 max-w-7xl mx-auto text-black"
+      className="pt-28 md:pt-32 pb-20 px-6 md:px-12 max-w-7xl mx-auto text-black"
     >
             <Link to="/motion-prompt" className="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-gray-500 hover:text-[#05D920] transition-colors mb-6">
         <ArrowLeft size={12} /> Motion Prompt

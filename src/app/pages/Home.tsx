@@ -77,7 +77,7 @@ const lineReveal = {
 
 export const Home = () => {
   return (
-    <div className="pt-32 pb-20 px-6 md:px-12 max-w-7xl mx-auto overflow-hidden">
+    <div className="pt-28 md:pt-32 pb-20 px-6 md:px-12 max-w-7xl mx-auto overflow-hidden">
       {/* Hero Section */}
       <motion.section 
         initial="hidden"

@@ -106,7 +106,7 @@ export const WorkList = () => {
       transition={{ duration: 0.6 }}
       onContextMenu={(e) => { if ((e.target as HTMLElement).closest(".img-protect")) e.preventDefault(); }}
       onDragStart={(e) => { if ((e.target as HTMLElement).closest(".img-protect")) e.preventDefault(); }}
-      className="pt-28 pb-20 px-6 md:px-12 max-w-7xl mx-auto text-black"
+      className="pt-28 md:pt-32 pb-20 px-6 md:px-12 max-w-7xl mx-auto text-black"
     >
       {/* 분류 제목 */}
       <div className="border-b-2 border-black pb-10 mb-10">

@@ -18,7 +18,7 @@ export const About = () => {
         <p className="text-sm md:text-base font-bold text-black/70 tracking-[0.2em] uppercase">20 Years of Design</p>
       </motion.section>
 
-      <div className="max-w-4xl">
+      <div>
         {/* Info */}
         <motion.div
           initial={{ opacity: 0, x: 20 }}
@@ -30,18 +30,18 @@ export const About = () => {
             <h1 className="text-5xl font-black uppercase mb-6 tracking-tight">
               DESIGN <span className="text-[#05D920]">LEADERSHIP</span>
             </h1>
-            <p className="text-xl text-black leading-relaxed mb-6 font-medium">
+            <p className="text-xl text-black leading-relaxed mb-6 font-medium max-w-4xl break-keep">
               20년의 세월 동안 웹과 앱의 진화 과정을 최전선에서 경험하며, 
               단순한 디자인을 넘어 비즈니스 성공을 리딩하는 UXUI 전략가로 성장했습니다.
             </p>
-            <p className="text-lg text-black/60 leading-relaxed font-normal">
+            <p className="text-lg text-black/60 leading-relaxed font-normal max-w-4xl break-keep">
               수많은 대규모 프로젝트의 PM과 PL로서 팀의 방향성을 제시하고 리드해왔으며, 
               이제는 AI 기술을 온·오프라인 디자인에 접목하여 더욱 지능적이고 입체적인 
               사용자 경험을 설계하는 데 주력하고 있습니다.
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-8 border-t-2 border-black pt-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 border-t-2 border-black pt-12">
             <div>
               <h3 className="text-[#05D920] font-bold mb-4 uppercase text-xs tracking-[0.2em]">Experience</h3>
               <ul className="space-y-3 text-black text-sm font-medium">

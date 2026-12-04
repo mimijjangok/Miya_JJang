@@ -21,7 +21,7 @@ const staggerContainer = {
 
 export const Contact = () => {
   return (
-    <div className="pt-40 pb-32 px-6 md:px-12 max-w-7xl mx-auto">
+    <div className="pt-28 md:pt-32 pb-32 px-6 md:px-12 max-w-7xl mx-auto">
       <motion.section 
         initial="hidden"
         animate="show"
