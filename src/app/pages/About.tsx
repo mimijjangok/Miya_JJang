@@ -10,10 +10,10 @@ export const About = () => {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8 }}
-        className="mb-16 md:mb-20 bg-[#D9E1B0] px-7 py-10 md:px-14 md:py-14 flex flex-col md:flex-row md:items-end justify-between gap-4"
+        className="mb-16 md:mb-20 bg-[#EDFC9C] px-7 py-10 md:px-14 md:py-14 flex flex-col md:flex-row md:items-end justify-between gap-4"
       >
         <h1 className="text-5xl md:text-7xl font-black tracking-tighter leading-[0.9] text-black">
-          ABOUT<br /><span className="text-[#4BA164]">MI3 LEE</span>
+          ABOUT<br /><span className="text-[#06DB44]">MI3 LEE</span>
         </h1>
         <p className="text-sm md:text-base font-bold text-black/70 tracking-[0.2em] uppercase">20 Years of Design</p>
       </motion.section>

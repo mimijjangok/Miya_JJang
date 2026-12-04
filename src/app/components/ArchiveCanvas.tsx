@@ -148,7 +148,7 @@ export const ArchiveCanvas = () => {
 
       {/* 제목 */}
       <div className="absolute left-5 top-4 md:left-8 md:top-6 pointer-events-none" style={{ color: C.ink }}>
-        <div className="text-3xl md:text-5xl leading-none" style={{ fontFamily: "Georgia, 'Times New Roman', serif", fontStyle: "italic" }}>Mi Rye's Gallery</div>
+        <div className="text-3xl md:text-5xl leading-none" style={{ fontFamily: "Georgia, 'Times New Roman', serif", fontStyle: "italic" }}>Mi3lee Gallery</div>
         <div className="text-xs md:text-sm mt-2 opacity-60">@mi3___lee · 끌어서 둘러보세요</div>
       </div>
 
