@@ -183,15 +183,16 @@ export const Home = () => {
           </div>
         </motion.div>
 
-        <motion.div variants={revealVariants} className="flex flex-col gap-8">
-          <h2 className="text-6xl md:text-[clamp(3.25rem,6.4vw,5.1rem)] font-black tracking-tighter uppercase leading-[0.85] text-black">
-            INTELLIGENT <br />
-            <span className="text-[#05D920]">AESTHETICS</span>
+        <motion.div variants={revealVariants} className="flex flex-col gap-8 [container-type:inline-size]">
+          {/* 두 줄 모두 열 너비에 꽉 차게(좌우 정렬) */}
+          <h2 className="font-black tracking-tighter uppercase leading-[0.85] text-black whitespace-nowrap">
+            <span className="block text-[15.43cqi]">INTELLIGENT</span>
+            <span className="block text-[15.62cqi] text-[#05D920]">AESTHETICS</span>
           </h2>
           <motion.p 
             animate={{ opacity: [0.4, 1, 0.4] }}
             transition={{ duration: 4, repeat: Infinity }}
-            className="text-xl md:text-2xl text-zinc-400 font-medium italic break-keep"
+            className="text-sm md:text-base text-zinc-400 font-medium italic break-keep"
           >
             "가장 고도화된 기술은 보이지 않는 디자인 속에 숨어있습니다."
           </motion.p>

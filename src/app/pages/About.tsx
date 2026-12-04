@@ -2,6 +2,30 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { Mail, Instagram, Linkedin, Github, Download } from 'lucide-react';
 
+type Row = { label: string; items?: { t: string; sub?: string }[]; groups?: { name: string; items: string[] }[] };
+const PROFILE_ROWS: Row[] = [
+  { label: "Experience", items: [
+    { t: "2017 웹어워드 금융 부문 대상", sub: "KB국민은행" },
+    { t: "나무증권 앱 UXUI·운영 리더", sub: "NH투자증권" },
+    { t: "웹/앱 운영 PL", sub: "신한금융투자" },
+    { t: "금융·공공·대기업 UIUX", sub: "하나은행 · 농협 · 삼성SDS · 현대카드 외" },
+  ] },
+  { label: "Tool Stack", groups: [
+    { name: "Design", items: ["Figma", "Photoshop", "Illustrator", "ProtoPie", "Zeplin", "Sketch", "Adobe XD"] },
+    { name: "AI", items: ["Claude", "Claude Code", "ChatGPT", "Cursor", "Midjourney"] },
+  ] },
+  { label: "Education", items: [
+    { t: "Claude 과정 수료" },
+    { t: "챗GPT가 바꾸는 비즈니스 미래 수료", sub: "한국이러닝교육원 · 2025.04.01" },
+  ] },
+  { label: "Certifications", items: [
+    { t: "Adobe ACS (Adobe Certified Specialist)", sub: "어도비시스템코리아 · ACS-131-31014" },
+    { t: "방과후교사 1급" },
+    { t: "미술심리상담 2급" },
+    { t: "아동미술상담 2급" },
+  ] },
+];
+
 export const About = () => {
   return (
     <div className="pt-28 md:pt-32 pb-20 px-6 md:px-12 max-w-7xl mx-auto">
@@ -41,69 +65,40 @@ export const About = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 border-t-2 border-black pt-12">
-            <div>
-              <h3 className="text-black font-bold mb-4 uppercase text-xs tracking-[0.2em]">Experience</h3>
-              <ul className="space-y-3 text-black text-sm font-medium">
-                <li>2017 웹어워드 금융 부문 대상 · KB국민은행</li>
-                <li>NH투자증권 나무증권 앱 UXUI·운영 리더</li>
-                <li>신한금융투자 웹/앱 운영 PL</li>
-                <li>하나은행 · 농협 · 삼성SDS · 현대카드 등 금융·공공·대기업 UIUX</li>
-              </ul>
-            </div>
-                        <div>
-              <h3 className="text-black font-bold mb-4 uppercase text-xs tracking-[0.2em]">Tool Stack</h3>
-              <div className="grid grid-cols-2 gap-6">
-                <div>
-                  <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-black/40 mb-3">Design</div>
-                  <ul className="space-y-3 text-black text-sm font-medium">
-                    <li>Figma</li>
-                    <li>Photoshop · Illustrator</li>
-                    <li>ProtoPie</li>
-                    <li>Zeplin</li>
-                    <li>Sketch</li>
-                    <li>Adobe XD</li>
-                  </ul>
-                </div>
-                <div>
-                  <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-black/40 mb-3">AI</div>
-                  <ul className="space-y-3 text-black text-sm font-medium">
-                    <li>Claude · Claude Code</li>
-                    <li>ChatGPT</li>
-                    <li>Cursor</li>
-                    <li>Midjourney</li>
-                  </ul>
-                </div>
+          {/* 이력 표: 왼쪽 분류, 오른쪽 내용, 얇은 구분선 */}
+          <dl className="border-t border-black/15">
+            {PROFILE_ROWS.map((row) => (
+              <div key={row.label} className="grid grid-cols-1 md:grid-cols-[220px_1fr] gap-3 md:gap-10 py-8 md:py-10 border-b border-black/10">
+                <dt className="text-xs font-bold uppercase tracking-[0.2em] text-black/50 md:pt-1">{row.label}</dt>
+                <dd>
+                  {row.groups ? (
+                    <div className="space-y-5">
+                      {row.groups.map((g) => (
+                        <div key={g.name} className="flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-6">
+                          <span className="w-16 shrink-0 text-[11px] font-semibold uppercase tracking-[0.15em] text-black/40">{g.name}</span>
+                          <ul className="flex flex-wrap gap-2">
+                            {g.items.map((t) => (
+                              <li key={t} className="px-3 py-1.5 rounded-full border border-black/15 text-sm font-medium text-black">{t}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-4">
+                      {row.items!.map((it) => (
+                        <li key={it.t} className="text-[15px] font-medium text-black leading-snug">
+                          {it.t}
+                          {it.sub && <span className="block text-xs text-black/45 font-normal mt-1">{it.sub}</span>}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </dd>
               </div>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 border-t-2 border-black pt-12">
-            <div>
-              <h3 className="text-black font-bold mb-4 uppercase text-xs tracking-[0.2em]">Education</h3>
-              <ul className="space-y-3 text-black text-sm font-medium">
-                <li>Claude 과정 수료</li>
-                <li>
-                  챗GPT가 바꾸는 비즈니스 미래 수료
-                  <span className="block text-xs text-black/50 font-normal mt-0.5">한국이러닝교육원 · 2025.04.01</span>
-                </li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="text-black font-bold mb-4 uppercase text-xs tracking-[0.2em]">Certifications</h3>
-              <ul className="space-y-3 text-black text-sm font-medium">
-                <li>
-                  Adobe ACS (Adobe Certified Specialist)
-                  <span className="block text-xs text-black/50 font-normal mt-0.5">어도비시스템코리아 · ACS-131-31014</span>
-                </li>
-                <li>방과후교사 1급</li>
-                <li>미술심리상담 2급</li>
-                <li>아동미술상담 2급</li>
-              </ul>
-            </div>
-          </div>
-
-          <div className="pt-12 border-t-2 border-black flex flex-col md:flex-row md:items-center justify-between gap-8">
+            ))}
+          </dl>
+          <div className="pt-4 flex flex-col md:flex-row md:items-center justify-between gap-8">
             <div>
               <h3 className="text-black font-bold mb-6 uppercase text-xs tracking-[0.2em]">Contact & Social</h3>
               <div className="flex gap-8">
